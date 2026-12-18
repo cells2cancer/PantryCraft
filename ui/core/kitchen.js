@@ -1,6 +1,6 @@
 // The thinking part: what you have, what a recipe is missing, and what it all costs. No screens in here.
 import { FOODS, AISLES } from './foods.js';
-import { parseLine, lines, need, which, formOf, settle, ownKey, dollars } from './parse.js';
+import { parseLine, lines, words, need, which, formOf, settle, ownKey, dollars } from './parse.js';
 import { grams, amount, isWeight, isVolume } from './units.js';
 
 const GENERIC = new Set(['cheese', 'pasta']), PART = new Set(['egg white', 'egg yolk', 'lemon zest', 'lime zest', 'orange zest']);
@@ -34,7 +34,7 @@ export class Kitchen {
   load(list) { for (const r of list) this.all.set(r.id, r); this.stale(); this._learn = null; }
   // Takes changed records (a deleted one has d: true) and forgets only what they affect.
   apply(list) { let food = false, rec = false; for (const r of list) { const o = this.all.get(r.id); if (r.d) this.all.delete(r.id); else this.all.set(r.id, r); const t = r.t || (o && o.t); if (['item', 'place', 'rule', 'price', 'settings'].includes(t)) food = true; if (t === 'recipe') rec = true; } if (food) this.stale(); else { this._t = {}; if (rec) this._st = new Map([...(this._st || [])].filter(([k]) => !list.some(r => r.id === k))); } }
-  stale() { this._t = {}; this._items = null; this._line = new Map(); this._st = new Map(); this._c = new Map(); }
+  stale() { this._t = {}; this._items = null; this._own = null; this._line = new Map(); this._st = new Map(); this._c = new Map(); }
   of(t) { return this._t[t] || (this._t[t] = [...this.all.values()].filter(r => r.t === t)); }
   get(id) { return this.all.get(id); }
   get settings() { return this.all.get('settings') || { id: 'settings', t: 'settings', always: ['water', 'salt', 'black pepper', 'cooking oil'] }; }
@@ -65,10 +65,12 @@ export class Kitchen {
     for (const q of r.items || []) { const x = this._items.find(y => y.i.id === q); if (x) { l = l.filter(c => c.x !== x); l.push({ x, level: 2, same: true, picked: true }); } }
     l.sort((a, b) => b.level - a.level || !!b.picked - !!a.picked || b.same - a.same || (a.x.exp || '9') .localeCompare(b.x.exp || '9')); this._c.set(k, l); return l;
   }
+  // Things you typed in yourself are kept as "~Sazon Goya" and match any line that has all of those words.
+  typed(p) { const t = this._own || (this._own = (this.settings.always || []).filter(a => a[0] === '~').map(a => words(a.slice(1))).filter(a => a.length)); if (!t.length) return false; const w = new Set(words(p.text)); return t.some(a => a.every(x => w.has(x))); }
   always(id) { return id === 'water' || id === 'ice' || (this.settings.always || []).some(a => a === id || (related(a).get(id) === 2 && FOODS.get(id).aisle !== 'P')); }
   one(p, o, k = 1) {                          // one food on one line
     const id = o.id, key = p.opts.length ? id : p.key, g0 = id ? need(p, id) : null, g = g0 ? g0 * k : null, l = this.candidates(id, o.form, key);
-    if (id && this.always(id)) return { state: 'always', id, g, l };
+    if ((id && this.always(id)) || this.typed(p)) return { state: 'always', id, g, l };
     const ok = l.filter(c => c.level === 2 && c.x.usable > 0);
     if (ok.length) { const sure = ok.every(c => c.x.g > 0), have = sure ? ok.reduce((s, c) => s + c.x.usable * c.x.g, 0) : null, dry = ok.some(c => c.x.form === 'dried' && FOODS.get(id) && FOODS.get(id).bean); if (g && have != null && !dry && have < g * 0.93) return { state: 'short', id, g, have, l: ok, all: l }; return { state: 'have', id, g, have, l: ok, all: l }; }
     const sw = l.filter(c => c.level === 1 && c.x.usable > 0); if (sw.length) return { state: 'swap', id, g, l: sw, all: l };
@@ -88,9 +90,10 @@ export class Kitchen {
   }
   // ---- money ----
   learn() {                                   // prices written next to ingredients in your own recipes
-    if (this._learn) return this._learn; const raw = new Map(), put = (k, v) => (raw.get(k) || raw.set(k, []).get(k)).push(v);
-    for (const r of this.of('recipe')) if (r.ing.includes('$')) for (const p of lines(r.ing)) { if (p.cost == null || p.heading || p.opts.length !== 1) continue; const o = p.opts[0], g = need(p, o.id); if (g > 0 && p.cost > 0) { put(o.id, p.cost / g); if (o.form) put(o.id + '/' + o.form, p.cost / g); } }
-    this._learn = new Map([...raw].map(([k, v]) => [k, median(v)])); return this._learn;
+    if (this._learn) return this._learn; const raw = new Map(), tiny = new Set(), put = (k, v) => (raw.get(k) || raw.set(k, []).get(k)).push(v);
+    for (const r of this.of('recipe')) if (r.ing.includes('$')) for (const p of lines(r.ing)) { if (p.cost == null || p.heading || p.opts.length !== 1) continue; const o = p.opts[0], g = need(p, o.id); if (g > 0 && p.cost > 0) { if (g < 20) { tiny.add(o.id); tiny.add(o.id + '/' + o.form); } put(o.id, p.cost / g); if (o.form) put(o.id + '/' + o.form, p.cost / g); } }
+    const odd = (k, v) => { const f = FOODS.get(k.split('/')[0]); return v.length < 3 && f.aisle !== 'H' && (median(v) > 0.055 || v.length === 1 && tiny.has(k)) && !/extract|saffron/.test(f.id); };   // one spoonful someone priced at $60 a pound is a slip, not a price
+    this._learn = new Map([...raw].filter(([k, v]) => !odd(k, v)).map(([k, v]) => [k, median(v)])); return this._learn;
   }
   unit(id, form) {                            // what a gram of a food costs, and where that number comes from
     this.items(); const f = FOODS.get(id), mine = x => x.i.price > 0 && x.g > 0;
@@ -133,10 +136,11 @@ export class Kitchen {
   // What buying it looks like: how much is needed, and about what the package costs.
   shop(id, form, g) {
     const f = FOODS.get(id); if (!f) return { qty: '', price: 0, aisle: AISLES.O }; this.items();
-    const known = (this._by.get(id) || []).find(x => x.i.price > 0 && suits(f, form, x.form) === 2), aisle = form === 'frozen' ? 'Frozen' : form === 'canned' && ['P', 'M'].includes(f.aisle) ? AISLES.C : AISLES[f.aisle];
-    const loose = f.aisle === 'P' || f.aisle === 'M', pack = f.pack || 0, count = f.aisle === 'P' && f.each >= 25; if (known) { const packs = known.g && g ? Math.max(1, Math.ceil(g / known.g - 0.05)) : 1; return { qty: amount(g, f), packs, price: packs * known.i.price, product: known.i.id, src: 'yours', aisle }; }
-    const u = this.unit(id, form), buyG = !g ? pack : count ? Math.ceil(g / f.each - 0.05) * f.each : pack ? Math.ceil(g / pack - 0.05) * pack : g;
-    return { qty: amount(g, f), packs: pack && !loose ? Math.max(1, Math.ceil((g || 1) / pack - 0.05)) : 1, price: u && buyG ? u.v * buyG : 0, src: u ? u.src : null, aisle, ...(buyG ? count ? { size: Math.max(1, Math.round(buyG / f.each)), sizeUnit: 'ct' } : loose ? (buyG > 440 ? { size: Math.ceil(buyG / 453.6 * 4 - .1) / 4, sizeUnit: 'lb' } : { size: Math.ceil(buyG / 28.35), sizeUnit: 'oz' }) : { size: Math.round(pack / 28.35 * 10) / 10, sizeUnit: 'oz' } : {}) };
+    // The package you'd buy again: not one you keep set aside, and not a giant can when a spoonful is needed.
+    const usual = f.pack || 0, known = (this._by.get(id) || []).find(x => x.i.price > 0 && suits(f, form, x.form) === 2 && (x.usable > 0 || !x.n) && !(usual && g && x.g > usual * 3 && g < x.g / 3)), aisle = form === 'frozen' ? 'Frozen' : form === 'canned' && ['P', 'M'].includes(f.aisle) ? AISLES.C : AISLES[f.aisle];
+    const loose = f.aisle === 'P' || f.aisle === 'M', pack = f.pack || 0, count = f.aisle === 'P' && f.each >= 25; if (known) { let packs = known.g && g ? Math.max(1, Math.ceil(g / known.g - 0.05)) : 1; if (packs > (known.g < 60 ? 2 : 6)) packs = 1; return { qty: amount(g, f), packs, price: packs * known.i.price, product: known.i.id, src: 'yours', aisle }; }
+    const u = this.unit(id, form), buyG = !g ? pack : count ? Math.ceil(g / f.each - 0.05) * f.each : f.aisle === 'M' && pack > 500 ? Math.max(4, Math.ceil(g / 113.4 - 0.05)) * 113.4 : pack ? Math.ceil(g / pack - 0.05) * pack : g, about = u && buyG ? (f.aisle === 'H' && u.src === 'guide' ? Math.min(u.v * buyG, 5 * Math.max(1, Math.round(buyG / (pack || buyG)))) : u.v * buyG) : 0;
+    return { qty: amount(g, f), packs: pack && !loose ? Math.max(1, Math.ceil((g || 1) / pack - 0.05)) : 1, price: about, src: u ? u.src : null, aisle, ...(buyG ? count ? { size: Math.max(1, Math.round(buyG / f.each)), sizeUnit: 'ct' } : loose ? (buyG > 440 ? { size: Math.ceil(buyG / 453.6 * 4 - .1) / 4, sizeUnit: 'lb' } : { size: Math.ceil(buyG / 28.35), sizeUnit: 'oz' }) : f.id === 'egg' ? { size: 12, sizeUnit: 'ct' } : { size: pack > 560 ? Math.round(pack / 28.35) : Math.round(pack / 28.35 * 10) / 10, sizeUnit: 'oz' } : {}) };
   }
 }
 const PL = { tomato: 'Tomatoes', potato: 'Potatoes', leaf: 'Leaves', loaf: 'Loaves' };

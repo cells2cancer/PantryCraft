@@ -25,3 +25,12 @@ test('a plan uses the pantry up as it goes', () => {
   const t = today(), K = new Kitchen([...base, item('Rice', { size: 2, u: 'lb', price: 2 }), rec('a', '1 lb rice\n2 onions ($0.50)')]), m = i => ({ id: 'm' + i, t: 'meal', date: addDays(t, i), slot: 'Dinner', recipe: 'a', k: 1 }), p = K.plan([m(0), m(1), m(2)]);
   assert.deepEqual(p.meals.map(x => x.miss), [1, 1, 2]); assert.equal(p.buy.find(b => b.key === 'rice').packs, 1); assert.equal(p.buy.find(b => /onion/.test(b.key)).qty, '6'); assert.equal(p.total.toFixed(2), '3.50');
 });
+
+test('treats anything you typed in as always there', () => {
+  const K = new Kitchen([{ id: 'settings', t: 'settings', always: ['water', '~Kinder’s Blend'] }, { id: 'r', t: 'recipe', name: 'R', ing: '2 tsp Kinder’s the Blend seasoning\n1 cup water\n1 tsp salt', steps: '', tags: [] }]);
+  assert.deepEqual(K.status(K.get('r')).lines.map(l => l.state), ['always', 'always', 'none']);
+});
+test('doesn’t buy a giant can for a spoonful', () => {
+  const K = new Kitchen([{ id: 'p', t: 'place', name: 'Trail', skip: true }, { id: 'i', t: 'item', name: 'Dehydrated Chopped Onions', size: 23, sizeUnit: 'oz', price: 11.47, form: 'dried', lots: [{ id: 'l', n: 1, place: 'p', exp: '' }] }]);
+  const b = K.shop('dried onion', 'dried', 10); assert.ok(b.price > 1 && b.price < 2, String(b.price)); assert.equal(b.product, undefined);
+});

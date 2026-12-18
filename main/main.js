@@ -1,6 +1,6 @@
 'use strict';
 // Pantry Craft: the app. Works on its own; a server is optional.
-const { app, BrowserWindow, ipcMain, dialog, shell, net, protocol, session, Menu, nativeImage, powerSaveBlocker } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, net, protocol, session, Menu, nativeImage, powerSaveBlocker, clipboard } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const fsp = fs.promises;
@@ -26,6 +26,7 @@ function boot() {
     save: l => { store.save(l, 'window'); },
     photo: async b => store.photo(Buffer.from(b)),
     pickPhoto: async () => { const f = await pick({ title: 'Choose a photo', filters: [{ name: 'Photos', extensions: ['jpg', 'jpeg', 'png', 'webp', 'gif'] }], properties: ['openFile'] }); return f ? store.photo(await fsp.readFile(f)) : null; },
+    pastePhoto: async () => { let i = null; for (const c of await clipboard.read()) { const k = c.types.find(x => /^image\/(png|jpe?g|bmp|webp)/.test(x)); if (k) { i = nativeImage.createFromBuffer(Buffer.from(await (await c.getType(k)).arrayBuffer())); break; } } if (!i || i.isEmpty()) throw new Error('There’s no picture copied right now. Copy one first, then try again.'); return store.photo((i.getSize().width > 1600 ? i.resize({ width: 1600, quality: 'better' }) : i).toJPEG(88)); },
     // ---- server ----
     find: () => remote.discover([cfg.server && cfg.server.url, cfg.last].filter(Boolean)),
     check: a => remote.hello(a),

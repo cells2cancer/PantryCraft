@@ -3,14 +3,14 @@ import { onEvent } from './api.js';
 import { Kitchen } from './core/kitchen.js';
 import { Home, Basics } from './home.js';
 import { Pantry, Food, Add } from './pantry.js';
-import { Recipes, Recipe, Ing, NewRecipe, EditRecipe, Cook, Made } from './recipes.js';
-import { Plan, Meal, PlanIt, UseMenu, SaveMenu } from './plan.js';
-import { Shop, Buy, Receipt, PutAway } from './shop.js';
+import { Recipes, Recipe, Ing, NewRecipe, EditRecipe, Cook, Made, RecipeMenu } from './recipes.js';
+import { Plan, Meal, PlanIt, UseMenu, SaveMenu, ClearPlan } from './plan.js';
+import { Shop, Buy, PickBuy, Receipt, PutAway } from './shop.js';
 import { Settings, Connect, Old, theme } from './settings.js';
 
 const NAV = [['home', 'Home', 'home'], ['pantry', 'Pantry', 'shelf'], ['recipes', 'Recipes', 'book'], ['plan', 'Meal plan', 'cal'], ['shop', 'Shopping', 'cart']];
 const PAGES = { home: Home, pantry: Pantry, recipes: Recipes, recipe: Recipe, plan: Plan, shop: Shop, settings: Settings };
-const SHEETS = { food: Food, add: Add, ing: Ing, newrecipe: NewRecipe, editrecipe: EditRecipe, cook: Cook, made: Made, meal: Meal, planit: PlanIt, usemenu: UseMenu, savemenu: SaveMenu, buy: Buy, receipt: Receipt, putaway: PutAway, connect: Connect, old: Old, basics: p => html`<${Basics} Sheet=${Sheet} shut=${shut} ...${p} />` };
+const SHEETS = { food: Food, add: Add, ing: Ing, newrecipe: NewRecipe, editrecipe: EditRecipe, cook: Cook, made: Made, meal: Meal, planit: PlanIt, usemenu: UseMenu, savemenu: SaveMenu, buy: Buy, pickbuy: PickBuy, clearplan: ClearPlan, receipt: Receipt, putaway: PutAway, connect: Connect, old: Old, basics: p => html`<${Basics} Sheet=${Sheet} shut=${shut} ...${p} />` };
 function App() {
   const s = useS(), { page, view, ready } = s, P = PAGES[page.name] || Home, Sh = s.sheet && SHEETS[s.sheet.name], shop = s.K.of('shop').filter(x => !x.done).length, up = view.update || { at: 'none' }, sv = view.server, at = page.name === 'recipe' ? 'recipes' : page.name;
   if (s.login) return html`<${Login} />`; if (!ready) return html`<div class="wait"><img src="logo.svg" alt="" width="56" height="56" /></div>`;
@@ -18,6 +18,7 @@ function App() {
   return html`<div class="shell"><nav class="rail" aria-label="Pages"><div class="logo"><img src="logo.svg" alt="" width="28" height="28" /><b>Pantry Craft</b></div>${NAV.map(([n, t, i]) => html`<button type="button" class=${at === n ? 'on' : ''} aria-current=${at === n ? 'page' : null} onClick=${() => go(n)}><${Icon} n=${i} s=${19} /><span>${t}</span>${n === 'shop' && shop > 0 && html`<em>${shop}</em>`}</button>`)}<span class="grow"></span>${sv && html`<button type="button" class="srv ${sv.on ? 'on' : ''}" title=${sv.on ? `Connected to ${sv.name}` : sv.error || ''} onClick=${() => go('settings')}><i></i><span>${sv.on ? sv.name : 'Server is off'}</span></button>`}<button type="button" class="set ${at === 'settings' ? 'on' : ''}" onClick=${() => go('settings')}><${Icon} n="gear" s=${19} /><span>Settings</span></button></nav>
     <div class="right">${isApp && html`<div class="titlebar">${['found', 'loading', 'ready', 'setup'].includes(up.at) && html`<button type="button" class="update" onClick=${update} disabled=${up.at === 'loading'}>${up.at === 'ready' ? 'Restart to update' : up.at === 'loading' ? `Updating ${Math.round((up.p || 0) * 100)}%` : 'Update'}</button>`}</div>`}<main tabindex="-1">${html`<${P} key=${page.name + (page.id || '')} />`}</main></div>
     ${Sh && html`<${Sh} key=${s.sheet.name + (s.sheet.id || s.sheet.raw || '')} ...${s.sheet} />`}
+    ${s.menu && html`<${RecipeMenu} key=${s.menu.id + s.menu.x + s.menu.y} ...${s.menu} />`}
     <div class="toasts" aria-live="polite">${s.toasts.map(t => html`<div class="toast ${t.kind}" key=${t.id}><span>${t.text}</span>${t.undo && html`<button type="button" onClick=${() => { t.undo(); set({ toasts: s.toasts.filter(x => x !== t) }); }}>Undo</button>`}</div>`)}</div></div>`;
 }
 function Login() {
