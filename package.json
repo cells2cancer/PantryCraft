@@ -1,0 +1,69 @@
+{
+  "name": "pantry-craft",
+  "productName": "Pantry Craft",
+  "version": "1.0.0",
+  "description": "What's in the kitchen, what you can make with it, and what it costs",
+  "author": "Pantry Craft",
+  "main": "main/boot.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test --test-force-exit test/engine.test.mjs test/sync.test.js",
+    "dist": "electron-builder --win && electron-builder --win --config server-build.json"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  },
+  "dependencies": {
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1"
+  },
+  "build": {
+    "appId": "app.pantrycraft.kitchen",
+    "productName": "Pantry Craft",
+    "asar": true,
+    "electronLanguages": [
+      "en-US"
+    ],
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main/**",
+      "ui/**",
+      "package.json",
+      "assets/icon.*"
+    ],
+    "extraResources": [
+      {
+        "from": "docs/Pantry Craft guide.html",
+        "to": "Pantry Craft guide.html"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pantry Craft",
+      "artifactName": "Pantry-Craft-Setup.exe",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "differentialPackage": false
+    }
+  }
+}

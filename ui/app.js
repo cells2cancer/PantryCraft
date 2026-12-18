@@ -1,0 +1,34 @@
+import { html, render, S, useS, useState, useEffect, set, go, back, shut, sheet, toast, attempt, api, isApp, Icon, Btn, Sheet, plural } from './lib.js';
+import { onEvent } from './api.js';
+import { Kitchen } from './core/kitchen.js';
+import { Home, Basics } from './home.js';
+import { Pantry, Food, Add } from './pantry.js';
+import { Recipes, Recipe, Ing, NewRecipe, EditRecipe, Cook, Made } from './recipes.js';
+import { Plan, Meal, PlanIt, UseMenu, SaveMenu } from './plan.js';
+import { Shop, Buy, Receipt, PutAway } from './shop.js';
+import { Settings, Connect, Old, theme } from './settings.js';
+
+const NAV = [['home', 'Home', 'home'], ['pantry', 'Pantry', 'shelf'], ['recipes', 'Recipes', 'book'], ['plan', 'Meal plan', 'cal'], ['shop', 'Shopping', 'cart']];
+const PAGES = { home: Home, pantry: Pantry, recipes: Recipes, recipe: Recipe, plan: Plan, shop: Shop, settings: Settings };
+const SHEETS = { food: Food, add: Add, ing: Ing, newrecipe: NewRecipe, editrecipe: EditRecipe, cook: Cook, made: Made, meal: Meal, planit: PlanIt, usemenu: UseMenu, savemenu: SaveMenu, buy: Buy, receipt: Receipt, putaway: PutAway, connect: Connect, old: Old, basics: p => html`<${Basics} Sheet=${Sheet} shut=${shut} ...${p} />` };
+function App() {
+  const s = useS(), { page, view, ready } = s, P = PAGES[page.name] || Home, Sh = s.sheet && SHEETS[s.sheet.name], shop = s.K.of('shop').filter(x => !x.done).length, up = view.update || { at: 'none' }, sv = view.server, at = page.name === 'recipe' ? 'recipes' : page.name;
+  if (s.login) return html`<${Login} />`; if (!ready) return html`<div class="wait"><img src="logo.svg" alt="" width="56" height="56" /></div>`;
+  const update = async () => { if (up.at === 'ready') api.updateApply(); else if (up.at === 'setup') api.updatePage(); else if (up.at === 'found') { if (await attempt(() => api.updateGet())) toast('The update is ready. Press Restart when it suits you.'); } };
+  return html`<div class="shell"><nav class="rail" aria-label="Pages"><div class="logo"><img src="logo.svg" alt="" width="28" height="28" /><b>Pantry Craft</b></div>${NAV.map(([n, t, i]) => html`<button type="button" class=${at === n ? 'on' : ''} aria-current=${at === n ? 'page' : null} onClick=${() => go(n)}><${Icon} n=${i} s=${19} /><span>${t}</span>${n === 'shop' && shop > 0 && html`<em>${shop}</em>`}</button>`)}<span class="grow"></span>${sv && html`<button type="button" class="srv ${sv.on ? 'on' : ''}" title=${sv.on ? `Connected to ${sv.name}` : sv.error || ''} onClick=${() => go('settings')}><i></i><span>${sv.on ? sv.name : 'Server is off'}</span></button>`}<button type="button" class="set ${at === 'settings' ? 'on' : ''}" onClick=${() => go('settings')}><${Icon} n="gear" s=${19} /><span>Settings</span></button></nav>
+    <div class="right">${isApp && html`<div class="titlebar">${['found', 'loading', 'ready', 'setup'].includes(up.at) && html`<button type="button" class="update" onClick=${update} disabled=${up.at === 'loading'}>${up.at === 'ready' ? 'Restart to update' : up.at === 'loading' ? `Updating ${Math.round((up.p || 0) * 100)}%` : 'Update'}</button>`}</div>`}<main tabindex="-1">${html`<${P} key=${page.name + (page.id || '')} />`}</main></div>
+    ${Sh && html`<${Sh} key=${s.sheet.name + (s.sheet.id || s.sheet.raw || '')} ...${s.sheet} />`}
+    <div class="toasts" aria-live="polite">${s.toasts.map(t => html`<div class="toast ${t.kind}" key=${t.id}><span>${t.text}</span>${t.undo && html`<button type="button" onClick=${() => { t.undo(); set({ toasts: s.toasts.filter(x => x !== t) }); }}>Undo</button>`}</div>`)}</div></div>`;
+}
+function Login() {
+  const [c, setC] = useState(''), [bad, setBad] = useState(''), join = async e => { e.preventDefault(); setBad(''); try { await api.login(c); set({ login: false }); await start(); } catch (x) { setBad(x.message); } };
+  return html`<form class="login" onSubmit=${join}><img src="logo.svg" alt="" width="64" height="64" /><h1>Pantry Craft</h1><p>Type the 6 numbers shown in the Pantry Craft Server window.</p><input class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-label="Connect code" value=${c} onInput=${e => setC(e.target.value)} /><${Btn} kind="main" type="submit" disabled=${c.replace(/\D/g, '').length < 6}>Connect<//>${bad && html`<p class="bad">${bad}</p>`}</form>`;
+}
+async function start() {
+  try { const r = await api.start(); S.K = new Kitchen(r.list); set({ ready: true, view: r.view, old: r.old, v: S.v + 1 }); } catch (e) { if (e.status === 401) set({ login: true }); else { set({ ready: true }); toast(e.message, 'bad'); } }
+}
+let pile = [], soon = 0; const pour = () => { soon = 0; const l = pile; pile = []; S.K.apply(l); set({ v: S.v + 1, ...(S.old && S.K.of('recipe').length ? { old: false } : {}) }); };
+onEvent((ch, d) => { if (ch === 'changed') { pile.push(...d); if (!soon) soon = setTimeout(pour, 60); } else if (ch === 'view') set({ view: { ...S.view, ...d } }); else if (ch === 'login') set({ login: true, ready: false }); });
+window.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'f') { const i = document.querySelector('main .search input'); if (i) { e.preventDefault(); i.focus(); i.select(); } } if (e.altKey && e.key === 'ArrowLeft') back(); });
+window.addEventListener('mouseup', e => { if (e.button === 3) back(); });
+theme(); document.documentElement.dataset.in = isApp ? 'app' : 'web'; render(html`<${App} />`, document.getElementById('app')); start(); if (window.pc) window.__s = S;

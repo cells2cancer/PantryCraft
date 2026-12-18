@@ -1,0 +1,52 @@
+{
+  "appId": "app.pantrycraft.server",
+  "productName": "Pantry Craft Server",
+  "asar": true,
+  "electronLanguages": [
+    "en-US"
+  ],
+  "compression": "maximum",
+  "directories": {
+    "output": "dist-server",
+    "buildResources": "assets"
+  },
+  "files": [
+    "main/**",
+    "ui/**",
+    "package.json",
+    "assets/server.*"
+  ],
+  "extraResources": [
+    {
+      "from": "docs/Pantry Craft guide.html",
+      "to": "Pantry Craft guide.html"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "assets/server.ico"
+  },
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Pantry Craft Server",
+    "artifactName": "Pantry-Craft-Server-Setup.exe",
+    "deleteAppDataOnUninstall": false,
+    "runAfterFinish": true,
+    "differentialPackage": false
+  },
+  "extraMetadata": {
+    "name": "pantry-craft-server",
+    "productName": "Pantry Craft Server",
+    "main": "main/boot.js"
+  }
+}
