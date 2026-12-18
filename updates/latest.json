@@ -1,13 +1,12 @@
 {
-  "version": "1.2.0",
-  "file": "pantrycraft-1.2.0.asar",
-  "size": 1168855,
-  "sha256": "fdedb107e1f949ac0bcfcae9f3161f6494ea3ef802d0d78febc81d30890519a4",
+  "version": "1.2.1",
+  "file": "pantrycraft-1.2.1.asar",
+  "size": 1170731,
+  "sha256": "7c0a2b204ae07f6e3a0cda4e0045769ec9b27059199e1e09b45fb11fc4033f79",
   "needs": "1.0.0",
   "notes": [
+    "Kinds of food are now buttons with photos",
     "Drag food onto a place to move it",
-    "Frozen food shows in blue with its date on hold",
-    "Right click food to move it, freeze it or delete it",
-    "Bring in a list of prices"
+    "Frozen food shows in blue with its date on hold"
   ]
 }

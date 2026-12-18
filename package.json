@@ -1,7 +1,7 @@
 {
   "name": "pantry-craft",
   "productName": "Pantry Craft",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "What's in the kitchen, what you can make with it, and what it costs",
   "author": "Pantry Craft",
   "main": "main/boot.js",
