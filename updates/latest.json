@@ -1,10 +1,11 @@
 {
-  "version": "1.1.1",
-  "file": "pantrycraft-1.1.1.asar",
-  "size": 1137579,
-  "sha256": "fbfed3e95bbc4d371cacd49362c6b63a11b647c0e854b2a3e5ab9fd0def06333",
+  "version": "1.1.2",
+  "file": "pantrycraft-1.1.2.asar",
+  "size": 1159160,
+  "sha256": "1d1cbe33a0d8bcf0bb91feb948910d499b1e4a5ed66e2e68e706a303b2da0d33",
   "needs": "1.0.0",
   "notes": [
+    "New icon: a cooking pot",
     "Calmer colors: light background with a soft paprika red",
     "Price tracker: every food keeps all its old prices",
     "Price changes: see what went up or down"
