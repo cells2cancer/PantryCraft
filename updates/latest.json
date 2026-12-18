@@ -1,12 +1,12 @@
 {
-  "version": "1.2.1",
-  "file": "pantrycraft-1.2.1.asar",
-  "size": 1170731,
-  "sha256": "7c0a2b204ae07f6e3a0cda4e0045769ec9b27059199e1e09b45fb11fc4033f79",
+  "version": "1.2.2",
+  "file": "pantrycraft-1.2.2.asar",
+  "size": 1174258,
+  "sha256": "66cb8a2152ff0ab421c141f1e983d2a8c9a61c162086cc8cbc6619a7d67d6b0e",
   "needs": "1.0.0",
   "notes": [
-    "Kinds of food are now buttons with photos",
-    "Drag food onto a place to move it",
-    "Frozen food shows in blue with its date on hold"
+    "Rate recipes with stars, and sort by best rated",
+    "A notes box at the bottom of every recipe",
+    "Kinds of food are now buttons with photos"
   ]
 }
