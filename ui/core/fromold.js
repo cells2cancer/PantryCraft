@@ -43,7 +43,7 @@ export function convert(old) {
     const whole = places.get(a.locationId); if (g.every(p => p.excludeFromRecipes) && !(whole && whole.skip)) r.skip = true;
     for (const p of g) {
       moved.set(p.id, r.id); let n = +p.quantity || 0; const c = p.containerPercent; if (c != null && c < 100 && n && n === Math.floor(n)) n = +(n - 1 + c / 100).toFixed(2); if (n <= 0) continue;
-      const pid = places.get(p.locationId), exp = p.doesNotExpire ? '' : iso(p.expires), same = r.lots.find(l => l.place === (pid ? pid.id : '') && l.exp === exp); if (same) same.n += n; else r.lots.push({ id: 'lot-' + p.id, n, place: pid ? pid.id : '', exp, ...(p.dented ? { dent: true } : {}) });
+      const pid = places.get(p.locationId), exp = p.doesNotExpire ? '' : iso(p.expires), fz = !!p.isFrozen && !(pid && pid.kind === 'freezer'), same = r.lots.find(l => l.place === (pid ? pid.id : '') && l.exp === exp && !!l.fz === fz); if (same) same.n += n; else r.lots.push({ id: 'lot-' + p.id, n, place: pid ? pid.id : '', exp, ...(p.dented ? { dent: true } : {}), ...(fz ? { fz: true } : {}) });
     }
     void pl;
   }

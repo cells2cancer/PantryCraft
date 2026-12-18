@@ -13,7 +13,7 @@ function Line({ l }) {
 }
 export function Tracker({ i }) {
   const l = past(i), m = moved(i), ps = l.map(h => h.p);
-  if (l.length < 2) return html`<p class="note">${i.price ? `${money(i.price)} is the only price so far. Change it any time, and every price is kept here with its date.` : 'Type a price above. Each time it changes, the old one is kept here with its date.'}</p>`;
+  if (l.length < 2) return html`<p class="note">${i.price ? `${money(i.price)} is the only price so far${l[0] && l[0].s ? ` (${l[0].s}, ${full(l[0].d)})` : ''}. Change it any time, and every price is kept here with its date.` : 'Type a price above. Each time it changes, the old one is kept here with its date.'}</p>`;
   return html`<div class="tracker"><div class="sum1"><b>${money(i.price || ps[ps.length - 1])}</b>${m && html`<${Trend} from=${m.prev.p} to=${m.last.p} />`}<small>Lowest <b>${money(Math.min(...ps))}</b></small><small>Highest <b>${money(Math.max(...ps))}</b></small></div><${Line} l=${l} />
     <ul>${l.map((h, n) => ({ h, n })).reverse().map(({ h, n }) => html`<li key=${n}><span>${full(h.d)}${h.s ? `, ${h.s}` : ''}</span>${n > 0 && html`<${Trend} from=${l[n - 1].p} to=${h.p} />`}<b>${money(h.p)}</b>${n < l.length - 1 ? html`<button type="button" class="iconbtn" aria-label=${`Remove ${money(h.p)} from ${full(h.d)}`} title="Remove this one" onClick=${() => save({ ...i, was: i.was.filter((_x, j) => j !== n) }, 'Removed from the price tracker')}><${Icon} n="x" s=${12} /></button>` : html`<span style="width:28px;flex:none"></span>`}</li>`)}</ul></div>`;
 }

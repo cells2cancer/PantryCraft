@@ -45,5 +45,16 @@ async function restore(store, file, progress) {
   let recs = null, n = 0; await entries(file, async (name, b) => { if (name === 'kitchen.json') { const j = JSON.parse(b.toString()); if (j.format !== 'pantrycraft') throw new Error('That isn’t a Pantry Craft backup.'); recs = j.records; } else if (/^photos\/[0-9a-f]{20}\.jpg$/.test(name)) { await store.photo(b); if (++n % 50 === 0) progress(Math.min(0.98, n / 3000)); } }); if (!recs) throw new Error('That isn’t a Pantry Craft backup.');
   for (let i = 0; i < recs.length; i += 500) store.save(recs.slice(i, i + 500), 'import'); return { recipes: recs.filter(r => r.t === 'recipe').length, items: recs.filter(r => r.t === 'item').length, lost: 0 };
 }
-async function any(store, file, progress) { if (/\.paprikarecipes?$/i.test(file)) return paprika(store, file, progress); if (/\.json$/i.test(file)) return fromOld(store, file, progress); if (/\.pantrycraft$|\.zip$/i.test(file)) return restore(store, file, progress); throw new Error('Pantry Craft can’t read that kind of file.'); }
-module.exports = { hasOld, fromOld, any, backup };
+// A list of looked-up prices. It only fills in food that has no price yet, and the price tracker says where each one came from.
+async function prices(store, j) {
+  const { track, today } = await core('kitchen.js'), { words } = await core('parse.js'), key = i => words(`${i.name} ${i.brand || ''}`).join(' '), out = [];
+  for (const r of store.all()) {
+    if (r.t !== 'item' || r.d || +r.price > 0 || r.meal) continue; const p = j.list.find(x => x.id === r.id) || j.list.find(x => key(x) === key(r) && (!x.size || !r.size || x.size === r.size)); if (!p || !(p.price > 0)) continue;
+    out.push(track(r, { ...r, price: +(+p.price).toFixed(2), ...(p.size && (!r.size || p.fix) ? { size: p.size, sizeUnit: p.sizeUnit || 'oz' } : {}) }, j.date || today(), String(p.from || '').slice(0, 60)));
+  }
+  const n = out.length, ice = new Set(store.all().filter(p => p.t === 'place' && p.kind === 'freezer').map(p => p.id));
+  for (const id of j.frozen || []) { const r = out.find(x => x.id === id) || store.get(id); if (!r || r.d || !r.lots) continue; const lots = r.lots.map(l => (l.fz == null && !ice.has(l.place) ? { ...l, fz: true } : l)); if (lots.some((l, i) => l !== r.lots[i])) { const x = { ...r, lots }, at = out.indexOf(r); if (at >= 0) out[at] = x; else out.push(x); } }
+  if (out.length) store.save(out, 'import'); return { prices: n };
+}
+async function any(store, file, progress) { if (/\.json$/i.test(file) && (await fsp.stat(file)).size < 2e6) { let j; try { j = JSON.parse(await fsp.readFile(file, 'utf8')); } catch {} if (j && j.pantrycraft === 'prices' && Array.isArray(j.list)) return prices(store, j); } if (/\.paprikarecipes?$/i.test(file)) return paprika(store, file, progress); if (/\.json$/i.test(file)) return fromOld(store, file, progress); if (/\.pantrycraft$|\.zip$/i.test(file)) return restore(store, file, progress); throw new Error('Pantry Craft can’t read that kind of file.'); }
+module.exports = { hasOld, fromOld, any, backup, prices };

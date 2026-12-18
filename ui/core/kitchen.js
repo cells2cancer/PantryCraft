@@ -48,13 +48,16 @@ export class Kitchen {
     let g = 0; if (i.size) g = i.sizeUnit === 'ct' ? (f && f.each ? i.size * f.each : 0) : grams(i.size, i.sizeUnit, f) || (isVolume(i.sizeUnit) ? grams(i.size, i.sizeUnit, { cup: 240 }) : 0) || 0; else if (f && f.each >= 80 && !i.unit && f.aisle === 'P') g = f.each;   // three onions are three onions; one "carrots" is a bag of who knows how many
     return { food: id, key: id || '?' + ownKey(i.name), form, g };
   }
+  // In a freezer, or marked as frozen by hand: its date is on hold.
+  frozen(l) { if (l.fz != null) return l.fz; const p = this.all.get(l.place); return !!p && p.kind === 'freezer'; }
+  first(lots) { const k = l => (this.frozen(l) ? 'z' : '') + (l.exp || '9'); return [...lots].sort((a, b) => k(a).localeCompare(k(b))); }   // what to use first
   items() {
     if (this._items) return this._items; const skip = new Set(this.of('place').filter(p => p.skip).map(p => p.id));
-    this._items = this.of('item').map(i => { const n = i.lots.reduce((s, l) => s + l.n, 0), open = i.skip ? [] : i.lots.filter(l => !skip.has(l.place)), exp = i.lots.filter(l => l.exp && l.n > 0).map(l => l.exp).sort()[0] || ''; return { i, n, usable: open.reduce((s, l) => s + l.n, 0), exp, ...this.facts(i) }; });
+    this._items = this.of('item').map(i => { const n = i.lots.reduce((s, l) => s + l.n, 0), open = i.skip ? [] : i.lots.filter(l => !skip.has(l.place)), exp = i.lots.filter(l => l.exp && l.n > 0 && !this.frozen(l)).map(l => l.exp).sort()[0] || ''; return { i, n, usable: open.reduce((s, l) => s + l.n, 0), exp, ...this.facts(i) }; });
     this._by = new Map(); for (const x of this._items) (this._by.get(x.key) || this._by.set(x.key, []).get(x.key)).push(x); return this._items;
   }
   aisle(x) { const f = x.food && FOODS.get(x.food); if (x.i.meal) return 'Cooked meals'; if (x.i.aisle) return x.i.aisle; if (f) return x.form === 'frozen' && ['P', 'M', 'F', 'W'].includes(f.aisle) ? 'Frozen' : x.form === 'canned' && ['P', 'M', 'F'].includes(f.aisle) ? AISLES.C : x.form === 'dried' && f.bean ? AISLES.G : x.form === 'dried' && ['P', 'M'].includes(f.aisle) ? 'Dried & freeze-dried' : AISLES[f.aisle]; const c = x.i.cat || ''; return /dehydrated|freeze/i.test(c) ? 'Dried & freeze-dried' : /meat/i.test(c) ? AISLES.M : /drink/i.test(c) ? AISLES.J : /soup|meals - canned|sauce/i.test(c) ? AISLES.C : /dessert|treat|chips/i.test(c) ? AISLES.K : /bread/i.test(c) ? AISLES.W : /season/i.test(c) ? AISLES.H : AISLES.O; }
-  soon(days = 30) { const l = []; for (const x of this.items()) for (const lot of x.i.lots) if (lot.n > 0 && (lot.exp ? daysTo(lot.exp) <= days : false)) l.push({ x, lot, days: daysTo(lot.exp) }); return l.sort((a, b) => a.days - b.days); }
+  soon(days = 30) { const l = []; for (const x of this.items()) for (const lot of x.i.lots) if (lot.n > 0 && lot.exp && !this.frozen(lot) && daysTo(lot.exp) <= days) l.push({ x, lot, days: daysTo(lot.exp) }); return l.sort((a, b) => a.days - b.days); }
   worth() { return this.items().reduce((s, x) => s + x.n * (x.i.price || 0), 0); }
 
   // ---- matching ----

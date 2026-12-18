@@ -31,6 +31,11 @@ export const qty = n => { const r = Math.round(n * 100) / 100; return Number.isI
 export const day = (s, o = { month: 'short', day: 'numeric' }) => (s ? new Date(s + 'T12:00').toLocaleDateString('en-US', o) : '');
 export function until(s) { if (!s) return ''; const n = daysTo(s); if (n === 0) return 'Use today'; if (n === 1) return 'Use by tomorrow'; if (n < 0) return n > -31 ? `${plural(-n, 'day')} past its date` : n > -365 ? `${plural(Math.round(-n / 30), 'month')} past its date` : `Over a year past its date`; if (n <= 45) return `Use within ${plural(n, 'day')}`; return 'Best by ' + day(s, { month: 'short', year: 'numeric' }); }
 export const dateTone = s => { if (!s) return ''; const n = daysTo(s); return n < 0 ? 'late' : n <= 30 ? 'soon' : ''; };
+// "Use within 5 days", or a blue "Frozen" when the date is on hold.
+export function When({ lot, more }) {
+  if (!lot) return ''; const K = S.K; if (!K.frozen(lot)) return lot.exp ? html`<span class=${'when1 ' + dateTone(lot.exp)}>${until(lot.exp)}${more && html`<small>${more}</small>`}</span>` : '';
+  const n = lot.exp ? daysTo(lot.exp) : 0; return html`<span class="when1 ice"><${Icon} n="freezer" s=${13} />Frozen${lot.exp && html` <small>(${n < 0 ? until(lot.exp).toLowerCase() : 'date says ' + day(lot.exp, { month: 'short', day: 'numeric', year: 'numeric' })})</small>`}</span>`;
+}
 export const SU = { oz: 'oz', lb: 'lb', g: 'g', kg: 'kg', floz: 'fl oz', ml: 'ml', l: 'L', ct: 'count' };
 export const sizeOf = i => (i.size ? `${i.size} ${SU[i.sizeUnit] || i.sizeUnit}` : '');
 export const time = m => (!m ? '' : m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ''}` : plural(Math.round(m / 1440), 'day'));
@@ -66,11 +71,22 @@ export function Pips({ s }) {
 }
 export const verdict = s => (!s.need ? 'No ingredients listed' : s.miss ? `Missing ${s.miss}` : s.swaps ? `${plural(s.swaps, 'swap')} needed` : 'You have everything');
 export const tone = s => (s.miss ? 'no' : s.swaps ? 'sw' : 'ok');
-// Right click, or press and hold on a phone, for what you can do with a recipe.
+// Right click, or press and hold on a phone, opens a small menu about that thing.
+export function useHold(menu, click) {
+  const hold = useRef({}), h = hold.current, ask = (x, y) => set({ menu: { ...menu, x, y } }), stop = () => clearTimeout(h.t);
+  return {
+    onContextMenu: e => { e.preventDefault(); stop(); if (h.did) return; if (e.pointerType === 'touch') h.did = true; const b = e.currentTarget.getBoundingClientRect(); ask(e.clientX || b.left + 20, e.clientY || b.top + 40); },
+    onPointerDown: e => { h.did = false; stop(); if (e.pointerType !== 'mouse') { h.x = e.clientX; h.y = e.clientY; h.t = setTimeout(() => { h.did = true; if (navigator.vibrate) navigator.vibrate(15); ask(h.x, h.y); }, 480); } },
+    onPointerMove: e => Math.hypot(e.clientX - h.x, e.clientY - h.y) > 10 && stop(), onPointerUp: stop, onPointerCancel: stop, onClick: e => { if (h.did) { h.did = false; e.preventDefault(); return; } click(e); },
+  };
+}
+export function Menu({ title, items, x, y }) {
+  const box = useRef(), [at, setAt] = useState(null), opened = useRef(Date.now()), off = () => set({ menu: null });
+  useEffect(() => { const b = box.current && box.current.getBoundingClientRect(); if (b) { setAt({ left: Math.max(8, Math.min(x, innerWidth - b.width - 8)), top: Math.max(8, Math.min(y, innerHeight - b.height - 8)) }); box.current.querySelector('button').focus({ preventScroll: true }); } const k = e => { if (e.key === 'Escape') { e.stopPropagation(); off(); } else if (['ArrowDown', 'ArrowUp'].includes(e.key) && box.current) { e.preventDefault(); const l = [...box.current.querySelectorAll('button')]; l[(l.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus(); } }; window.addEventListener('keydown', k, true); window.addEventListener('resize', off); return () => { window.removeEventListener('keydown', k, true); window.removeEventListener('resize', off); }; }, [x, y]);
+  return html`<div class="ctxback" onPointerDown=${e => { if (e.target === e.currentTarget && Date.now() - opened.current > 250) off(); }} onContextMenu=${e => { e.preventDefault(); if (Date.now() - opened.current > 600) off(); }}><div class="ctx" role="menu" ref=${box} style=${at ? `left:${at.left}px;top:${at.top}px` : 'visibility:hidden'}><b>${title}</b>${items.map(i => (i.head ? html`<small class="sub">${i.head}</small>` : html`<button type="button" role="menuitem" class=${i.cls || ''} onClick=${() => { off(); i.do(); }}><${Icon} n=${i.icon} s=${16} />${i.text}${i.on && html`<${Icon} n="check" s=${14} />`}</button>`))}</div></div>`;
+}
 export function Card({ r, s, onClick, extra }) {
-  const hold = useRef({}), h = hold.current, ask = (x, y) => set({ menu: { id: r.id, x, y } }), stop = () => clearTimeout(h.t);
-  s = s || S.K.status(r); return html`<button type="button" class="card" onContextMenu=${e => { e.preventDefault(); stop(); if (h.did) return; if (e.pointerType === 'touch') h.did = true; const b = e.currentTarget.getBoundingClientRect(); ask(e.clientX || b.left + 20, e.clientY || b.top + 40); }}
-    onPointerDown=${e => { h.did = false; stop(); if (e.pointerType !== 'mouse') { h.x = e.clientX; h.y = e.clientY; h.t = setTimeout(() => { h.did = true; if (navigator.vibrate) navigator.vibrate(15); ask(h.x, h.y); }, 480); } }} onPointerMove=${e => Math.hypot(e.clientX - h.x, e.clientY - h.y) > 10 && stop()} onPointerUp=${stop} onPointerCancel=${stop} onClick=${e => { if (h.did) { h.did = false; e.preventDefault(); return; } (onClick || (() => go('recipe', { id: r.id })))(); }}><${Photo} h=${r.photo} alt="" />${r.fav && html`<span class="fav"><${Icon} n="heart" s=${14} fill=${true} /></span>`}<span class="t">${r.name}</span><${Pips} s=${s} /><span class="m"><b class=${tone(s)}>${verdict(s)}</b><span>${extra || [s.per && s.priced > 0.6 ? `${money(s.per)} a serving` : s.cost && s.priced > 0.6 ? `${money(s.cost)} in all` : '', time(r.mins)].filter(Boolean).join(', ') || '\u00a0'}</span></span></button>`;
+  s = s || S.K.status(r); const hold = useHold({ kind: 'recipe', id: r.id }, onClick || (() => go('recipe', { id: r.id }))); return html`<button type="button" class="card" ...${hold}><${Photo} h=${r.photo} alt="" />${r.fav && html`<span class="fav"><${Icon} n="heart" s=${14} fill=${true} /></span>`}<span class="t">${r.name}</span><${Pips} s=${s} /><span class="m"><b class=${tone(s)}>${verdict(s)}</b><span>${extra || [s.per && s.priced > 0.6 ? `${money(s.per)} a serving` : s.cost && s.priced > 0.6 ? `${money(s.cost)} in all` : '', time(r.mins)].filter(Boolean).join(', ') || '\u00a0'}</span></span></button>`;
 }
 // Shows more as you scroll, so two thousand recipes open as fast as twenty.
 export function More({ list, size = 48, children }) {
