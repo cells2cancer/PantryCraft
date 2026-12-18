@@ -1,16 +1,12 @@
 {
-  "version": "1.0.1",
-  "file": "pantrycraft-1.0.1.asar",
-  "size": 1133997,
-  "sha256": "ecdd68c63cddbbbfac321edf3f421c435e5cb2a84be942873a71953f8472372f",
+  "version": "1.1.0",
+  "file": "pantrycraft-1.1.0.asar",
+  "size": 1136100,
+  "sha256": "fdfe1f087a401128451b7437d16bf7b4d9744336e822d9294803ccb76897719b",
   "needs": "1.0.0",
   "notes": [
-    "Your food's value, as a chart, on Home and Pantry",
-    "Paste a photo from the clipboard",
-    "Add anything to What you always have",
-    "Tick what goes on the shopping list first",
-    "Clear meals off the plan",
-    "Right click or press and hold a recipe to archive it",
-    "Better prices, and recipe steps keep amounts like 1.25 cups"
+    "New look: red and yellow",
+    "Price tracker: every food keeps all its old prices",
+    "Price changes: see what went up or down"
   ]
 }

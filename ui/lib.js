@@ -1,5 +1,5 @@
 import { h, html, render, useState, useEffect, useRef, useMemo, useLayoutEffect } from './vendor.js';
-import { Kitchen, today, addDays, daysTo } from './core/kitchen.js';
+import { track, Kitchen, today, addDays, daysTo } from './core/kitchen.js';
 import { api, pic, isApp } from './api.js';
 export { h, html, render, useState, useEffect, useRef, useMemo, useLayoutEffect, api, pic, isApp, today, addDays, daysTo };
 
@@ -15,9 +15,9 @@ export const keep = p => set(s => ({ page: { ...s.page, ...p } }));       // rem
 // ---- changing things ----
 export const uid = t => `${t}-${crypto.getRandomValues(new Uint32Array(3)).reduce((s, n) => s + n.toString(36), '')}`;
 // Saves records, shows them straight away, and gives back a way to undo it.
-export function save(list, say) {
-  list = [].concat(list).filter(Boolean); if (!list.length) return () => {}; const was = list.map(r => S.K.get(r.id) || { id: r.id, d: true });
-  S.K.apply(list); set({ v: S.v + 1 }); api.save(list).catch(e => toast(e.message, 'bad')); const undo = () => save(was); if (say) toast(say, 'ok', undo); return undo;
+export function save(list, say, o = {}) {
+  list = [].concat(list).filter(Boolean); if (!list.length) return () => {}; const was = list.map(r => S.K.get(r.id) || { id: r.id, d: true }); if (!o.asIs) list = list.map((r, i) => (was[i].t === 'item' && !r.d ? track(was[i], r, today(), o.store) : r));
+  S.K.apply(list); set({ v: S.v + 1 }); api.save(list).catch(e => toast(e.message, 'bad')); const undo = () => save(was, null, { asIs: true }); if (say) toast(say, 'ok', undo); return undo;
 }
 export const remove = (ids, say) => save([].concat(ids).map(id => ({ id, d: true })), say);
 export function toast(text, kind = 'ok', undo) { const id = Math.random(); set(s => ({ toasts: [{ id, text, kind, undo }] })); setTimeout(() => set(s => ({ toasts: s.toasts.filter(t => t.id !== id) })), undo ? 8000 : kind === 'ok' ? 3500 : 8000); }

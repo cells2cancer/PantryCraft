@@ -23,3 +23,7 @@ test('strangers and other websites stay out', async () => {
   assert.equal(await ask('/pc/sync', { method: 'POST', headers: { 'x-pantry': 'web' }, body: '{}' }), 401); assert.equal(await ask('/pc/sync', { method: 'POST', headers: { 'x-pantry': 'web', origin: 'http://evil.example' }, body: '{}' }), 403); assert.equal(await ask('/pc/photo/' + 'a'.repeat(20)), 401); assert.equal(await ask('/../main/server.js'), 404); assert.equal(await ask('/server.html'), 404); assert.equal(await ask('/'), 200); assert.equal(await ask('/core/foods.js'), 200);
   for (let i = 0; i < 10; i++) assert.equal(await ask('/pc/pair', { method: 'POST', body: '{"code":"000000"}' }), 403); assert.equal(await ask('/pc/pair', { method: 'POST', body: '{"code":"123456"}' }), 429); h.srv.stop();
 });
+test('two people changing a price keep both in the tracker', () => {
+  const a = { d: '2026-01-01', p: 1, at: 1 }, x = { d: '2026-02-01', p: 2, at: 2 }, y = { d: '2026-01-15', p: 3, at: 3 }, b = { id: 'i', t: 'item', name: 'Corn', price: 1, was: [a], lots: [] };
+  assert.deepEqual(merge(b, { ...b, price: 2, was: [a, x] }, { ...b, price: 3, was: [a, y] }).was, [a, y, x]); assert.deepEqual(merge({ ...b, was: [a, x] }, { ...b, was: [x] }, { ...b, was: [a, x, y] }).was, [y, x]);
+});

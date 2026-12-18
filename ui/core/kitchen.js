@@ -143,6 +143,11 @@ export class Kitchen {
     return { qty: amount(g, f), packs: pack && !loose ? Math.max(1, Math.ceil((g || 1) / pack - 0.05)) : 1, price: about, src: u ? u.src : null, aisle, ...(buyG ? count ? { size: Math.max(1, Math.round(buyG / f.each)), sizeUnit: 'ct' } : loose ? (buyG > 440 ? { size: Math.ceil(buyG / 453.6 * 4 - .1) / 4, sizeUnit: 'lb' } : { size: Math.ceil(buyG / 28.35), sizeUnit: 'oz' }) : f.id === 'egg' ? { size: 12, sizeUnit: 'ct' } : { size: pack > 560 ? Math.round(pack / 28.35) : Math.round(pack / 28.35 * 10) / 10, sizeUnit: 'oz' } : {}) };
   }
 }
+// Every price a food has had: { d: day, p: price, s: store, at: when it was typed }.
+export function track(old, r, d, store) {
+  const a = +((old && old.price) || 0), b = +(r.price || 0); if (!old || r.t !== 'item' || a === b || !b || r.was !== old.was) return r;
+  return { ...r, was: [...(old.was || (a ? [{ d: today(new Date(old.added || Date.now())), p: a }] : [])), { d, p: b, at: Date.now(), ...(store ? { s: store } : {}) }].slice(-200) };
+}
 const PL = { tomato: 'Tomatoes', potato: 'Potatoes', leaf: 'Leaves', loaf: 'Loaves' };
 export function label(id, form) {              // "black bean" the way you'd write it on a list
   const f = FOODS.get(id); if (!f) return id; let n = f.id;

@@ -27,7 +27,7 @@ function boot() {
   };
   ipcMain.handle('pc', async (e, name, ...a) => { if (!w || e.sender !== w.webContents || !Object.hasOwn(api, name)) return { error: 'Not allowed' }; try { return { ok: await api[name](...a) }; } catch (err) { return { error: err.message || String(err) }; } });
   function makeWindow() {
-    w = new BrowserWindow({ width: 760, height: 640, minWidth: 560, minHeight: 460, show: false, backgroundColor: '#f3f6f8', icon, title: 'Pantry Craft Server', titleBarStyle: 'hidden', titleBarOverlay: { color: '#f3f6f8', symbolColor: '#3d4f63', height: 34 }, webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false } });
+    w = new BrowserWindow({ width: 760, height: 640, minWidth: 560, minHeight: 460, show: false, backgroundColor: '#faf7f4', icon, title: 'Pantry Craft Server', titleBarStyle: 'hidden', titleBarOverlay: { color: '#faf7f4', symbolColor: '#5a403a', height: 34 }, webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false } });
     w.removeMenu(); w.loadFile(path.join(__dirname, '..', 'ui', 'server.html')); w.once('ready-to-show', () => { if (!process.argv.includes('--hidden')) w.show(); }); w.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); w.webContents.on('will-navigate', e => e.preventDefault());
     w.on('close', e => { if (!quitting && tray) { e.preventDefault(); w.hide(); if (!cfg.told) { cfg.told = true; save(); if (Notification.isSupported()) new Notification({ title: 'Pantry Craft Server is still running', body: 'It’s by the clock. Right-click it there to stop it.' }).show(); } } }); w.on('closed', () => { w = null; });
   }

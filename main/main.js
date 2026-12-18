@@ -50,7 +50,7 @@ function boot() {
 
   function makeWindow() {
     const b = cfg.window || { width: 1280, height: 820 };
-    w = new BrowserWindow({ ...b, minWidth: 420, minHeight: 520, show: false, backgroundColor: '#f3f6f8', icon, title: 'Pantry Craft', titleBarStyle: 'hidden', titleBarOverlay: { color: '#f3f6f8', symbolColor: '#3d4f63', height: 34 }, webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, nodeIntegration: false } });
+    w = new BrowserWindow({ ...b, minWidth: 420, minHeight: 520, show: false, backgroundColor: '#faf7f4', icon, title: 'Pantry Craft', titleBarStyle: 'hidden', titleBarOverlay: { color: '#faf7f4', symbolColor: '#5a403a', height: 34 }, webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, nodeIntegration: false } });
     w.removeMenu(); if (cfg.max) w.maximize(); w.loadFile(path.join(__dirname, '..', 'ui', 'index.html')); w.once('ready-to-show', () => { if (!process.env.PC_HIDDEN) w.show(); });
     w.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; }); w.webContents.on('will-navigate', e => e.preventDefault());
     w.on('close', () => { cfg.max = w.isMaximized(); cfg.window = w.getNormalBounds(); save(); }); w.on('closed', () => { w = null; });

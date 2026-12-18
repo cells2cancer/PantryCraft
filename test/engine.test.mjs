@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { parseLine, which, need, lines, scaled, serves, minutes, tidy } from '../ui/core/parse.js';
-import { Kitchen, today, addDays } from '../ui/core/kitchen.js';
+import { Kitchen, today, addDays, track } from '../ui/core/kitchen.js';
 const id = s => parseLine(s).opts.map(o => o.id + (o.form ? '/' + o.form : '')).join(' | ');
 test('reads what a line is about', () => {
   for (const [s, w] of [['1 15 oz. can black beans ($0.79)', 'black bean/canned'], ['2 cups freshly grated sharp cheddar cheese', 'cheddar'], ['1/2 cup half and half', 'half and half'], ['3 Tbsp hot sauce', 'hot sauce'], ['1 cup cooked shredded chicken', 'cooked chicken'], ['salt and pepper to taste', 'salt | black pepper'], ['1 cup chicken or vegetable broth', 'chicken broth | vegetable broth'], ['1 tsp dried oregano', 'oregano/dried'], ['1 (14.5-oz) can diced tomatoes', 'canned tomato/canned'], ['2 chicken thighs (boneless & skinless (about 1 lb.) $3.20)', 'chicken thigh'], ['1 pinch red pepper', 'crushed red pepper'], ['1 cup corn masa flour', 'masa harina'], ['strawberry cake', ''], ['½ tsp. garlic powder', 'garlic powder'], ['Juice of 1 lemon', 'lemon']]) assert.equal(id(s), w, s);
@@ -33,4 +33,10 @@ test('treats anything you typed in as always there', () => {
 test('doesn’t buy a giant can for a spoonful', () => {
   const K = new Kitchen([{ id: 'p', t: 'place', name: 'Trail', skip: true }, { id: 'i', t: 'item', name: 'Dehydrated Chopped Onions', size: 23, sizeUnit: 'oz', price: 11.47, form: 'dried', lots: [{ id: 'l', n: 1, place: 'p', exp: '' }] }]);
   const b = K.shop('dried onion', 'dried', 10); assert.ok(b.price > 1 && b.price < 2, String(b.price)); assert.equal(b.product, undefined);
+});
+test('keeps every price a food has had', () => {
+  let i = { id: 'i', t: 'item', name: 'Coffee', price: 5, added: Date.parse('2026-01-02T12:00'), lots: [] };
+  const set = (p, d, s) => { i = track(i, { ...i, price: p }, d, s); }; set(6, '2026-02-01', 'Walmart'); set(6, '2026-03-01'); set(5.5, '2026-04-01'); i = track(i, { ...i, name: 'Coffee beans' }, '2026-05-01');
+  assert.deepEqual(i.was.map(h => [h.d, h.p, h.s || '']), [['2026-01-02', 5, ''], ['2026-02-01', 6, 'Walmart'], ['2026-04-01', 5.5, '']]);
+  assert.equal(track({ ...i, price: 0, was: undefined }, { ...i, price: 3, was: undefined }, '2026-06-01').was.length, 1);
 });

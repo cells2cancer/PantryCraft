@@ -10,6 +10,8 @@ function lots(base, mine, now) {                 // amounts add up: two people e
   return out.filter(l => l.n > 0);
 }
 function set(base, mine, now) { const b = new Set(base || []), m = new Set(mine || []), o = (now || []).filter(x => m.has(x) || !b.has(x)); for (const x of m) if (!b.has(x) && !o.includes(x)) o.push(x); return o; }
+const key = h => `${h.d}|${h.p}|${h.at || ''}`;
+function past(base, mine, now) { const b = new Set((base || []).map(key)), m = new Set((mine || []).map(key)), o = (now || []).filter(h => m.has(key(h)) || !b.has(key(h))), n = new Set(o.map(key)); for (const h of mine || []) if (!b.has(key(h)) && !n.has(key(h))) o.push(h); return o.sort((x, y) => x.d.localeCompare(y.d) || (x.at || 0) - (y.at || 0)); }
 function merge(base, mine, now) {
   if (!now || now.d) return mine && mine.d ? now || mine : mine; if (!base) base = {};
   if (mine.d) return same(base, now) ? mine : now;   // someone kept working on what I threw away: keep theirs
@@ -17,6 +19,7 @@ function merge(base, mine, now) {
   for (const k of new Set([...Object.keys(base), ...Object.keys(mine)])) {
     if (same(base[k], mine[k])) continue;
     if (k === 'lots') out.lots = lots(base.lots, mine.lots, now.lots);
+    else if (k === 'was') out.was = past(base.was, mine.was, now.was);
     else if (['tags', 'always', 'not', 'items', 'made'].includes(k)) out[k] = set(base[k], mine[k], now[k]);
     else if (mine[k] === undefined) delete out[k]; else out[k] = mine[k];
   }
