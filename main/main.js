@@ -67,7 +67,7 @@ function boot() {
     protocol.handle('pc', async q => { const u = new URL(q.url), h = u.pathname.slice(1); if (u.host !== 'photo' || !okHash(h)) return new Response('', { status: 404 }); if (!store.has(h) && sync && sync.state.on) await sync.one(h).catch(() => {}); const f = u.searchParams.has('s') ? await store.small(h) : store.file(h), b = f && (await fsp.readFile(f).catch(() => null)); return b ? new Response(b, { headers: { 'Content-Type': sniff(b), 'Cache-Control': 'max-age=31536000, immutable' } }) : new Response('', { status: 404 }); });
     upd = new Updates({ data, version: app.getVersion(), base: (global.__pantry || {}).base || app.getVersion(), get: (u, o) => net.fetch(u, { cache: 'no-store', ...o }), home: app.isPackaged ? null : process.env.PC_UPDATES, onChange: push });
     makeWindow(); join(); setTimeout(() => store.daily().catch(() => {}), 20000);
-    const see = () => upd.check().catch(() => {}); setTimeout(see, process.env.PC_UPDATES ? 500 : 9000); setInterval(see, 4 * 3600e3);
+    const see = () => upd.check().catch(() => setTimeout(see, 10 * 60e3)); setTimeout(see, process.env.PC_UPDATES ? 500 : 9000); setInterval(() => upd.check().catch(() => {}), 3600e3);
     if (process.env.PC_TEST) global.__pc = { store, api, cfg, look, sync: () => sync };
   });
 }

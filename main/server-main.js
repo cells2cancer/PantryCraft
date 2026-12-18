@@ -38,9 +38,9 @@ function boot() {
     look.init(require('./get'), b => store.photo(b)); srv = new Server(store, cfg, save, push, { barcode: look.barcode, recipe: look.recipe });
     try { await srv.start(); } catch (e) { problem = `The server could not start (${e.code || e.message}).`; }
     if (first && isWin && app.isPackaged) app.setLoginItemSettings({ openAtLogin: true, args: ['--hidden'] }); makeWindow();
-    try { tray = new Tray(isWin ? icon : nativeImage.createFromPath(icon).resize({ width: 16 })); tray.setToolTip('Pantry Craft Server'); tray.on('click', show); tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Open', click: show }, { type: 'separator' }, { label: 'Stop the server', click: quit }])); } catch {}
+    try { tray = new Tray(isWin ? icon : nativeImage.createFromPath(icon).resize({ width: 16 })); tray.setToolTip('Pantry Craft Server'); tray.on('click', show); tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Open', click: show }, { label: 'Check for updates', click: () => { show(); upd.check().catch(() => {}); } }, { type: 'separator' }, { label: 'Stop the server', click: quit }])); } catch {}
     upd = new Updates({ data, version: app.getVersion(), base: (global.__pantry || {}).base || app.getVersion(), get: (u, o) => net.fetch(u, { cache: 'no-store', ...o }), home: app.isPackaged ? null : process.env.PC_UPDATES, onChange: push });
-    const see = () => upd.check().catch(() => {}); setTimeout(see, 9000); setInterval(see, 4 * 3600e3); setTimeout(() => store.daily().catch(() => {}), 20000); setInterval(() => store.daily().catch(() => {}), 6 * 3600e3); setInterval(push, 60000);
+    const see = () => upd.check().catch(() => setTimeout(see, 10 * 60e3)); setTimeout(see, process.env.PC_UPDATES ? 500 : 9000); setInterval(() => upd.check().catch(() => {}), 3600e3); setTimeout(() => store.daily().catch(() => {}), 20000); setInterval(() => store.daily().catch(() => {}), 6 * 3600e3); setInterval(push, 60000);
     if (process.env.PC_TEST) global.__pc = { store, srv, cfg, api };
   });
 }
