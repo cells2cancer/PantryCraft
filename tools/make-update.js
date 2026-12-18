@@ -1,0 +1,12 @@
+// Packs the app into one small file and writes the note the Update button reads. Both the app and the server use the same file.
+//   node tools/make-update.js "First change" "Second change"
+const asar = require('@electron/asar'), fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os');
+const root = path.join(__dirname, '..'), pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'))), v = process.env.VERSION || pkg.version, out = process.env.OUT || path.join(root, 'updates'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pcu-')), file = `pantrycraft-${v}.asar`;
+(async () => {
+  for (const d of ['main', 'ui', 'assets']) fs.cpSync(path.join(root, d), path.join(dir, d), { recursive: true });
+  const need = new Set(), add = n => { if (need.has(n)) return; need.add(n); const p = path.join(root, 'node_modules', n); for (const d of Object.keys(JSON.parse(fs.readFileSync(path.join(p, 'package.json'))).dependencies || {})) add(d); fs.cpSync(p, path.join(dir, 'node_modules', n), { recursive: true }); }; Object.keys(pkg.dependencies).forEach(add);
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'pantry-craft', version: v, main: 'main/boot.js' })); fs.mkdirSync(out, { recursive: true }); for (const f of fs.readdirSync(out)) if (f.endsWith('.asar')) fs.rmSync(path.join(out, f));
+  await asar.createPackage(dir, path.join(out, file)); fs.rmSync(dir, { recursive: true }); const b = fs.readFileSync(path.join(out, file));
+  // "needs" is the oldest installed setup this can run on. Raise it when Electron changes.
+  fs.writeFileSync(path.join(out, 'latest.json'), JSON.stringify({ version: v, file, size: b.length, sha256: crypto.createHash('sha256').update(b).digest('hex'), needs: pkg.updateNeeds || '1.0.0', notes: process.argv.slice(2) }, null, 2) + '\n'); console.log(file, (b.length / 1e6).toFixed(2) + ' MB');
+})();

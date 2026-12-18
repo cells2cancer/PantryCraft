@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "file": "pantrycraft-1.0.0.asar",
+  "size": 1106478,
+  "sha256": "3277aac04b7b48b9c4a52abe98bef70f7576189acdfb9cc5f6884706accbb4f7",
+  "needs": "1.0.0",
+  "notes": [
+    "The first version, new from scratch"
+  ]
+}
