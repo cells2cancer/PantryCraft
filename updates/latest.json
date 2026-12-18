@@ -1,11 +1,11 @@
 {
-  "version": "1.1.0",
-  "file": "pantrycraft-1.1.0.asar",
-  "size": 1136100,
-  "sha256": "fdfe1f087a401128451b7437d16bf7b4d9744336e822d9294803ccb76897719b",
+  "version": "1.1.1",
+  "file": "pantrycraft-1.1.1.asar",
+  "size": 1137579,
+  "sha256": "fbfed3e95bbc4d371cacd49362c6b63a11b647c0e854b2a3e5ab9fd0def06333",
   "needs": "1.0.0",
   "notes": [
-    "New look: red and yellow",
+    "Calmer colors: light background with a soft paprika red",
     "Price tracker: every food keeps all its old prices",
     "Price changes: see what went up or down"
   ]
