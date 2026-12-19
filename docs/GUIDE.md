@@ -29,6 +29,7 @@ The same guide is built into the app: open **Settings**, then **Open the guide**
 - [Recipes](#recipes)
 - [Meal plan](#meal-plan)
 - [Shopping](#shopping)
+- [Swaps and tools](#swaps-and-tools)
 - [Settings](#settings)
 - [Where the prices come from](#where-the-prices-come-from)
 
@@ -433,6 +434,71 @@ If the receipt says something different from the total, type it under **Receipt 
 - **What you've spent** shows six months. **Add a receipt total** counts a trip you didn't put away here.
 - **Empty the list** takes off everything that isn't ticked yet.
 - **Print** makes a paper list, or a PDF on a phone.
+
+## Swaps and tools
+
+<p align="center"><img src="pictures/swaps.webp" alt="The Swaps and tools page"></p>
+
+A kitchen library for when you're out of something, or need to know how much, how hot or how long. All of it is inside the app, so it works with no internet. It stays on this page and never shows up in your recipes or your pantry. On a phone, the button at the bottom says **Swaps**.
+
+**Search everything at once.** Type a food, a tool or a problem, like `buttermilk`, `rolling pin` or `cookies too flat`. Or ask a question:
+
+- `how many ml in 2 cups`
+- `1 cup flour in grams`
+- `350 F to C`
+- `3/4 cup butter in sticks`
+
+<p align="center"><img src="pictures/phone-swaps.webp" alt="Searching for egg on a phone, and what to use in its place"></p>
+
+### Swaps
+
+More than 370 ingredients and what to use in their place.
+
+<p align="center"><img src="pictures/swap.webp" alt="What to use in place of an egg"></p>
+
+1. Click an ingredient to see everything that can stand in for it, what each one is good for, and how to do it.
+2. Change **I need** to the amount your recipe calls for. Every swap changes with it.
+3. **You have this** marks a swap that's already in your pantry.
+4. Click **Dairy**, **Egg**, **Gluten**, **Nuts**, **Soy**, **Meat** or **Fish** at the top to hide swaps that have it.
+
+**For an allergy, read the label every time.** The marks say what a food usually has in it, not what's in your package.
+
+### Calculators
+
+<p align="center"><img src="pictures/calculators.webp" alt="The calculators"></p>
+
+**Convert a measure** turns cups, spoons, ounces, grams and milliliters into each other. Pick a food to go between cups and grams, because a cup of flour weighs less than a cup of honey. It also shows half, a third, double and triple.
+
+| Calculator | What it does |
+|---|---|
+| **Oven temperature** | Fahrenheit, Celsius, gas mark, convection and air fryer |
+| **Make more or less of a recipe** | Paste the ingredients and change the servings |
+| **Use a different pan** | How much to make when your pan doesn't match |
+| **When to start the roast** | When it goes in, so it's ready when you want to eat |
+| **Turkey planner** | What size, how long to thaw, when to put it in |
+| **Thawing time** | In the fridge or in cold water |
+| **Rice, grains and beans** | Water, time and how much you get |
+| **Feeding a crowd** | How much to buy for any number of people |
+| **Fresh and dried herbs**, **Kinds of salt**, **Kinds of yeast**, **Egg sizes** | One kind into another |
+| **High altitude** | Baking changes and the boiling point where you live |
+| **Which is the better buy** | Two packages, by the ounce or each |
+| **Coffee, tea and brine** | How much for how much water |
+
+### Ways to cook
+
+- **Change how it's cooked** takes a recipe's time and heat and gives you the time for another way, like oven to slow cooker, or oven to air fryer.
+- **Every way to cook a food** has more than 50 foods, with the heat and time for the oven, air fryer, grill, pressure cooker, microwave and more.
+- **When you don't have the tool** says what to use in place of a rolling pin, a Dutch oven, a steamer, parchment paper and about 50 more.
+
+### Look it up
+
+Forty lists: safe cooking temperatures, how long food keeps, what to do when the power goes out, how to fix a dish that went wrong, candy stages, how much is in a can, cooking words, basic recipes, what freezes well, and more.
+
+### Where the numbers come from
+
+Anything with a source says so under it, like the USDA, a state university extension or King Arthur Baking. Anything without one is ordinary kitchen practice. Ovens, pans and cuts of meat differ, so use a thermometer for meat and go by that, not the clock.
+
+This page isn't for canning. For that, follow a tested recipe from the USDA or your state's extension office.
 
 ## Settings
 

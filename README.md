@@ -46,6 +46,10 @@ More help: [Windows](docs/GUIDE.md#windows), [Linux](docs/GUIDE.md#linux), [Andr
 
 <p align="center"><img src="docs/pictures/shop.webp" alt="The Shopping page"></p>
 
+**Swaps & tools.** Out of eggs? Search more than 370 ingredients for what to use instead, and how. There are calculators for measures, pans, roasts and more, other ways to cook things, and lists to look things up in. It all works without the internet.
+
+<p align="center"><img src="docs/pictures/swaps.webp" alt="The Swaps and tools page"></p>
+
 **On your phone.** The Android app keeps its own copy, so the shopping list is there at the store. Changes are shared when you're home again.
 
 <p align="center"><img src="docs/pictures/phone.webp" alt="PantryCraft on a phone"></p>
