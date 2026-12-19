@@ -1,4 +1,4 @@
-import { html, S, useS, useState, useMemo, useRef, save, set, sheet, go, money, plural, qty, until, dateTone, Icon, Btn, Photo, Card, today, addDays, placeName, attempt, api, toast, isApp } from './lib.js';
+import { html, S, useS, useState, useMemo, useRef, save, set, sheet, go, money, plural, qty, until, dateTone, Icon, Btn, Photo, Card, today, addDays, placeName, attempt, api, toast, isApp, isPhone, isPc } from './lib.js';
 import { FOODS, label } from './core/kitchen.js';
 import { words, which } from './core/parse.js';
 import { Worth } from './worth.js';
@@ -47,5 +47,5 @@ function Welcome() {
     ${old && html`<button type="button" class="door main" onClick=${start}><${Icon} n="box" s=${26} /><b>Bring over my old Pantry Craft</b><span>All your recipes, photos, food and prices. The old app stays as it is.</span></button>`}
     ${isApp && html`<button type="button" class="door" onClick=${() => go('settings', { open: 'server' })}><${Icon} n="pc" s=${26} /><b>Connect to my server</b><span>Use the kitchen that’s already on another computer at home.</span></button>`}
     <button type="button" class="door" onClick=${blank}><${Icon} n="plus" s=${26} /><b>Start with an empty kitchen</b><span>Add food and recipes yourself.</span></button>
-    ${isApp && html`<button type="button" class="door" onClick=${async () => { const r = await attempt(() => api.importFile()); if (r) toast(`Brought in ${plural(r.recipes, 'recipe')}.`); }}><${Icon} n="file" s=${26} /><b>Open a file</b><span>A Pantry Craft backup, or recipes from Paprika.</span></button>`}</div>`}</div>`;
+    ${isPc && html`<button type="button" class="door" onClick=${async () => { const r = await attempt(() => api.importFile()); if (r) toast(`Brought in ${plural(r.recipes, 'recipe')}.`); }}><${Icon} n="file" s=${26} /><b>Open a file</b><span>A Pantry Craft backup, or recipes from Paprika.</span></button>`}</div>`}</div>`;
 }

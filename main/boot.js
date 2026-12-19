@@ -22,5 +22,5 @@ else {
   const ok = () => { try { fs.rmSync(used.mark, { force: true }); } catch {} };
   app.once('browser-window-created', (_e, w) => w.webContents.once('did-finish-load', () => setTimeout(ok, 1500)));
   app.once('will-quit', () => { if (app.isReady() && !app.__failed) ok(); });
-  try { start(used.dir); } catch (e) { console.error('update', used.version, e); app.__failed = true; used = null; app.relaunch(); app.exit(1); }
+  try { start(used.dir); } catch (e) { console.error('update', used.version, e); app.__failed = true; used = null; require('./util').relaunch(app); app.exit(1); }
 }

@@ -37,7 +37,7 @@ class Server {
     const b = JSON.parse((await this.body(q, 4096)).toString() || '{}'), given = Buffer.from(String(b.code || '').replace(/\D/g, '').padEnd(6).slice(0, 6)), want = Buffer.from(this.cfg.code);
     if (!crypto.timingSafeEqual(given, want)) { this.tries.push(now); return this.json(r, 403, { error: 'That code doesn’t match. It’s shown in the Pantry Craft Server window.' }); }
     const token = crypto.randomBytes(32).toString('base64url'), name = (web ? browserName(q.headers['user-agent']) : String(b.name || 'Computer').replace(/[^\w .'-]/g, '').slice(0, 40)) || 'Computer', pc = web ? `web ${ip} ${name}` : String(b.pc || '').slice(0, 64);
-    this.cfg.devices = [...this.cfg.devices.filter(d => !(pc && d.pc === pc)), { id: crypto.randomUUID(), pc, name, web: !!web, hash: sha(token), at: now, seen: now }]; this.save(); this.onChange();
+    this.cfg.devices = [...this.cfg.devices.filter(d => !(pc && d.pc === pc)), { id: crypto.randomUUID(), pc, name, web: !!web, ...(b.phone ? { phone: true } : {}), hash: sha(token), at: now, seen: now }]; this.save(); this.onChange();
     if (web) { r.setHeader('Set-Cookie', cookie(token, 365)); return this.json(r, 200, { ok: true }); } return this.json(r, 200, { token, kitchen: this.store.meta('id'), ...this.hello() });
   }
   async handle(q, r) {

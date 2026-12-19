@@ -1,4 +1,4 @@
-import { html, S, useS, useHold, Menu, When, useState, useRef, useEffect, save, remove, set, sheet, shut, go, keep, uid, toast, attempt, api, isApp, money, plural, qty, until, dateTone, sizeOf, SU, day, today, daysTo, Icon, Btn, Photo, Step, Field, Pick, Empty, Search, Sheet, places, placeName, PhotoPick, KIND } from './lib.js';
+import { html, S, useS, useHold, Menu, When, useState, useRef, useEffect, save, remove, set, sheet, shut, go, keep, uid, toast, attempt, api, isApp, isPhone, isPc, money, plural, qty, until, dateTone, sizeOf, SU, day, today, daysTo, Icon, Btn, Photo, Step, Field, Pick, Empty, Search, Sheet, places, placeName, PhotoPick, KIND } from './lib.js';
 import { FOODS, AISLES, label } from './core/kitchen.js';
 import { Worth } from './worth.js';
 import { Tracker, Trend, moved } from './prices.js';
@@ -118,7 +118,7 @@ export function Add({ start = '', place = '' }) {
   const f = p => setD({ ...d, ...p });
   return html`<${Sheet} title="Add food" foot=${d ? html`<${Btn} kind="quiet" icon="back" onClick=${() => setD(null)}>Back<//><span class="grow"></span><${Btn} onClick=${() => done(true)}>Save and add another<//><${Btn} kind="main" onClick=${() => done(false)}>Save<//>` : null}>
     ${!d && html`<form onSubmit=${submit}><label class="search big"><${Icon} n="search" /><input data-first autocomplete="off" placeholder="Type a name or a barcode" value=${q} onInput=${e => setQ(e.target.value)} /></label>
-      <p class="note">${isApp ? 'A USB barcode scanner works here too.' : html`<input ref=${cam} type="file" accept="image/*" capture="environment" hidden onChange=${e => snap(e.target.files[0])} /><${Btn} icon="bar" onClick=${() => cam.current.click()}>Take a photo of the barcode<//>`}</p>
+      <p class="note">${isPc ? 'A USB barcode scanner works here too.' : html`<input ref=${cam} type="file" accept="image/*" capture="environment" hidden onChange=${e => snap(e.target.files[0])} /><${Btn} icon="bar" onClick=${() => cam.current.click()}>Take a photo of the barcode<//>`}</p>
       ${busy && html`<p class="note">Looking it up…</p>`}${code.length >= 8 && !busy && html`<${Btn} kind="main" icon="bar" type="submit">Look up ${code}<//>`}
       ${hits.length > 0 && html`<h3>You’ve had this before</h3><ul class="rows">${hits.map(x => html`<li class="row" onClick=${() => more(x.i)}><${Photo} h=${x.i.photo} icon="box" /><div class="what"><button type="button" class="name">${x.i.name}</button><small>${[x.i.brand, sizeOf(x.i)].filter(Boolean).join('  ·  ')}</small></div><span class="sum">You have ${qty(x.n)}</span></li>`)}</ul>`}
       ${q.trim() && !code && html`<button type="button" class="new" onClick=${() => fresh(q.trim()[0].toUpperCase() + q.trim().slice(1))}><${Icon} n="plus" s=${16} /> Add “${q.trim()}” as something new</button>`}${!q && n > 0 && html`<p class="note">${plural(n, 'food')} added so far.</p>`}</form>`}

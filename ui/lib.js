@@ -1,7 +1,7 @@
 import { h, html, render, useState, useEffect, useRef, useMemo, useLayoutEffect } from './vendor.js';
 import { track, Kitchen, today, addDays, daysTo } from './core/kitchen.js';
-import { api, pic, isApp } from './api.js';
-export { h, html, render, useState, useEffect, useRef, useMemo, useLayoutEffect, api, pic, isApp, today, addDays, daysTo };
+import { api, pic, isApp, isPhone, isPc } from './api.js';
+export { h, html, render, useState, useEffect, useRef, useMemo, useLayoutEffect, api, pic, isApp, isPhone, isPc, today, addDays, daysTo };
 
 // ---- one shared state ----
 export const S = { K: new Kitchen(), view: {}, page: { name: 'home' }, past: [], sheet: null, toasts: [], v: 0, ready: false, old: false, login: false };
@@ -106,5 +106,5 @@ export function PhotoPick({ value, on, icon }) {
   // A copied picture can be pasted anywhere on this panel with Ctrl and V.
   const now = useRef(); now.current = take; useEffect(() => { const p = e => { const i = [...(e.clipboardData ? e.clipboardData.items : [])].find(x => x.type.startsWith('image/')); if (i) { e.preventDefault(); now.current(i.getAsFile()); } }; document.addEventListener('paste', p); return () => document.removeEventListener('paste', p); }, []);
   const paste = async () => { const h = await attempt(() => api.pastePhoto()); if (h) on(h); };
-  return html`<div class="photopick" onDragOver=${e => e.preventDefault()} onDrop=${e => { e.preventDefault(); take(e.dataTransfer.files[0]); }}><${Photo} h=${value} icon=${icon || 'photo'} /><input ref=${r} type="file" accept="image/*" hidden onChange=${e => take(e.target.files[0])} /><span><button type="button" class="link" onClick=${() => r.current.click()}>${value ? 'Change photo' : 'Add a photo'}</button>${isApp && html`<button type="button" class="link" title="Or press Ctrl and V" onClick=${paste}>Paste photo</button>`}${value && html`<button type="button" class="link" onClick=${() => on('')}>Remove</button>`}</span></div>`;
+  return html`<div class="photopick" onDragOver=${e => e.preventDefault()} onDrop=${e => { e.preventDefault(); take(e.dataTransfer.files[0]); }}><${Photo} h=${value} icon=${icon || 'photo'} /><input ref=${r} type="file" accept="image/*" hidden onChange=${e => take(e.target.files[0])} /><span><button type="button" class="link" onClick=${() => r.current.click()}>${value ? 'Change photo' : 'Add a photo'}</button>${isPc && html`<button type="button" class="link" title="Or press Ctrl and V" onClick=${paste}>Paste photo</button>`}${value && html`<button type="button" class="link" onClick=${() => on('')}>Remove</button>`}</span></div>`;
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="paper">#fbfaf8</color>
+  <color name="rail">#f3f0ec</color>
+  <color name="paprika">#a63f30</color>
+  <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/paper</item>
+    <item name="android:statusBarColor">@color/paper</item>
+    <item name="android:navigationBarColor">@color/rail</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:colorAccent">@color/paprika</item>
+  </style>
+</resources>

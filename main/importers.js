@@ -11,7 +11,7 @@ const old = require('./oldpantry');
 const { okHash } = require('./store');
 const core = n => import(require('url').pathToFileURL(path.join(__dirname, '..', 'ui', 'core', n)).href);
 
-const oldFolder = () => process.env.PC_OLD || path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'pantry-and-plate-desktop');
+const oldFolder = () => process.env.PC_OLD || path.join(process.env.APPDATA || path.join(os.homedir(), ...(process.platform === 'win32' ? ['AppData', 'Roaming'] : ['.config'])), 'pantry-and-plate-desktop');
 async function hasOld() { const l = await fsp.readdir(path.join(oldFolder(), 'IndexedDB')).catch(() => []); return l.some(n => /pantry.*\.leveldb$/.test(n)); }
 const isPhoto = v => typeof v === 'string' && v.startsWith('data:image/');
 async function keep(store, v) { if (!isPhoto(v)) return v && okHash(v) ? v : ''; const i = v.indexOf(','); if (i < 0) return ''; const b = Buffer.from(v.slice(i + 1), 'base64'); return b.length > 200 ? store.photo(b) : ''; }

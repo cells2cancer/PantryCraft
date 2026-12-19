@@ -18,5 +18,5 @@ async function watch() { if (web.on) return; web.on = true; for (;;) { try { con
 
 export const api = inApp ? new Proxy({}, { get: (_t, n) => (...a) => window.pc.call(n, ...a) }) : web;
 export const onEvent = f => { tell = f; if (inApp) window.pc.on(f); };
-export const isApp = inApp;
-export const pic = (h, small) => (h ? (inApp ? `pc://photo/${h}` : `/pc/photo/${h}`) + (small ? '?s' : '') : '');
+export const isApp = inApp, isPhone = inApp && !!window.pc.phone, isPc = isApp && !isPhone;   // isApp: keeps its own copy of the kitchen. isPhone: the Android app.
+export const pic = (h, small) => (h ? (inApp ? `${window.pc.photos || 'pc://photo/'}${h}` : `/pc/photo/${h}`) + (small ? '?s' : '') : '');

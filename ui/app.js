@@ -1,4 +1,4 @@
-import { html, render, S, useS, useState, useEffect, set, go, back, shut, sheet, toast, attempt, api, isApp, Icon, Btn, Sheet, plural } from './lib.js';
+import { html, render, S, useS, useState, useEffect, set, go, back, shut, sheet, toast, attempt, api, isApp, isPhone, isPc, Icon, Btn, Sheet, plural } from './lib.js';
 import { onEvent } from './api.js';
 import { Kitchen } from './core/kitchen.js';
 import { Home, Basics } from './home.js';
@@ -14,9 +14,9 @@ const SHEETS = { food: Food, add: Add, ing: Ing, newrecipe: NewRecipe, editrecip
 function App() {
   const s = useS(), { page, view, ready } = s, P = PAGES[page.name] || Home, Sh = s.sheet && SHEETS[s.sheet.name], shop = s.K.of('shop').filter(x => !x.done).length, up = view.update || { at: 'none' }, sv = view.server, at = page.name === 'recipe' ? 'recipes' : page.name;
   if (s.login) return html`<${Login} />`; if (!ready) return html`<div class="wait"><img src="logo.svg" alt="" width="56" height="56" /></div>`;
-  const update = async () => { if (up.at === 'ready') api.updateApply(); else if (up.at === 'setup') api.updatePage(); else if (up.at === 'found') { if (await attempt(() => api.updateGet())) toast('The update is ready. Press Restart when it suits you.'); } };
+  const update = async () => { if (up.at === 'ready') api.updateApply(); else if (up.at === 'setup') api.updatePage(); else if (up.at === 'found') { if (await attempt(() => api.updateGet()) && !isPhone) toast('The update is ready. Press Restart when it suits you.'); } };
   return html`<div class="shell"><nav class="rail" aria-label="Pages"><div class="logo"><img src="logo.svg" alt="" width="28" height="28" /><b>Pantry Craft</b></div>${NAV.map(([n, t, i]) => html`<button type="button" class=${at === n ? 'on' : ''} aria-current=${at === n ? 'page' : null} onClick=${() => go(n)}><${Icon} n=${i} s=${19} /><span>${t}</span>${n === 'shop' && shop > 0 && html`<em>${shop}</em>`}</button>`)}<span class="grow"></span>${sv && html`<button type="button" class="srv ${sv.on ? 'on' : ''}" title=${sv.on ? `Connected to ${sv.name}` : sv.error || ''} onClick=${() => go('settings')}><i></i><span>${sv.on ? sv.name : 'Server is off'}</span></button>`}<button type="button" class="set ${at === 'settings' ? 'on' : ''}" onClick=${() => go('settings')}><${Icon} n="gear" s=${19} /><span>Settings</span></button></nav>
-    <div class="right">${isApp && html`<div class="titlebar">${['found', 'loading', 'ready', 'setup'].includes(up.at) && html`<button type="button" class="update" onClick=${update} disabled=${up.at === 'loading'}>${up.at === 'ready' ? 'Restart to update' : up.at === 'loading' ? `Updating ${Math.round((up.p || 0) * 100)}%` : 'Update'}</button>`}</div>`}<main tabindex="-1">${html`<${P} key=${page.name + (page.id || '')} />`}</main></div>
+    <div class="right">${(isPc || ['found', 'loading', 'ready'].includes(up.at)) && html`<div class=${isPhone ? 'upbar' : 'titlebar'}>${['found', 'loading', 'ready', 'setup'].includes(up.at) && html`<button type="button" class="update" onClick=${update} disabled=${up.at === 'loading'}>${up.at === 'ready' ? (isPhone ? 'Install the update' : 'Restart to update') : up.at === 'loading' ? `Updating ${Math.round((up.p || 0) * 100)}%` : 'Update'}</button>`}</div>`}<main tabindex="-1">${html`<${P} key=${page.name + (page.id || '')} />`}</main></div>
     ${Sh && html`<${Sh} key=${s.sheet.name + (s.sheet.id || s.sheet.raw || '')} ...${s.sheet} />`}
     ${s.menu && html`<${s.menu.kind === 'food' ? FoodMenu : RecipeMenu} key=${s.menu.id + s.menu.x + s.menu.y} ...${s.menu} />`}
     <div class="toasts" aria-live="polite">${s.toasts.map(t => html`<div class="toast ${t.kind}" key=${t.id}><span>${t.text}</span>${t.undo && html`<button type="button" onClick=${() => { t.undo(); set({ toasts: s.toasts.filter(x => x !== t) }); }}>Undo</button>`}</div>`)}</div></div>`;
@@ -32,4 +32,6 @@ let pile = [], soon = 0; const pour = () => { soon = 0; const l = pile; pile = [
 onEvent((ch, d) => { if (ch === 'changed') { pile.push(...d); if (!soon) soon = setTimeout(pour, 60); } else if (ch === 'view') set({ view: { ...S.view, ...d } }); else if (ch === 'login') set({ login: true, ready: false }); });
 window.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'f') { const i = document.querySelector('main .search input'); if (i) { e.preventDefault(); i.focus(); i.select(); } } if (e.altKey && e.key === 'ArrowLeft') back(); });
 window.addEventListener('mouseup', e => { if (e.button === 3) back(); });
-theme(); document.documentElement.dataset.in = isApp ? 'app' : 'web'; render(html`<${App} />`, document.getElementById('app')); start(); if (window.pc) window.__s = S;
+// The phone's own Back button: close what is open, then go back, then leave.
+if (isPhone) window.__back = () => { if (S.menu) set({ menu: null }); else if (S.sheet) shut(); else if (S.past.length) back(); else return false; return true; };
+theme(); document.documentElement.dataset.in = isPc ? 'app' : 'web'; render(html`<${App} />`, document.getElementById('app')); start(); if (window.pc) window.__s = S;

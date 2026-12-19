@@ -11,7 +11,7 @@ if (!app.requestSingleInstanceLock()) app.quit(); else boot();
 
 function boot() {
   app.setAppUserModelId('app.pantrycraft.kitchen');
-  const { isWin, readJson, writeJson } = require('./util'), { Store, okHash, sniff } = require('./store'), remote = require('./remote'), look = require('./lookup'), imp = require('./importers'), { Updates, PAGE } = require('./updates');
+  const { isWin, readJson, writeJson, relaunch } = require('./util'), { Store, okHash, sniff } = require('./store'), remote = require('./remote'), look = require('./lookup'), imp = require('./importers'), { Updates, PAGE } = require('./updates');
   const data = app.getPath('userData'), cfgFile = path.join(data, 'settings.json'), icon = path.join(__dirname, '..', 'assets', isWin ? 'icon.ico' : 'icon.png');
   let w = null, store, sync = null, cfg, upd = null, awake = null, busy = null;
   const save = () => writeJson(cfgFile, cfg), emit = (ch, d) => { if (w && !w.isDestroyed()) w.webContents.send('pc', ch, d); };
@@ -44,7 +44,7 @@ function boot() {
     open: u => { if (/^https?:\/\//i.test(u)) return shell.openExternal(u); }, guide: () => { shell.openPath(path.join(app.isPackaged ? process.resourcesPath : path.join(__dirname, '..', 'docs'), 'Pantry Craft guide.html')); },
     awake: on => { if (on && awake === null) awake = powerSaveBlocker.start('prevent-display-sleep'); else if (!on && awake !== null) { powerSaveBlocker.stop(awake); awake = null; } },
     print: () => { w.webContents.print({ printBackground: false }, () => {}); },
-    updateCheck: () => upd.check(), updateGet: () => upd.fetch(), updatePage: () => shell.openExternal(PAGE), updateApply: () => { app.relaunch(); app.quit(); },
+    updateCheck: () => upd.check(), updateGet: () => upd.fetch(), updatePage: () => shell.openExternal(PAGE), updateApply: () => { relaunch(app); app.quit(); },
   };
   ipcMain.handle('pc', async (e, name, ...a) => { if (!w || e.sender !== w.webContents || !Object.hasOwn(api, name)) return { error: 'Not allowed' }; try { return { ok: await api[name](...a) }; } catch (err) { if (process.env.PC_TEST) console.error(name, err); return { error: err.message || String(err) }; } });
 

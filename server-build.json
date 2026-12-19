@@ -47,6 +47,37 @@
   "extraMetadata": {
     "name": "pantry-craft-server",
     "productName": "Pantry Craft Server",
-    "main": "main/boot.js"
+    "main": "main/boot.js",
+    "desktopName": "pantry-craft-server.desktop",
+    "description": "Shares one kitchen with every computer and phone in the house"
+  },
+  "linux": {
+    "target": [
+      {
+        "target": "deb",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "AppImage",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "assets/server.png",
+    "category": "Utility",
+    "synopsis": "Shares one kitchen with every computer and phone in the house",
+    "maintainer": "Pantry Craft <cells2cancer@users.noreply.github.com>",
+    "executableName": "pantry-craft-server",
+    "syncDesktopName": true
+  },
+  "deb": {
+    "artifactName": "Pantry-Craft-Server.deb",
+    "packageName": "pantry-craft-server"
+  },
+  "appImage": {
+    "artifactName": "Pantry-Craft-Server.AppImage"
   }
 }

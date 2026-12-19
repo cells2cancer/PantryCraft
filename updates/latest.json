@@ -1,12 +1,17 @@
 {
-  "version": "1.2.2",
-  "file": "pantrycraft-1.2.2.asar",
-  "size": 1174258,
-  "sha256": "66cb8a2152ff0ab421c141f1e983d2a8c9a61c162086cc8cbc6619a7d67d6b0e",
+  "version": "1.3.0",
+  "file": "pantrycraft-1.3.0.asar",
+  "size": 1177056,
+  "sha256": "ea5c38772170d39a72f153d487331dd952714058cfd764691643701d8ec9613c",
   "needs": "1.0.0",
   "notes": [
-    "Rate recipes with stars, and sort by best rated",
-    "A notes box at the bottom of every recipe",
-    "Kinds of food are now buttons with photos"
-  ]
+    "Android app: everything stays on the phone, so it works away from home",
+    "Linux versions of the app and the server"
+  ],
+  "android": {
+    "version": "1.3.0",
+    "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/Pantry-Craft.apk",
+    "size": 350612,
+    "sha256": "54521c60012b36c7afb02fbeacbed8d0cc89e5d2535377a158c7eef472284e80"
+  }
 }

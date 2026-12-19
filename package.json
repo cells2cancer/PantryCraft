@@ -1,14 +1,15 @@
 {
   "name": "pantry-craft",
   "productName": "Pantry Craft",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "description": "What's in the kitchen, what you can make with it, and what it costs",
   "author": "Pantry Craft",
   "main": "main/boot.js",
   "scripts": {
     "start": "electron .",
     "test": "node --test --test-force-exit test/engine.test.mjs test/sync.test.js",
-    "dist": "electron-builder --win && electron-builder --win --config server-build.json"
+    "dist": "electron-builder --win && electron-builder --win --config server-build.json",
+    "dist:linux": "electron-builder --linux && electron-builder --linux --config server-build.json"
   },
   "devDependencies": {
     "electron": "^45.8.2",
@@ -64,6 +65,37 @@
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true,
       "differentialPackage": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "synopsis": "What's in the kitchen, what you can make with it, and what it costs",
+      "maintainer": "Pantry Craft <cells2cancer@users.noreply.github.com>",
+      "executableName": "pantry-craft",
+      "syncDesktopName": true
+    },
+    "deb": {
+      "artifactName": "Pantry-Craft.deb",
+      "packageName": "pantry-craft"
+    },
+    "appImage": {
+      "artifactName": "Pantry-Craft.AppImage"
     }
-  }
+  },
+  "homepage": "https://github.com/cells2cancer/PantryCraft",
+  "desktopName": "pantry-craft.desktop"
 }
