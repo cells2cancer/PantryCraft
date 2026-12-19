@@ -62,7 +62,7 @@ Each app tells you when there's a new version and has an **Update** button.
 
 The pictures show a made-up kitchen. Its food photos are public domain, from [mdn/learning-area](https://github.com/mdn/learning-area).
 
-<p align="center"><img src="docs/pictures/ai.webp" width="760" alt="100% AI vibe coded. You won't get any support or follow-up from me."></p>
+<p align="center"><img src="docs/pictures/ai-badge.webp" width="760" alt="100% AI vibe coded. No support, no follow-ups, no refunds. Bon appétit!"></p>
 
 ## For developers
 

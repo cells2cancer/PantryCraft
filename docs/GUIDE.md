@@ -747,6 +747,6 @@ On a computer, hold **Ctrl** and press **+** or **−**. In a browser it works t
 
 <details><summary>Something else</summary>
 
-Check **Settings → About** for a newer version, in case it's already fixed. There's no support for this app, and nobody follows up on problems.
+Check **Settings → About** for a newer version, in case it's already fixed. If not, you're the chef now: this app comes with no support and no follow-ups.
 
 </details>
