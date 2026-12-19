@@ -747,6 +747,6 @@ On a computer, hold **Ctrl** and press **+** or **−**. In a browser it works t
 
 <details><summary>Something else</summary>
 
-Write it up on the [Issues page](https://github.com/cells2cancer/PantryCraft/issues). Say what you clicked, what happened, whether it's Windows, Linux, Android or a browser, and the version from **Settings → About**. Anyone can read that page, so leave personal details out.
+Check **Settings → About** for a newer version, in case it's already fixed. There's no support for this app, and nobody follows up on problems.
 
 </details>
