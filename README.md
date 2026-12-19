@@ -8,8 +8,8 @@
 
 | | Windows | Linux | Android |
 | --- | --- | --- | --- |
-| **Pantry Craft**, the app | [**Download**](https://github.com/cells2cancer/PantryCraft/releases/latest/download/Pantry-Craft-Setup.exe) | [**.deb**](https://github.com/cells2cancer/PantryCraft/releases/latest/download/Pantry-Craft.deb) or [AppImage](https://github.com/cells2cancer/PantryCraft/releases/latest/download/Pantry-Craft.AppImage) | [**Download the APK**](https://github.com/cells2cancer/PantryCraft/raw/main/downloads/Pantry-Craft.apk) |
-| **Pantry Craft Server**, optional, for the one computer that stays on | [**Download**](https://github.com/cells2cancer/PantryCraft/releases/latest/download/Pantry-Craft-Server-Setup.exe) | [**.deb**](https://github.com/cells2cancer/PantryCraft/releases/latest/download/Pantry-Craft-Server.deb) or [AppImage](https://github.com/cells2cancer/PantryCraft/releases/latest/download/Pantry-Craft-Server.AppImage) | |
+| **Pantry Craft**, the app | [**Download**](https://github.com/cells2cancer/PantryCraft/raw/main/downloads/Pantry-Craft-Setup.exe) | [**.deb**](https://github.com/cells2cancer/PantryCraft/raw/main/downloads/Pantry-Craft.deb) or [AppImage](https://github.com/cells2cancer/PantryCraft/raw/main/downloads/Pantry-Craft.AppImage) | [**Download the APK**](https://github.com/cells2cancer/PantryCraft/raw/main/downloads/Pantry-Craft.apk) |
+| **Pantry Craft Server**, optional, for the one computer that stays on | [**Download**](https://github.com/cells2cancer/PantryCraft/raw/main/downloads/Pantry-Craft-Server-Setup.exe) | [**.deb**](https://github.com/cells2cancer/PantryCraft/raw/main/downloads/Pantry-Craft-Server.deb) or [AppImage](https://github.com/cells2cancer/PantryCraft/raw/main/downloads/Pantry-Craft-Server.AppImage) | |
 
 - **Windows** 10 or later. Windows may say it protected your PC, because the app has no paid certificate. Click **More info**, then **Run anyway**.
 - **Linux**, 64-bit. Use the .deb on Ubuntu, Mint, Pop!_OS and Debian: open it, or run `sudo apt install ./Pantry-Craft.deb`. On anything else, use the AppImage: allow it to run in its Properties, then open it.
