@@ -21,7 +21,7 @@ function App() {
     <div class="right">${(isPc || ['found', 'loading', 'ready'].includes(up.at)) && html`<div class=${isPhone ? 'upbar' : 'titlebar'}>${['found', 'loading', 'ready', 'setup'].includes(up.at) && html`<button type="button" class="update" onClick=${update} disabled=${up.at === 'loading'}>${up.at === 'ready' ? (isPhone ? 'Install the update' : 'Restart to update') : up.at === 'loading' ? `Updating ${Math.round((up.p || 0) * 100)}%` : 'Update'}</button>`}</div>`}<main tabindex="-1">${html`<${P} key=${page.name + (page.id || '')} />`}</main></div>
     ${Sh && html`<${Sh} key=${s.sheet.name + (s.sheet.id || s.sheet.raw || '')} ...${s.sheet} />`}
     ${s.menu && html`<${s.menu.kind === 'food' ? FoodMenu : RecipeMenu} key=${s.menu.id + s.menu.x + s.menu.y} ...${s.menu} />`}
-    <div class="toasts" aria-live="polite">${s.toasts.map(t => html`<div class="toast ${t.kind}" key=${t.id}><span>${t.text}</span>${t.undo && html`<button type="button" onClick=${() => { t.undo(); set({ toasts: s.toasts.filter(x => x !== t) }); }}>Undo</button>`}</div>`)}</div></div>`;
+    <div class="toasts" aria-live="polite">${s.toasts.map(t => html`<div class="toast ${t.kind}" key=${t.id} onClick=${() => set({ toasts: s.toasts.filter(x => x !== t) })}><span>${t.text}</span>${t.undo && html`<button type="button" onClick=${() => { t.undo(); set({ toasts: s.toasts.filter(x => x !== t) }); }}>Undo</button>`}</div>`)}</div></div>`;
 }
 function Login() {
   const [c, setC] = useState(''), [bad, setBad] = useState(''), join = async e => { e.preventDefault(); setBad(''); try { await api.login(c); set({ login: false }); await start(); } catch (x) { setBad(x.message); } };

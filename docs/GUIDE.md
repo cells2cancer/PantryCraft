@@ -597,7 +597,7 @@ Between your devices it's plain, unencrypted traffic, like most things inside a 
 | **Ctrl+Enter** | Save your note on a recipe |
 | **Enter** | Go to the next food while typing prices under **No price** |
 
-Most messages at the bottom of the screen have an **Undo** button for a few seconds.
+Most messages at the bottom of the screen have an **Undo** button for a few seconds. Tap or click the message to close it sooner.
 
 ## If something goes wrong
 

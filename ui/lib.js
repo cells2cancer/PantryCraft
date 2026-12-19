@@ -20,7 +20,8 @@ export function save(list, say, o = {}) {
   S.K.apply(list); set({ v: S.v + 1 }); api.save(list).catch(e => toast(e.message, 'bad')); const undo = () => save(was, null, { asIs: true }); if (say) toast(say, 'ok', undo); return undo;
 }
 export const remove = (ids, say) => save([].concat(ids).map(id => ({ id, d: true })), say);
-export function toast(text, kind = 'ok', undo) { const id = Math.random(); set(s => ({ toasts: [{ id, text, kind, undo }] })); setTimeout(() => set(s => ({ toasts: s.toasts.filter(t => t.id !== id) })), undo ? 8000 : kind === 'ok' ? 3500 : 8000); }
+export function toast(text, kind = 'ok', undo) { const id = Math.random(), ms = undo ? 4000 : kind === 'ok' ? 2500 : 6000; set({ toasts: [{ id, text, kind, undo, end: Date.now() + ms }] }); setTimeout(() => set(s => ({ toasts: s.toasts.filter(t => t.id !== id) })), ms); }
+document.addEventListener('visibilitychange', () => { if (S.toasts.some(t => Date.now() > t.end)) set(s => ({ toasts: s.toasts.filter(t => Date.now() <= t.end) })); });   // a phone stops its clocks when the app is put away
 export const sheet = x => set({ sheet: x }), shut = () => set({ sheet: null });
 export async function attempt(f) { try { return await f(); } catch (e) { toast(e.message, 'bad'); return undefined; } }
 
