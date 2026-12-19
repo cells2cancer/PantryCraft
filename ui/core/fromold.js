@@ -1,4 +1,4 @@
-// Turns what the earlier Pantry Craft saved into the new, much simpler shape.
+// Turns what the earlier PantryCraft saved into the new, much simpler shape.
 import { which, formOf, serves, minutes, words } from './parse.js';
 
 const cap = s => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length > 3 && s === s.toUpperCase()) s = s.toLowerCase().replace(/(^|[\s\-(/])([a-z])/g, (_m, a, b) => a + b.toUpperCase()); return s && s[0].toUpperCase() + s.slice(1); };

@@ -1,6 +1,6 @@
 {
   "appId": "app.pantrycraft.server",
-  "productName": "Pantry Craft Server",
+  "productName": "PantryCraft Server",
   "asar": true,
   "electronLanguages": [
     "en-US"
@@ -14,13 +14,8 @@
     "main/**",
     "ui/**",
     "package.json",
-    "assets/server.*"
-  ],
-  "extraResources": [
-    {
-      "from": "docs/Pantry Craft guide.html",
-      "to": "Pantry Craft guide.html"
-    }
+    "assets/server.*",
+    "docs/PantryCraft guide.html"
   ],
   "win": {
     "target": [
@@ -31,24 +26,25 @@
         ]
       }
     ],
-    "icon": "assets/server.ico"
+    "icon": "assets/server.ico",
+    "executableName": "Pantry Craft Server"
   },
   "nsis": {
     "oneClick": true,
     "perMachine": false,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "Pantry Craft Server",
-    "artifactName": "Pantry-Craft-Server-Setup.exe",
+    "shortcutName": "PantryCraft Server",
+    "artifactName": "PantryCraft-Server-Setup.exe",
     "deleteAppDataOnUninstall": false,
     "runAfterFinish": true,
     "differentialPackage": false
   },
   "extraMetadata": {
     "name": "pantry-craft-server",
-    "productName": "Pantry Craft Server",
+    "productName": "PantryCraft Server",
     "main": "main/boot.js",
-    "desktopName": "pantry-craft-server.desktop",
+    "desktopName": "pantrycraft-server.desktop",
     "description": "Shares one kitchen with every computer and phone in the house"
   },
   "linux": {
@@ -69,15 +65,19 @@
     "icon": "assets/server.png",
     "category": "Utility",
     "synopsis": "Shares one kitchen with every computer and phone in the house",
-    "maintainer": "Pantry Craft <cells2cancer@users.noreply.github.com>",
-    "executableName": "pantry-craft-server",
+    "maintainer": "PantryCraft <cells2cancer@users.noreply.github.com>",
+    "executableName": "pantrycraft-server",
     "syncDesktopName": true
   },
   "deb": {
-    "artifactName": "Pantry-Craft-Server.deb",
-    "packageName": "pantry-craft-server"
+    "artifactName": "PantryCraft-Server.deb",
+    "packageName": "pantrycraft-server",
+    "fpm": [
+      "--replaces=pantry-craft-server",
+      "--conflicts=pantry-craft-server"
+    ]
   },
   "appImage": {
-    "artifactName": "Pantry-Craft-Server.AppImage"
+    "artifactName": "PantryCraft-Server.AppImage"
   }
 }

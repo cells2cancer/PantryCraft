@@ -16,7 +16,7 @@ async function open(url, max, accept) {
   for (let i = 0; i < 6; i++) {
     const r = await get(process.env.PC_TEST ? url : await outside(url), { redirect: 'manual', headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', Accept: accept, 'Accept-Language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(25000) });
     if (r.status >= 300 && r.status < 400 && r.headers.get('location')) { url = new URL(r.headers.get('location'), url).href; continue; }
-    if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'That website wouldn’t let Pantry Craft read the page. You can copy the recipe and paste it instead.' : `That page didn’t open (${r.status}).`); return { b: await body(r, max), url, type: r.headers.get('content-type') || '' };
+    if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'That website wouldn’t let PantryCraft read the page. You can copy the recipe and paste it instead.' : `That page didn’t open (${r.status}).`); return { b: await body(r, max), url, type: r.headers.get('content-type') || '' };
   }
   throw new Error('That page keeps sending us somewhere else.');
 }
@@ -27,7 +27,7 @@ async function recipe(url) {
   url = String(url).trim(); if (!/^https?:\/\//i.test(url)) url = 'https://' + url; let p; try { p = await open(url, 12e6, 'text/html,application/xhtml+xml'); } catch (e) { if (/fetch failed|ERR_|ENOTFOUND/.test(e.message)) throw new Error('That page didn’t open. Check the address, and that the internet is working.'); throw e; }
   const h = p.b.toString('utf8'); let r = null;
   for (const m of h.matchAll(/<script[^>]*type=["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi)) { let j; try { j = JSON.parse(m[1].trim()); } catch { try { j = JSON.parse(m[1].replace(/[\u0000-\u001f]+/g, ' ').trim()); } catch { continue; } } r = find(j); if (r) break; }
-  if (!r) throw new Error('There’s no recipe on that page that Pantry Craft can read. You can copy the recipe and paste it instead.');
+  if (!r) throw new Error('There’s no recipe on that page that PantryCraft can read. You can copy the recipe and paste it instead.');
   const n = r.nutrition || {}, nut = [['Serving', n.servingSize], ['Calories', n.calories], ['Carbohydrates', n.carbohydrateContent], ['Protein', n.proteinContent], ['Fat', n.fatContent], ['Sodium', n.sodiumContent], ['Fiber', n.fiberContent], ['Sugar', n.sugarContent]].filter(x => x[1]).map(x => `${x[0]}: ${text(x[1])}`).join('\n');
   const out = { name: text(r.name), ing: list(r.recipeIngredient).map(text).filter(Boolean).join('\n'), steps: steps(r.recipeInstructions), about: text(r.description).slice(0, 1200), makes: text(list(r.recipeYield).sort((a, b) => String(b).length - String(a).length)[0] || ''), prep: dur(r.prepTime), cook: dur(r.cookTime), total: dur(r.totalTime), nutr: nut, url: p.url, src: text((list(r.publisher)[0] || {}).name || (list(r.author)[0] || {}).name || new URL(p.url).hostname.replace(/^www\./, '')), words: [...list(r.recipeCategory), ...list(r.recipeCuisine)].map(text).filter(Boolean).slice(0, 8) };
   const im = list(r.image)[0], src = typeof im === 'string' ? im : im && (im.url || im.contentUrl); if (src) try { const i = await open(new URL(src, p.url).href, 20e6, 'image/jpeg,image/png,image/webp'); if (/^image\//.test(i.type)) out.photo = await photo(i.b); } catch {}

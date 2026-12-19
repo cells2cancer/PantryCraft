@@ -42,7 +42,7 @@ public class Main extends Activity {
     setContentView(web);
     if (Bridge.VERSION == null) Bridge.VERSION = version();
     WebSettings s = web.getSettings();
-    s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(true); s.setTextZoom(100); s.setSupportZoom(false); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+    s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(true); s.setTextZoom(Math.min(130, Math.max(85, Math.round(100 * getResources().getConfiguration().fontScale)))); s.setSupportZoom(false); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
     bridge = new Bridge(this);
     web.addJavascriptInterface(bridge, "Native");
     web.setWebViewClient(new WebViewClient() {

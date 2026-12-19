@@ -1,17 +1,19 @@
 {
-  "version": "1.3.0",
-  "file": "pantrycraft-1.3.0.asar",
-  "size": 1177056,
-  "sha256": "ea5c38772170d39a72f153d487331dd952714058cfd764691643701d8ec9613c",
+  "version": "1.3.1",
+  "file": "pantrycraft-1.3.1.asar",
+  "size": 2340594,
+  "sha256": "38cfb799e94ddc85fd9ed272096dd26baf8a4d5d9e2979671bb76e5874bc77ac",
   "needs": "1.0.0",
   "notes": [
-    "Android app: everything stays on the phone, so it works away from home",
-    "Linux versions of the app and the server"
+    "The name is now PantryCraft, one word",
+    "A full user guide, with steps for every kind of phone and computer",
+    "Print works on the Shopping page on Android",
+    "The Android app follows your phone's text size"
   ],
   "android": {
-    "version": "1.3.0",
-    "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/Pantry-Craft.apk",
+    "version": "1.3.1",
+    "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
     "size": 350612,
-    "sha256": "54521c60012b36c7afb02fbeacbed8d0cc89e5d2535377a158c7eef472284e80"
+    "sha256": "0e943fa7f89f667703d89724736894e9d67daa012c0a8370d183ffaa70a9dce3"
   }
 }

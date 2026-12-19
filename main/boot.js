@@ -7,7 +7,8 @@ const path = require('path');
 const updates = require('./updates');
 
 const own = require('../package.json'), server = /server/i.test(own.name), entry = server ? 'server-main.js' : 'main.js';
-if (process.env.PC_DATA) app.setPath('userData', process.env.PC_DATA);
+// The folder keeps the name it was first given, so nobody's kitchen goes missing when the app's name changes.
+app.setPath('userData', process.env.PC_DATA || path.join(app.getPath('appData'), server ? 'Pantry Craft Server' : 'Pantry Craft'));
 let used = null;
 used = updates.pick(app.getPath('userData'), own.version);
 const start = dir => {

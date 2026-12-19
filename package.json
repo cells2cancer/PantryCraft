@@ -1,9 +1,9 @@
 {
   "name": "pantry-craft",
-  "productName": "Pantry Craft",
-  "version": "1.3.0",
+  "productName": "PantryCraft",
+  "version": "1.3.1",
   "description": "What's in the kitchen, what you can make with it, and what it costs",
-  "author": "Pantry Craft",
+  "author": "PantryCraft",
   "main": "main/boot.js",
   "scripts": {
     "start": "electron .",
@@ -14,6 +14,7 @@
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
+    "marked": "^18.4.2",
     "playwright-core": "^1.66.1"
   },
   "dependencies": {
@@ -22,7 +23,7 @@
   },
   "build": {
     "appId": "app.pantrycraft.kitchen",
-    "productName": "Pantry Craft",
+    "productName": "PantryCraft",
     "asar": true,
     "electronLanguages": [
       "en-US"
@@ -36,13 +37,8 @@
       "main/**",
       "ui/**",
       "package.json",
-      "assets/icon.*"
-    ],
-    "extraResources": [
-      {
-        "from": "docs/Pantry Craft guide.html",
-        "to": "Pantry Craft guide.html"
-      }
+      "assets/icon.*",
+      "docs/PantryCraft guide.html"
     ],
     "win": {
       "target": [
@@ -53,15 +49,16 @@
           ]
         }
       ],
-      "icon": "assets/icon.ico"
+      "icon": "assets/icon.ico",
+      "executableName": "Pantry Craft"
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Pantry Craft",
-      "artifactName": "Pantry-Craft-Setup.exe",
+      "shortcutName": "PantryCraft",
+      "artifactName": "PantryCraft-Setup.exe",
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true,
       "differentialPackage": false
@@ -84,18 +81,22 @@
       "icon": "assets/icon.png",
       "category": "Utility",
       "synopsis": "What's in the kitchen, what you can make with it, and what it costs",
-      "maintainer": "Pantry Craft <cells2cancer@users.noreply.github.com>",
-      "executableName": "pantry-craft",
+      "maintainer": "PantryCraft <cells2cancer@users.noreply.github.com>",
+      "executableName": "pantrycraft",
       "syncDesktopName": true
     },
     "deb": {
-      "artifactName": "Pantry-Craft.deb",
-      "packageName": "pantry-craft"
+      "artifactName": "PantryCraft.deb",
+      "packageName": "pantrycraft",
+      "fpm": [
+        "--replaces=pantry-craft",
+        "--conflicts=pantry-craft"
+      ]
     },
     "appImage": {
-      "artifactName": "Pantry-Craft.AppImage"
+      "artifactName": "PantryCraft.AppImage"
     }
   },
   "homepage": "https://github.com/cells2cancer/PantryCraft",
-  "desktopName": "pantry-craft.desktop"
+  "desktopName": "pantrycraft.desktop"
 }

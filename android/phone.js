@@ -72,7 +72,7 @@ class Sync {
     let wait = 2000;
     while (!this.done) {
       try {
-        if (!this.state.on) await this.meet(); await this.round(); if (this.done) break; this.put({ on: true, error: null, gone: false }); this.photos(); wait = 2000;
+        if (!this.state.on) { await this.meet(); N.server(this.cfg.url, this.cfg.token); } await this.round(); if (this.done) break; this.put({ on: true, error: null, gone: false }); this.photos(); wait = 2000;
         this.wait = new AbortController(); try { await json(`${this.cfg.url}/pc/wait?since=${this.cfg.since || 0}`, { headers: { Authorization: 'Bearer ' + this.cfg.token }, signal: this.wait.signal, timeout: 45000 }); } catch (e) { if (e.name !== 'AbortError') throw e; } finally { this.wait = null; }
       } catch (e) {
         if (this.done) break; this.put({ on: false, photos: 0, gone: e.status === 401, error: e.status === 401 ? 'The server no longer knows this phone. Connect again with the code.' : 'The server isn’t in reach. Everything still works here, and changes are sent when you’re home again.' });
@@ -99,7 +99,7 @@ const api = {
     cfg.server = { url: u, token: j.token, name: j.name, id: j.id, kitchen: j.kitchen, since: 0 }; save(); join(); return view();
   },
   disconnect: () => { if (sync) sync.stop(); sync = null; cfg.server = null; save(); join(); },
-  recipe: u => look.recipe(u), barcode: c => look.barcode(c), open: u => N.open(u), guide: () => N.open('https://github.com/cells2cancer/PantryCraft#readme'), awake: on => N.awake(!!on), print: () => N.print(), bars: dark => N.bars(!!dark),
+  recipe: u => look.recipe(u), barcode: c => look.barcode(c), open: u => N.open(u), guide: () => N.open('https://github.com/cells2cancer/PantryCraft/blob/main/docs/GUIDE.md'), awake: on => N.awake(!!on), print: () => N.print(), bars: dark => N.bars(!!dark),
   updateCheck: async () => {
     if (up.at === 'loading' || up.at === 'ready') return up; const r = await http(UPDATES + '?t=' + Date.now(), { timeout: 15000 }); if (!r.ok) throw new Error('GitHub didn’t answer. Try again later.'); const j = await r.json(), a = j.android;
     news = a && /^\d+\.\d+\.\d+$/.test(a.version) && /^[0-9a-f]{64}$/.test(a.sha256) && /^https:\/\/(raw\.githubusercontent|github)\.com\/cells2cancer\/PantryCraft\//i.test(a.url) ? a : null; up = news && newer(news.version, info.version) ? { at: 'found', version: news.version } : { at: 'none' }; push(); return up;

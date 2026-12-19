@@ -1,5 +1,5 @@
 'use strict';
-// Reads the saved data of the earlier Pantry Craft straight from its folder, without changing anything there.
+// Reads the saved data of the earlier PantryCraft straight from its folder, without changing anything there.
 // It kept everything in Chromium's IndexedDB: a LevelDB folder, with big records in separate blob files.
 const fs = require('fs');
 const fsp = fs.promises;
@@ -74,7 +74,7 @@ async function readBackup(file, each, progress = () => {}) {
   const size = (await fsp.stat(file)).size; let depth = 0, inStr = false, esc = false, parts = [], start = -1, seen = 0, began = false, n = 0;
   for await (const b of fs.createReadStream(file, { highWaterMark: 1 << 20 })) {
     let i = 0;
-    if (!began) { const at = b.indexOf('"records":['); if (at < 0) throw new Error('That isn’t a Pantry Craft backup.'); began = true; i = at + 11; }
+    if (!began) { const at = b.indexOf('"records":['); if (at < 0) throw new Error('That isn’t a PantryCraft backup.'); began = true; i = at + 11; }
     start = depth ? 0 : -1;
     for (; i < b.length; i++) {
       if (inStr) {   // jump straight to the next quote: nearly all of the file is photos

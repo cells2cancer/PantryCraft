@@ -1,4 +1,4 @@
-// What Pantry Craft knows about food. One line each:
+// What PantryCraft knows about food. One line each:
 //   name | other names | aisle | grams in a cup | grams for one | grams in a usual package | parent, with ~ or ^
 // "~parent": the kinds stand in for each other (any onion will do). "^parent": close, offered as a swap. "<parent": counts when a recipe only asks for the parent.
 const TEXT = `

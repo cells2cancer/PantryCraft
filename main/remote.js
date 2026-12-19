@@ -1,5 +1,5 @@
 'use strict';
-// This computer's side of the conversation with Pantry Craft Server. Everything also works without it.
+// This computer's side of the conversation with PantryCraft Server. Everything also works without it.
 const http = require('http');
 const os = require('os');
 const fs = require('fs');

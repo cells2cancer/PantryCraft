@@ -176,7 +176,7 @@ public class Bridge {
   // ---- small favors ----
   @JavascriptInterface public void open(String u) { if (u == null || !u.matches("(?i)https?://.*")) return; try { me.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)).addCategory(Intent.CATEGORY_BROWSABLE)); } catch (Exception e) { } }
   @JavascriptInterface public void awake(final boolean on) { me.runOnUiThread(new Runnable() { public void run() { if (on) me.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else me.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); } }); }
-  @JavascriptInterface public void print() { me.runOnUiThread(new Runnable() { public void run() { ((PrintManager) me.getSystemService(Context.PRINT_SERVICE)).print("Pantry Craft", me.web.createPrintDocumentAdapter("Pantry Craft"), null); } }); }
+  @JavascriptInterface public void print() { me.runOnUiThread(new Runnable() { public void run() { ((PrintManager) me.getSystemService(Context.PRINT_SERVICE)).print("PantryCraft", me.web.createPrintDocumentAdapter("PantryCraft"), null); } }); }
   @JavascriptInterface public void bars(final boolean dark) {
     me.runOnUiThread(new Runnable() { public void run() {
       me.getWindow().setStatusBarColor(Color.parseColor(dark ? "#201b18" : "#fbfaf8")); me.getWindow().setNavigationBarColor(Color.parseColor(dark ? "#1a1614" : "#f3f0ec"));

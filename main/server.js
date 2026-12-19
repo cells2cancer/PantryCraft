@@ -1,5 +1,5 @@
 'use strict';
-// The part of Pantry Craft Server that other computers and phones in the house talk to.
+// The part of PantryCraft Server that other computers and phones in the house talk to.
 const http = require('http');
 const fs = require('fs');
 const fsp = fs.promises;
@@ -35,7 +35,7 @@ class Server {
   async pair(q, r, web, ip) {
     const now = Date.now(); this.tries = this.tries.filter(t => now - t < 10 * 60000); if (this.tries.length >= 10) return this.json(r, 429, { error: 'Too many wrong codes. Wait ten minutes and try again.' });
     const b = JSON.parse((await this.body(q, 4096)).toString() || '{}'), given = Buffer.from(String(b.code || '').replace(/\D/g, '').padEnd(6).slice(0, 6)), want = Buffer.from(this.cfg.code);
-    if (!crypto.timingSafeEqual(given, want)) { this.tries.push(now); return this.json(r, 403, { error: 'That code doesn’t match. It’s shown in the Pantry Craft Server window.' }); }
+    if (!crypto.timingSafeEqual(given, want)) { this.tries.push(now); return this.json(r, 403, { error: 'That code doesn’t match. It’s shown in the PantryCraft Server window.' }); }
     const token = crypto.randomBytes(32).toString('base64url'), name = (web ? browserName(q.headers['user-agent']) : String(b.name || 'Computer').replace(/[^\w .'-]/g, '').slice(0, 40)) || 'Computer', pc = web ? `web ${ip} ${name}` : String(b.pc || '').slice(0, 64);
     this.cfg.devices = [...this.cfg.devices.filter(d => !(pc && d.pc === pc)), { id: crypto.randomUUID(), pc, name, web: !!web, ...(b.phone ? { phone: true } : {}), hash: sha(token), at: now, seen: now }]; this.save(); this.onChange();
     if (web) { r.setHeader('Set-Cookie', cookie(token, 365)); return this.json(r, 200, { ok: true }); } return this.json(r, 200, { token, kitchen: this.store.meta('id'), ...this.hello() });
