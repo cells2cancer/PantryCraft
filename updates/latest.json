@@ -1,20 +1,16 @@
 {
-  "version": "1.4.0",
-  "file": "pantrycraft-1.4.0.asar",
-  "size": 3113798,
-  "sha256": "0c11ab19507b7c982113856c209cf94ebdd620b743590bdda530375c0e0e3ab9",
+  "version": "1.4.1",
+  "file": "pantrycraft-1.4.1.asar",
+  "size": 3116290,
+  "sha256": "6ac537ba0bb1c77a7430ea65905b6f29c850e666b2dd42fe1863841e12a97b5e",
   "needs": "1.0.0",
   "notes": [
-    "New page: Swaps & tools, and it works with no internet",
-    "What to use instead of more than 370 ingredients, and how to do it",
-    "Calculators for measures, oven heat, pans, roasts, turkey, feeding a crowd and more",
-    "Other ways to cook more than 50 foods, and what to use when you don't have the tool",
-    "Lists to look things up in: safe temperatures, how long food keeps, how to fix a dish"
+    "Recipes: pick as many kinds of food as you like, then click Filter"
   ],
   "android": {
-    "version": "1.4.0",
+    "version": "1.4.1",
     "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
-    "size": 432806,
-    "sha256": "fb0d5f91da8eddebab14d19cf05fc143158ee4f7cc86b3cfc709e5c57a1a4d81"
+    "size": 436902,
+    "sha256": "ac71e6489a5df456c9a93dd5800a002ba3defc158e05dac5fae6215c467b9906"
   }
 }

@@ -354,7 +354,7 @@ Click any food to open it. Everything you change is saved right away.
 
 - **I have everything**, **Missing 1 or 2** and **Uses food going off** look at what's in the house.
 - **Favorites** are the ones with a heart. **Archived** are the ones you put out of sight.
-- **Kind of food** lists every kind, like Soups & stews, Chicken or Slow cooker.
+- **Kind of food** lists every kind, like Soups & stews, Chicken or Slow cooker. Click as many as you like, then click **Filter**. Two from the same row means either one, like Beef or Chicken. From different rows, a recipe has to fit both, like Chicken and Slow cooker. The line by the button says what you'll get. To take one off later, click its **x** above the recipes.
 - The list can be sorted by best match, cheapest, quickest, newest, best rated or name.
 - **Search** looks at names first, then ingredients.
 
