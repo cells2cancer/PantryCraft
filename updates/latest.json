@@ -1,12 +1,12 @@
 {
-  "version": "1.4.2",
-  "file": "pantrycraft-1.4.2.asar",
-  "size": 3117100,
-  "sha256": "7dce8c8fa6722da093af7e607a7aa1612b2fd1a6125ff82417c734b1d46dd562",
+  "version": "1.4.3",
+  "file": "pantrycraft-1.4.3.asar",
+  "size": 3161412,
+  "sha256": "13564b87861517efeeea5b16ace57f1378a978619963ab976a1f3182c8c0beeb",
   "needs": "1.0.0",
   "notes": [
-    "Settings: the places you keep food fit properly on a phone",
-    "Messages at the bottom go away sooner, sit above the buttons, and close when you tap them"
+    "Swaps & tools: step-by-step directions for 19 kinds of beans, peas and lentils and 13 kinds of rice, every way: soaking, stovetop, Instant Pot, slow cooker, oven, rice cooker, microwave",
+    "Look it up: new Soaking beans and Rice, every kind lists, and the bean list now has Instant Pot times"
   ],
   "android": {
     "version": "1.4.2",

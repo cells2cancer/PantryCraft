@@ -487,12 +487,13 @@ More than 370 ingredients and what to use in their place.
 ### Ways to cook
 
 - **Change how it's cooked** takes a recipe's time and heat and gives you the time for another way, like oven to slow cooker, or oven to air fryer.
-- **Every way to cook a food** has more than 50 foods, with the heat and time for the oven, air fryer, grill, pressure cooker, microwave and more.
+- **Every way to cook a food** has more than 80 foods, sorted into meat, vegetables, beans, rice and the rest, with the heat and time for the oven, air fryer, grill, pressure cooker, microwave and more.
+- **Beans, peas, lentils and rice** have step-by-step directions for every way: how to sort, rinse and soak them, then the stovetop, Instant Pot (soaked or not), slow cooker, oven, rice cooker, microwave and pasta-style. There are 19 kinds of beans, peas and lentils and 13 kinds of rice. Tap a way in the table at the top to jump to its steps.
 - **When you don't have the tool** says what to use in place of a rolling pin, a Dutch oven, a steamer, parchment paper and about 50 more.
 
 ### Look it up
 
-Forty lists: safe cooking temperatures, how long food keeps, what to do when the power goes out, how to fix a dish that went wrong, candy stages, how much is in a can, cooking words, basic recipes, what freezes well, and more.
+More than forty lists: safe cooking temperatures, soaking beans, rice of every kind, how long food keeps, what to do when the power goes out, how to fix a dish that went wrong, candy stages, how much is in a can, cooking words, basic recipes, what freezes well, and more.
 
 ### Where the numbers come from
 

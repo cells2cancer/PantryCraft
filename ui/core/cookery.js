@@ -1,6 +1,7 @@
 // Cooking without the internet: each food with every way to cook it, what to use when a tool is missing, and things to look up.
 // Sources are named where a number was taken from one. The rest is ordinary kitchen practice.
 const FOODTEXT = `
+# Meat, fish and eggs
 chicken breast, boneless | chicken breasts | 165°F | Pound thick ones even, or cut them in half sideways, so they cook in the same time.
 - Oven | 350°F | 20 to 30 min | For about 4 oz each. Bigger ones take longer. | U
 - Air fryer | 375°F | 18 to 23 min | Turn halfway. Don't let them touch.
@@ -164,6 +165,7 @@ eggs, scrambled or fried | omelet, fried eggs | 160°F | Runny yolks aren't advi
 - Skillet | Medium-low | 2 to 4 min | Take scrambled eggs off while still glossy.
 - Microwave | High, in a mug | 60 to 90 sec for 2 eggs | Beat with 2 Tbsp milk. Stir at 45 seconds.
 - Oven | 350°F, in a greased dish | 20 to 25 min for 12 eggs | Beaten with ½ cup milk. Stir once or twice.
+# Vegetables
 baked potato | potatoes, jacket potato, russet | Soft all the way, about 205°F | Prick it all over.
 - Oven | 400°F | 50 to 60 min | Rub with oil and salt. No foil for crisp skin.
 - Air fryer | 400°F | 35 to 45 min | Turn halfway.
@@ -275,22 +277,222 @@ peppers | bell peppers, roasted peppers | Soft |
 - Oven | 425°F | 20 to 25 min |
 - Broiler | Whole, turning | 10 to 15 min | Until black. Cover for 10 minutes and the skin comes off.
 - Air fryer | 390°F | 8 to 12 min |
-rice | white rice, brown rice | Tender, water gone | Reheat leftover rice to steaming, and refrigerate it within 2 hours.
-- Stovetop | 2 cups water a cup, lowest heat, covered | 15 to 18 min white, 45 brown | Don't lift the lid. Wait 10 minutes off the heat.
-- Pressure cooker | High, 1 cup water a cup | 3 to 4 min white, 20 to 22 brown | Release by itself for 10 minutes. Rinse it first.
-- Oven | 375°F, boiling water, covered tight | 25 min white, 60 brown | 1½ cups rice to 2½ cups water. Never fails.
-- Microwave | High, then half power, covered | 5 min, then 15 | 1 cup rice to 2 cups water, in a big bowl.
-- Like pasta | Lots of boiling water | 12 to 15 min white, 30 brown | Drain it.
+# Beans, peas and lentils
+black beans | turtle beans, black turtle beans, frijoles negros, dried beans, dry beans | one mashes easily between two fingers | 1 pound (2 cups) dry makes about 6 cups cooked, about as much as 3½ cans. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 60 to 90 min | | UN | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 20 to 25 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 6 to 8 min | Then natural release. | IP | ipsoak
+- Slow cooker, soaked | Low, or High | 6 to 8 hr, or 4 to 5 hr | | C | slow
+- Oven, salt-soaked | 275°F, covered pot | 40 to 60 min | Fewer split skins. | ATK | oven
+pinto beans | pintos, refried beans, frijoles, dried beans, dry beans | one mashes easily between two fingers | 1 pound (2 cups) dry makes about 6 cups cooked. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 90 to 120 min | | UN | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 25 to 30 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 6 to 9 min | Then natural release. | IP | ipsoak
+- Slow cooker, soaked | Low, or High | 6 to 8 hr, or 4 to 5 hr | | C | slow
+- Oven, salt-soaked | 275°F, covered pot | 40 to 60 min | Fewer split skins. | ATK | oven
+red kidney beans | kidney beans, dark red kidney beans, light red kidney beans, chili beans, dried beans | one mashes easily between two fingers | Raw or undercooked red kidney beans make people very sick, and as few as 4 or 5 can do it. A hard boil destroys the toxin, and a slow cooker never gets hot enough to. Canned ones are already cooked and safe. | soak
+- Stovetop, soaked | Boil hard 30 min, then simmer | 90 to 120 min in all | | FDA+UN | stovekid
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 15 to 20 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 7 to 8 min | Then natural release. | IP | ipsoak
+- Slow cooker, only after boiling | Boil hard 30 min first, then Low or High | 6 to 8 hr, or 4 to 5 hr | Never put them in raw. | FDA+IL+C | slowkid
+navy beans | small white beans, pea beans, haricot beans, baked beans, white beans | one mashes easily between two fingers | They're the bean for baked beans. 1 pound (2 cups) dry makes about 6 cups cooked. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 90 to 120 min | | UN | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 20 to 25 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 7 to 8 min | Then natural release. | IP | ipsoak
+- Slow cooker, soaked | Low, or High | 6 to 8 hr, or 4 to 5 hr | | C | slow
+- Oven, salt-soaked | 275°F, covered pot | 40 to 60 min | Fewer split skins. | ATK | oven
+Great Northern beans | large white beans, white beans, northern beans | one mashes easily between two fingers | 1 pound (2 cups) dry makes about 6 cups cooked. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 45 to 60 min | | UN | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 25 to 30 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 7 to 8 min | Then natural release. | IP | ipsoak
+- Slow cooker, soaked | Low, or High | 6 to 8 hr, or 4 to 5 hr | | C | slow
+- Oven, salt-soaked | 275°F, covered pot | 40 to 60 min | Fewer split skins. | ATK | oven
+cannellini beans | white kidney beans, italian white beans | one mashes easily between two fingers | They have about a third as much of the kidney bean toxin as red kidney beans, so boil them hard before a slow cooker too. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 60 to 90 min | | B | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 30 to 35 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 6 to 9 min | Then natural release. | IP | ipsoak
+- Slow cooker, only after boiling | Boil hard 30 min first, then Low or High | 6 to 8 hr, or 4 to 5 hr | | IL+FDA+C | slowkid
+chickpeas | garbanzo beans, garbanzos, ceci beans, hummus, dried beans | one mashes easily between two fingers | They take the longest of the common beans. | soak
+- Stovetop, soaked | Gentle simmer, 3 cups water for each cup of dry beans | 1½ to 2 hr | | UP | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 35 to 40 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 10 to 15 min | Then natural release. | IP | ipsoak
+- Slow cooker, soaked | Low, or High | 6 to 8 hr, or 4 to 5 hr | | C | slow
+- Oven, salt-soaked | 275°F, covered pot | 40 to 60 min | Fewer split skins. | ATK | oven
+black-eyed peas | blackeye peas, cowpeas, hoppin john, field peas | one mashes easily between two fingers | They don't need soaking. | nosoak
+- Stovetop, not soaked | Gentle simmer, water 2 inches over | 30 to 60 min | | DB+C | stoveno
+- Instant Pot, not soaked | High pressure, water 2 inches over | 6 to 7 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, water 2 inches over | 4 to 5 min | Then natural release. | IP | ipsoak
+lima beans | butter beans, baby lima beans, large lima beans, dried limas | one mashes easily between two fingers | Large limas are sold as butter beans. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 60 to 90 min large, 45 to 60 baby | | DB+AND | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 12 to 14 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 3 to 6 min | Then natural release. | IP | ipsoak
+- Slow cooker, soaked | Low, or High | 6 to 8 hr, or 4 to 5 hr | | C | slow
+cranberry beans | borlotti beans, roman beans, october beans | one mashes easily between two fingers | The red streaks fade when they cook. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 45 to 60 min | | DB | stove
+- Instant Pot | | No time found | None of the sources here gives one. Start with the pinto bean time and taste. |
+- Slow cooker, soaked | Low, or High | 6 to 8 hr, or 4 to 5 hr | | C | slow
+small red beans and pink beans | red beans, small red beans, pink beans, mexican red beans, red beans and rice | one mashes easily between two fingers | Not the same as red kidney beans. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 60 to 90 min red, about 60 pink | | ID | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 15 to 25 min | Then natural release. | UP | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 5 to 8 min | Then natural release. | UP | ipsoak
+- Slow cooker, soaked | Low, or High | 6 to 8 hr, or 4 to 5 hr | | C | slow
+anasazi beans | anasazi | one mashes easily between two fingers | They cook like pintos. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 1 to 2 hr | | B | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 20 to 25 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 5 to 7 min | Then natural release. | IP | ipsoak
+adzuki beans | azuki beans, aduki beans, red bean paste, anko | one mashes easily between two fingers | Small, so they don't need soaking. | nosoak
+- Stovetop, not soaked | Gentle simmer, water 2 inches over | About 60 min | | RIC+C | stoveno
+- Instant Pot, not soaked | High pressure, water 2 inches over | 16 to 20 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, water 2 inches over | 4 to 6 min | Then natural release. | IP | ipsoak
+mung beans | moong beans, green gram, whole mung | tender | Small, so they don't need soaking. | nosoak
+- Stovetop, not soaked | Simmer, 3 cups water to 1 cup beans | About 30 min | | BRM | stoveno
+- Instant Pot | High pressure, 3 cups water to 1 cup beans | 3 min firm, 5 min tender | Then 10 min of natural release. | BRM
+> Put 1 cup of rinsed mung beans and 3 cups of water in the inner pot.
+> Close the lid and turn the valve to Sealing.
+> Press Pressure Cook (Manual on older pots), High. Set 3 minutes for firm beans, 5 minutes for tender ones.
+> When it beeps, let the pressure come down by itself for 10 minutes, then turn the valve to Venting for the rest.
+> Open it and drain.
+- Slow cooker | 3 cups water to 1 cup beans, High or Low | 3 hr, or 6 hr | Check near the end. | BRM
+> Put 1 cup of rinsed mung beans and 3 cups of water in the slow cooker.
+> Cover and cook on High for 3 hours or on Low for 6 hours.
+> Taste a few near the end. Drain.
+fava beans, dried | dried broad beans, ful, foul medames | one mashes easily between two fingers | | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 1 to 2 hr | | B | stove
+- Instant Pot | | No time found | Instant Pot's tables don't list fava beans. |
+soybeans, dried | soya beans, dried soybeans | tender | They take the longest of all on the stove. | soak
+- Stovetop, soaked | Gentle simmer, water 2 inches over | 3 to 4 hr | | RIC | stove
+- Instant Pot, not soaked | High pressure, 6 cups water a pound | 35 to 45 min | Then 20 min of natural release. | IP+UN | ipdry
+- Instant Pot, soaked | High pressure, 6 cups water a pound | 18 to 20 min | Then natural release. | IP | ipsoak
+lentils, brown, green or French | lentils, brown lentils, green lentils, french lentils, puy lentils | tender but still whole | No soaking. French green ones hold their shape best. | nosoak
+- Stovetop | Simmer, 2½ cups water to 1 cup lentils | 20 to 40 min | | UP | stoveno
+- Instant Pot | High pressure, 2 cups water to 1 cup lentils | 4 to 6 min | USA Pulses says Low pressure 10 to 15 min instead. | IP+UP | iplentil
+lentils, red or yellow | red lentils, split red lentils, masoor dal, yellow lentils, moong dal, dal | soft and falling apart | No soaking. They turn to a thick mush, which is what dal and soup want. | nosoak
+- Stovetop | Simmer, 2½ cups water to 1 cup lentils | 5 to 10 min | Stir, they stick. | UP | stoveno
+- Instant Pot | High pressure, 2 cups water to 1 cup lentils | 1 to 2 min | | IP+UP | iplentil
+split peas | green split peas, yellow split peas, pea soup | soft | No soaking. | nosoak
+- Stovetop | Simmer, 2 cups water to 1 cup peas | About 30 min | Longer for soup, until they fall apart. | UP | stoveno
+- Instant Pot | Low pressure, 2 cups water to 1 cup peas | 10 to 15 min | Then natural release. | UP | iplentil
+# Rice
+white rice, long grain | rice, white rice, long grain rice, enriched rice | tender, and the water is all soaked in | 1 cup dry makes about 3 cups cooked. Get leftovers into the fridge within 2 hours, and reheat until steaming. | rice
+- Stovetop | 2 cups water to 1 cup rice | 15 to 18 min | Don't lift the lid. | R+LU | stove
+- Rice cooker | The cooker's cup and water lines | Until it switches to Warm | No lines? Use the stovetop water. | ZO+LU+LF | cooker
+- Instant Pot | 1 cup water to 1 cup rice, High | 4 min | Then natural release. | IP | iprice
+- Oven | 350°F, 2 cups boiling water to 1 cup rice, covered tight | 25 to 30 min | Good when the oven is on anyway. | R | ovenrice
+- Microwave | 2 cups water to 1 cup rice, covered | 5 min High, then 15 min at half power | Then 5 min standing. | R | micro
+- Slow cooker | High, 2 cups water to 1 cup rice | 1½ hr | Lundberg doesn't recommend it. | LU | slowrice
+white rice, medium grain | calrose, medium grain rice | tender and a little sticky | It sticks together more than long grain. | rice
+- Stovetop | 1½ cups water to 1 cup rice | 15 to 18 min | Don't lift the lid. | R+LU | stove
+- Rice cooker | The cooker's cup and water lines | Until it switches to Warm | No lines? Use the stovetop water. | ZO+LU+LF | cooker
+- Instant Pot | 1 cup water to 1 cup rice, High | 4 min | Then natural release. | IP | iprice
+- Oven | 350°F, 1½ cups boiling water to 1 cup rice, covered tight | 25 to 30 min | | R | ovenrice
+short-grain, sushi or Japanese rice | sushi rice, japanese rice, short grain rice, koshihikari, onigiri rice | tender, glossy and sticky | Measured in rice cooker cups, which hold 180 ml, or ¾ of a US cup. | japanese
+- Rice cooker | Water to the line, or 200 ml for each rice cooker cup | Until it switches to Warm | Let it soak first in a plain on/off cooker. | ZO+JO+LU | cooker
+- Stovetop | 2½ cups (600 ml) water to 3 rice cooker cups | 12 to 13 min, then 10 min resting | Cook at least 2 to 3 cups, not 1. | JO
+> Put the washed, drained rice and 2½ cups (600 ml) of water in a heavy pot with a tight lid. For 3 rice cooker cups (2¼ US cups) of rice.
+> Let it soak 20 to 30 minutes.
+> Put the lid on a little crooked, so there's a gap, and heat it on medium. Peek quickly to see when it starts to boil.
+> As soon as it boils, turn the heat to low, put the lid on tight, and cook 12 to 13 minutes.
+> Lift the lid for a second. If there's still water, cover it and cook a little longer.
+> Take it off the heat and leave it covered 10 minutes. Don't peek.
+> Fluff it with a rice paddle.
+- Instant Pot | 1¼ cups water to 1 cup rice, Rice button | Rice button, then 10 min natural release | From an owner's report on Instant Pot's site, not a tested chart. | IP
+> Put the washed rice and 1¼ cups of water for each cup of rice in the inner pot. Never fill it past the halfway mark.
+> Close the lid and turn the valve to Sealing.
+> Press the Rice button.
+> When it beeps, let the pressure come down by itself for 10 minutes, then turn the valve to Venting for the rest.
+> Open it and fluff.
+jasmine rice | thai jasmine, fragrant rice, thai rice | tender, soft and a little sticky | US-grown jasmine takes a little more water than Thai. | rice
+- Stovetop | 1¾ cups water to 1 cup rice, or 2 cups for US-grown | 15 to 20 min | | B+R+LU | stove
+- Rice cooker | The cooker's cup and water lines | Until it switches to Warm | No lines? Use the stovetop water. | ZO+LU+LF | cooker
+- Instant Pot | 1 cup water to 1 cup rice, High | 3 to 5 min | Then natural release. | IP | iprice
+- Oven | 350°F, 1¾ cups boiling water to 1 cup rice, covered tight | 25 to 30 min | | R | ovenrice
+basmati rice | indian rice, biryani rice, white basmati | long, separate and fluffy | Tilda's packet says soaking it 30 minutes first gives the best grains. | basmati
+- Stovetop, covered | 2 cups water to 1 cup rice, low heat | 10 to 12 min, then 3 min resting | Use the same cup for the water as the rice. | TI
+> Put the rinsed rice in a pot with a lid. Add twice as much cold water as rice, using the same cup: 2 cups of water for 1 cup of rice.
+> Bring it to a boil over high heat.
+> Stir once, put the lid on, and turn the heat to low.
+> Cook 10 to 12 minutes. Don't stir it again.
+> Take it off the heat and leave the lid on 3 minutes.
+> Fluff it with a fork.
+- Like pasta | Lots of boiling water, uncovered, medium heat | 10 to 12 min, then 3 min resting | Drained like pasta. | TI
+> Bring at least 2 cups (500 ml) of water to a boil for each cup of rice. More water is fine.
+> Add the rinsed rice and stir.
+> Boil it uncovered over medium heat 10 to 12 minutes, until a grain is tender when you bite it.
+> Pour it into a strainer and drain.
+> Put it back in the pot, cover it, and leave it 3 minutes.
+> Fluff it with a fork.
+- Instant Pot | 1 cup water to 1 cup rice, High | 4 to 8 min | Then natural release. | IP | iprice
+- Rice cooker | The cooker's cup and water lines | Until it switches to Warm | No lines? Use the stovetop water. | ZO+LU+LF | cooker
+parboiled rice | converted rice, uncle ben's, ben's original, easy cook rice | tender, separate and fluffy | It's steamed before it's milled, so it stays firm and separate. No rinsing. 1 cup makes 3 to 4 cups. | none
+- Stovetop | 2¼ cups water to 1 cup rice | 20 min, then 5 min covered | | BO+R | stoveparb
+- Oven | 350°F, 2¼ cups boiling water to 1 cup rice, covered tight | 30 to 40 min | | R | ovenrice
+- Microwave | 2¼ cups water to 1 cup rice, covered | 5 min High, then 20 min at half power | Then 5 min standing. | R | micro
+- Instant Pot | 1 cup water to 1 cup rice, Rice button | Rice button | Instant Pot says its Rice button is made for white or parboiled rice. It gives no minutes. | IP
+> Put the rice and the same amount of water in the inner pot. Never fill it past the halfway mark.
+> Close the lid and turn the valve to Sealing.
+> Press the Rice button. It picks the time by itself.
+> Turn Keep Warm off if your pot lets you.
+> When it beeps, let the pressure come down by itself for at least 10 minutes before you touch the valve. Then turn it to Venting for the rest.
+> Open it and fluff.
+brown rice | whole grain rice, long grain brown, short grain brown, brown basmati, brown jasmine | tender with a little chew | 1 cup dry makes 3 to 4 cups cooked. | brown
+- Stovetop | 2¼ cups water to 1 cup rice | 40 to 45 min | Short grain: 2 cups water, about 40 min. | R+US+LU | stove
+- Like pasta | 12 cups boiling water to 1 cup rice, uncovered | 30 min, then 10 min steaming | Saveur's test kitchen found it the most reliable way. | SV+FDA | pasta
+- Instant Pot | 1 cup water to 1 cup rice, High | 22 to 28 min | 1¼ cups water if you like it softer. Then natural release. | IP | iprice
+- Rice cooker | The brown rice line | Until it switches to Warm | Let it soak first in a plain on/off cooker. | ZO+LU | cooker
+- Oven | 350°F, 2¼ cups boiling water to 1 cup rice, covered tight | 50 to 60 min | | R | ovenrice
+- Microwave | 2¼ cups water to 1 cup rice, covered | 5 min High, then 20 min at half power | Then 5 min standing. | R | micro
+- Slow cooker | High, 2 cups water to 1 cup rice | 2½ hr | Lundberg doesn't recommend it. | LU | slowrice
+wild rice | minnesota wild rice, wild rice blend | tender and chewy, and some grains split open | It's the seed of a grass, not really rice. | wild
+- Stovetop | 3 cups water to 1 cup rice | 40 to 50 min | Drain off any water that's left. | R+LU | stove
+- Instant Pot | 2 cups water to 1 cup rice, High | 20 to 25 min | Instant Pot's own guide says 25 to 30 min for a wild rice mix. | IP | iprice
+black rice | forbidden rice, purple rice, black japonica | tender with a little chew | It turns the water purple. | brown
+- Stovetop | 1¾ to 2 cups water to 1 cup rice | 30 to 45 min | | US+LU | stove
+- Instant Pot | 1 cup water to 1 cup rice, High | No time found | Lundberg gives the water but not the minutes. It's cooked like brown rice, so start at 22 minutes and taste. | LU
+red rice | bhutanese red rice, wehani, himalayan red rice | tender with a little chew | | brown
+- Stovetop | 1¾ cups water to 1 cup rice, a pinch of salt | 30 min, then a few min covered | | LF+LU | stove
+- Rice cooker | Same water as the stovetop | Until it switches to Warm | | LF+LU | cooker
+- Instant Pot | 1 cup water to 1 cup rice, High | No time found | Lundberg gives the water but not the minutes. Start at the brown rice time and taste. | LU
+arborio rice, risotto | risotto, carnaroli, arborio | creamy, and tender with a little firmness in the middle | It's made to be stirred. Don't make it like plain rice. | none
+- Risotto, stovetop | About 4 cups hot broth to 1 cup rice, added a little at a time | 20 to 30 min | Stir often. | R
+> Heat 4 cups of broth in a pot until it simmers, then turn it to low so it stays hot. Have more broth or hot water ready, because you may need more.
+> In a wide pot over medium heat, melt 1 tablespoon of butter or oil. Add a chopped onion if you like and cook it until soft.
+> Add 1 cup of arborio rice and stir until it's coated and the edges of the grains look see-through.
+> Pour in about 1 cup of the hot broth. Stir often until the rice has soaked it up.
+> Add more, about ½ cup at a time, and stir until each one is soaked up before you add the next.
+> After about 20 minutes, start tasting. It's done when it's creamy and the rice is tender but still a little firm in the middle. That's usually 20 to 30 minutes.
+> Take it off the heat, stir in grated Parmesan and a little butter if you like, and serve it right away, because it keeps thickening.
+sticky rice | glutinous rice, sweet rice, thai sticky rice, khao niaw, mochi rice | soft, chewy and sticky, with no hard grains in the middle | Buy rice labeled Thai glutinous, sweet or sticky rice. Other rice won't work. It's steamed, not boiled. | sticky
+- Steamed | Steamer basket over boiling water, lined with damp cheesecloth | 15 min, turn it over, 15 min more | Keep it warm no more than 2 hours or it hardens. | FN+ATK
+> Bring a few inches of water to a boil in a pot that your steamer basket sits on. The water must not touch the basket.
+> Wet a piece of cheesecloth or a thin clean towel, wring it out, and line the basket with it.
+> Spread the drained rice on the cloth and fold the cloth over the top.
+> Set the basket on the pot, cover it with a lid, and keep the water boiling over medium heat.
+> Steam 15 minutes.
+> Turn the bundle of rice over, so the top is now on the bottom. Cover and steam 15 minutes more.
+> Taste from the middle. It should be soft and chewy all the way through. If the middle is still hard, steam a few more minutes and taste again.
+> Let it stand, covered, 10 to 15 minutes before serving.
+instant rice | minute rice, quick rice, instant white rice, instant brown rice | tender, and the water is gone | It's already cooked, then dried, so it only needs soaking in hot water. 1 cup makes 2 cups. | none
+- Stovetop, white | 1 cup water to 1 cup rice | 5 min off the heat | | MR |
+> Bring 1 cup of water to a boil for each cup of rice.
+> Stir in the rice, put the lid on, and take the pot off the heat.
+> Wait 5 minutes, until the water is soaked up.
+> Fluff it with a fork.
+- Stovetop, brown | 1 cup water to 1 cup rice | 10 min simmering | | MR
+> Put the rice and the same amount of water in a pot.
+> Bring it to a boil, then turn the heat to medium and put the lid on.
+> Simmer 10 minutes, until the water is soaked up.
+> Fluff it with a fork.
+- Microwave, white | 1 cup water to 1 cup rice, covered | 6 min for 1 cup, 8 for 2, 10 for 3 | Then 5 min standing. | MR
+> Put the rice and the same amount of water in a microwave-safe bowl, and cover it.
+> Microwave on High: 6 minutes for 1 cup of rice, 8 for 2 cups, 10 for 3 cups. Microwaves differ.
+> Wait 5 minutes, until the water is soaked up.
+> Fluff it with a fork.
+# Pasta, oatmeal and the rest
 pasta | spaghetti, macaroni, noodles | Tender with a little bite |
 - Stovetop | 4 quarts water a pound | 8 to 12 min | Check the box and taste it 2 minutes early.
 - Pressure cooker | High, water just over the top | Half the box time, minus 1 min | Release carefully. It foams.
 - Microwave | High, water 2 inches over, in a big bowl | Box time plus 3 to 4 min |
 - In the sauce | Simmer, with 1½ cups more liquid | Box time plus 2 to 3 min | One pot. Stir it often.
-dried beans | pinto beans, black beans, kidney beans, navy beans | Completely soft | Boil red kidney beans hard for 10 minutes before any slow cooking. Raw ones can make you sick. See Beans under Look it up.
-- Stovetop | Soaked, simmering | 45 min to 2 hr |
-- Pressure cooker | High, unsoaked | 15 to 35 min | Release by itself for 20 minutes. | L
-- Slow cooker | Low, or high | 6 to 8 hr, or 3 to 4 hr | Soaked, and kidney beans boiled first.
-- Oven | 325°F, covered | 1½ to 2½ hr | Soaked.
 oatmeal | oats, porridge, steel cut oats | Creamy |
 - Stovetop | 2 cups water a cup rolled, 4 a cup steel-cut | 5 min rolled, 20 to 30 steel-cut |
 - Microwave | High, ½ cup rolled oats to 1 cup water | 1½ to 2½ min | In a deep bowl.
@@ -780,21 +982,57 @@ Grits, old-fashioned | 4 cups | 20 to 25 min | 4 cups
 Rolled oats | 2 cups | 5 min | 2 cups
 Steel-cut oats | 4 cups | 20 to 30 min | 4 cups
 Wheat berries | 3 cups | 45 to 60 min | 3 cups
-@ Beans, peas and lentils | dried beans, soak, cooking beans, bean cooking times | L
-! 1 lb is 2 cups dry and makes about 6 cooked. Soak overnight in 10 cups of water, or boil for 2 to 3 minutes and soak for 1 to 4 hours. Drain, cover with fresh water, and simmer. Old beans and hard water take longer, and so does adding tomato or vinegar too early.
-Bean | Simmer, soaked | Pressure cooker, not soaked
-Black beans | 60 to 90 min | 20 to 30 min
-Great Northern | 45 to 60 min | 25 to 30 min
-Kidney beans | 90 to 120 min | 20 to 30 min
-Navy beans | 90 to 120 min | 25 to 35 min
-Pinto beans | 90 to 120 min | 15 to 20 min
-Chickpeas | 90 to 120 min | 15 to 25 min soaked, 35 to 40 not
-Lentils, brown or green | 15 to 30 min, no soaking | 8 to 10 min
-Lentils, red | 10 to 15 min, no soaking | 4 to 5 min
-Split peas | 30 to 40 min, no soaking | 8 to 10 min
-Black-eyed peas | 45 to 60 min | 10 to 15 min
-Lima beans | 45 to 60 min | 12 to 15 min
-! Red kidney beans: always boil them hard for 10 minutes before they go in a slow cooker. They hold something that makes you sick, and a slow cooker doesn't get hot enough to destroy it.
+@ Beans, peas and lentils | dried beans, soak, cooking beans, bean cooking times, instant pot beans, pressure cooker beans | UN+IP+DB+UP+B+ID+RIC+BRM
+! 1 pound of dry beans is about 2 cups and makes about 6 cups cooked. How to soak is under Soaking beans, and every bean has step-by-step directions under Ways to cook. Instant Pot times are on High pressure, with 20 minutes of natural release for beans that weren't soaked. Old beans and hard water take longer, and so does adding tomato or vinegar before they're soft.
+Bean | Soak? | Stovetop, soaked | Instant Pot, not soaked | Instant Pot, soaked
+Black beans | Yes | 60 to 90 min | 20 to 25 min | 6 to 8 min
+Pinto beans | Yes | 90 to 120 min | 25 to 30 min | 6 to 9 min
+Red kidney beans | Yes, and boil hard 30 min | 90 to 120 min | 15 to 20 min | 7 to 8 min
+Navy beans | Yes | 90 to 120 min | 20 to 25 min | 7 to 8 min
+Great Northern beans | Yes | 45 to 60 min | 25 to 30 min | 7 to 8 min
+Cannellini beans | Yes | 60 to 90 min | 30 to 35 min | 6 to 9 min
+Chickpeas | Yes | 1½ to 2 hr | 35 to 40 min | 10 to 15 min
+Black-eyed peas | No | 30 to 60 min, not soaked | 6 to 7 min | 4 to 5 min
+Lima beans | Yes | 60 to 90 min large, 45 to 60 baby | 12 to 14 min | 3 to 6 min
+Cranberry beans | Yes | 45 to 60 min | No time found | No time found
+Small red and pink beans | Yes | 60 to 90 min red, about 60 pink | 15 to 25 min | 5 to 8 min
+Anasazi beans | Yes | 1 to 2 hr | 20 to 25 min | 5 to 7 min
+Adzuki beans | No | About 60 min, not soaked | 16 to 20 min | 4 to 6 min
+Mung beans | No | About 30 min, not soaked | 3 to 5 min | 
+Fava beans, dried | Yes | 1 to 2 hr | No time found | No time found
+Soybeans, dried | Yes | 3 to 4 hr | 35 to 45 min | 18 to 20 min
+Lentils, brown, green or French | No | 20 to 40 min | 4 to 6 min | 
+Lentils, red or yellow | No | 5 to 10 min | 1 to 2 min | 
+Split peas | No | About 30 min | 10 to 15 min, Low pressure | 
+! Red kidney beans: soak them at least 5 hours, then boil them hard in fresh water for 30 minutes before they go in a slow cooker. Raw or undercooked, as few as 4 or 5 can make you very sick, and a slow cooker doesn't get hot enough to destroy the toxin. Do the same with cannellini beans, which have about a third as much.
+@ Soaking beans | soak beans, overnight soak, quick soak, hot soak, brine beans, salt soak | UN+ATK+UP+C
+! Pick out stones and broken beans, rinse them, then soak them one of these ways. After any soak, pour the water off, rinse the beans, and cook them in fresh water. The soaking water carries off some of what causes gas.
+Way | For 1 pound (2 cups) of beans | What to do | How long
+Overnight | 10 cups cold water | Cover and put it in the fridge. | 8 hours or overnight
+Hot soak | 10 cups water | Boil 2 to 3 minutes, take it off the heat, and cover. The most tender beans and the least gas. | Up to 4 hours
+Quick soak | 6 cups water | Boil 2 to 3 minutes, take it off the heat, and cover. | At least 1 hour
+Salt soak | 3 Tbsp table salt stirred into 4 quarts cold water | Add the beans and leave them on the counter. Softer skins that split less. | 8 to 24 hours
+Quick salt soak | 3 Tbsp table salt in 4 quarts water | Bring the beans, salt and water to a boil, take it off the heat, and cover. | 1 hour
+Instant Pot | 3 cups water for each cup of beans | Bring it to a boil on Sauté, then 1 minute on High pressure, and release the pressure by hand. | 1 minute at pressure
+No soaking needed | | Lentils, split peas, black-eyed peas, mung beans and adzuki beans. | 
+! Soaking longer than 12 hours? Keep them in the fridge. The Instant Pot doesn't need soaked beans, but soaking cuts the time a lot.
+@ Rice, every kind | rice water ratio, how much water for rice, rice cooker, instant pot rice, jasmine, basmati, brown rice, sushi rice, wild rice, rinse rice | R+IP+B+JO+TI+BO+US+LF+MR+FDA
+! For 1 cup of dry rice. Every kind has step-by-step directions under Ways to cook, with the rice cooker, oven and microwave too. In a rice cooker, measure with the cooker's own cup, which holds 180 ml (¾ of a US cup), and fill to its line. In the oven, use boiling water, cover it tight, and bake at 350°F: 25 to 30 minutes for white, 50 to 60 for brown, 30 to 40 for parboiled.
+Rice | Rinse or soak | Stovetop | Instant Pot | Makes
+White, long grain | Optional | 2 cups water, 15 to 18 min | 1 cup water, 4 min | 3 cups
+White, medium grain | Optional | 1½ cups water, 15 to 18 min | 1 cup water, 4 min | 3 cups
+Short grain, sushi or Japanese | Wash well, then soak 20 to 30 min | 1⅛ cups water, 12 to 13 min, then 10 min resting | 1¼ cups water, Rice button | 3 cups
+Jasmine | Optional | 1¾ cups water, or 2 for US-grown, 15 to 20 min | 1 cup water, 3 to 5 min | 3 cups
+Basmati | Rinse until clear, soak 30 min if you like | 2 cups water, 10 to 12 min, then 3 min resting | 1 cup water, 4 to 8 min | 3 cups
+Parboiled | Don't rinse | 2¼ cups water, 20 min, then 5 min covered | 1 cup water, Rice button | 3 to 4 cups
+Brown | Rinse 30 seconds | 2¼ cups water, 40 to 45 min | 1 cup water, 22 to 28 min | 3 to 4 cups
+Wild | Rinse well | 3 cups water, 40 to 50 min | 2 cups water, 20 to 25 min | About 3 cups
+Black | Rinse | 1¾ to 2 cups water, 30 to 45 min | No time found | 
+Red | Rinse | 1¾ cups water, 30 min | No time found | 3 cups
+Arborio, for risotto | | About 4 cups hot broth, added a little at a time, 20 to 30 min | | 
+Sticky | Soak 4 to 8 hours | Steamed, not boiled, about 30 min | | 
+Instant | Don't rinse | 1 cup water, 5 min off the heat | | 2 cups
+! Cooking rice in 6 to 10 times as much water and draining it, like pasta, takes out 40 to 60% of the arsenic in it. It also takes out 50 to 70% of the vitamins added to enriched white and parboiled rice.
 @ Steak doneness | rare, medium rare, medium, well done |
 ! Take it off 5°F early, because it keeps rising. The USDA says 145°F and a 3-minute rest for steaks, so rarer than that has more risk. It's not for ground meat.
 Doneness | Inside | Looks like
@@ -1007,7 +1245,7 @@ Rice still hard | Add ¼ cup water, cover, and 5 more minutes
 Pasta stuck together | Toss it in hot sauce or rinse it with hot water
 Meat tough | If it's a slow cut, keep going. It needs more time, not less. If it's a quick cut, slice it thin across the grain
 Chicken dry | Slice it and warm it in broth or sauce
-Beans won't soften | Old beans, or acid too soon. Add ¼ tsp baking soda a pound and keep simmering
+Beans won't soften | Old beans, hard water, or tomato or vinegar added too soon. Keep simmering and taste every 10 to 15 minutes. Baking soda softens them but destroys their thiamin and can taste off
 Mashed potatoes gluey | Can't be undone. Spread them in a dish with cheese and bake them
 @ Fix it: baking | cake sank, cookies flat, dense bread, baking problem, why did |
 Problem | Why, and what to do
@@ -1156,10 +1394,54 @@ Garbage disposal | Ice cubes and salt, then lemon peel
 Fridge smell | An open box of baking soda
 Dull knife | A few strokes on the unglazed ring under a ceramic mug
 `;
-export const SOURCES = { U: 'USDA Food Safety and Inspection Service', P: 'Mississippi State University Extension', T: 'Montana State University Extension', C: 'Colorado State University Extension', H: 'National Heart, Lung, and Blood Institute', B: 'Betty Crocker', V: 'US Department of Veterans Affairs', L: 'Nebraska and North Dakota State University Extension', W: 'New Mexico State University Extension and the Department of Veterans Affairs', J: 'Sally’s Baking Addiction and The Old Farmer’s Almanac', T2: 'Utah State University Extension, for baking powder, sugar and liquid' };
+export const SOURCES = { U: 'USDA Food Safety and Inspection Service', P: 'Mississippi State University Extension', T: 'Montana State University Extension', C: 'Colorado State University Extension', H: 'National Heart, Lung, and Blood Institute', B: 'Betty Crocker', V: 'US Department of Veterans Affairs', L: 'Nebraska and North Dakota State University Extension', W: 'New Mexico State University Extension and the Department of Veterans Affairs', J: 'Sally’s Baking Addiction and The Old Farmer’s Almanac', T2: 'Utah State University Extension, for baking powder, sugar and liquid', IP: 'Instant Pot’s cooking time tables', R: 'USA Rice Federation', UN: 'University of Nebraska–Lincoln Extension', BI: 'The Bean Institute', ATK: 'America’s Test Kitchen', FDA: 'US Food and Drug Administration', UP: 'USA Pulses (the USA Dry Pea & Lentil Council)', DB: 'U.S. Dry Bean Council, as published by University of Maine Extension', ID: 'Idaho Bean Commission', AND: 'Academy of Nutrition and Dietetics', IL: 'University of Illinois Extension', RIC: 'Ricardo Cuisine', BRM: 'Bob’s Red Mill', OR: 'Oregon State University Extension', UM: 'University of Maine Extension', MT: 'Montana State University Extension', LU: 'Lundberg Family Farms', LF: 'Lotus Foods', TI: 'Tilda', JO: 'Just One Cookbook', ZO: 'Zojirushi', SV: 'Saveur', MR: 'Minute Rice', BO: 'Ben’s Original', US: 'Utah State University Extension', FN: 'Food Network Kitchen' };
 const cells = s => s.split('|').map(x => x.trim()), alt = s => (s || '').split(',').map(x => x.trim()).filter(Boolean), cap = s => s[0].toUpperCase() + s.slice(1);
+// Step by step, for beans and rice. A line that starts with "- " sits under the step before it. Each list says where it came from.
+const SOAKS = ['- Overnight: put them in a big bowl or pot with 10 cups of cold water. Cover it and put it in the fridge for 8 hours or overnight.', '- Hot soak: put them in a big pot with 10 cups of water. Bring it to a boil and let it boil 2 to 3 minutes. Take it off the heat, put the lid on, and leave it up to 4 hours. This gives the most tender beans and the least gas.', '- Quick soak: put them in a big pot with 6 cups of water. Bring it to a boil and let it boil 2 to 3 minutes. Take it off the heat, put the lid on, and leave it at least 1 hour.', '- Salt soak, for softer skins that split less: stir 3 tablespoons of table salt into 4 quarts (16 cups) of cold water until it dissolves. Add the beans and leave them on the counter 8 to 24 hours.'];
+const PICK = ['Spread them out on a baking sheet or a big plate. Pick out little stones, dirt and leaves, and any that are broken, shriveled or discolored.', 'Put them in a colander or strainer and rinse them under cold running water.'];
+export const PREP = {
+  soak: { src: 'BI+UN+ATK', steps: [...PICK, 'Soak them. Pick one way. Each is for 1 pound, which is about 2 cups:', ...SOAKS, 'Pour them into the colander, throw the soaking water away, and rinse the beans with fresh cold water. Always cook them in fresh water.'] },
+  nosoak: { src: 'UN+UP', steps: [...PICK, 'No soaking needed. Cook them right away.'] },
+  rice: { src: 'R+MT', steps: ['Measure the rice in a dry measuring cup and level off the top.', 'Rinsing is up to you. Rice grown in the US doesn’t need it, and rinsing enriched white rice washes off the vitamins added to it. If you want less sticky grains, rinse it in a strainer under cold water and let it drain.'] },
+  basmati: { src: 'TI', steps: ['Measure the rice. 1 cup is 2 servings.', 'For the best grains, put it in a bowl, cover it with cold water, and let it soak 30 minutes. You can skip this.', 'Pour it into a strainer and rinse it under cold water until the water runs clear.'] },
+  japanese: { src: 'JO+ZO', steps: ['Measure with the cup that came with the rice cooker, or a ¾ cup measure. Overfill it, then level it off.', 'Put the rice in a big bowl, cover it with water, and pour the water off right away. Do that once more.', 'Wash it: with just a little water in the bowl, rub the rice around in a circle with your fingers for 10 to 15 seconds. Add water and pour it off right away. Do that once more.', 'Wash and rinse it like that two more times, until the water is almost clear.', 'Drain it well in a fine strainer, and shake off the water. Don’t leave it in the strainer more than 5 minutes.', 'Soak it in its cooking water 20 to 30 minutes before you cook it.'] },
+  brown: { src: 'SV', steps: ['Measure the rice.', 'Rinse it in a strainer under cold running water for 30 seconds.'] },
+  wild: { src: 'B', steps: ['Measure the rice.', 'Rinse it well under cold water to wash off bits of hull and dirt.'] },
+  sticky: { src: 'ATK', steps: ['Measure the rice. It has to say Thai glutinous rice, sweet rice or sticky rice.', 'Put it in a bowl and cover it with water by 2 inches.', 'Leave it on the counter at least 4 hours, and up to 8.', 'Pour it into a strainer and let it drain.'] },
+  none: { src: '', steps: [] },
+};
+const ripe = ['Start tasting at the shortest time. They’re done when they’re tender, not mushy, and one mashes easily between two fingers. Still firm? Keep cooking and taste every 10 to 15 minutes.', 'Drain them as soon as they’re done, unless you want the broth for soup.', 'Add salt near the end. Add tomatoes, vinegar, lemon, wine or molasses only once they’re soft, or they can stay hard.'];
+const STEPS = {
+  bean: w => [`Put the beans in a big pot. ${/cups water/.test(w.at) ? `Add the water: ${low(w.at.replace(/^gentle simmer, /i, ''))}.` : 'Cover them with fresh cold water by about 2 inches.'}`, 'Bring it to a boil over high heat.', 'Turn the heat down until it just simmers gently, with small, slow bubbles. A hard boil splits the skins.', `Put the lid on and cook ${w.time}. Stir now and then, and pour in warm water whenever the beans start to poke out.`, ...ripe],
+  stovekid: w => ['Put the soaked beans in a big pot and cover them with fresh cold water by about 2 inches.', 'Bring it to a full, rolling boil over high heat, and keep it boiling hard for 30 minutes. This is what destroys the toxin, so don’t cut it short.', `Then turn the heat down until it simmers gently, and keep cooking until they’re soft, ${w.time.replace(/ in all/, '')} counting the boil. Stir now and then, and pour in warm water whenever the beans start to poke out.`, ...ripe],
+  stoveno: w => [`Put the rinsed ${/lentil/.test(w.food) ? 'lentils' : /pea/.test(w.food) ? 'peas' : 'beans'} in a pot. ${/cups water/.test(w.at) ? `Add the water: ${low(w.at.replace(/^(gentle )?simmer, /i, ''))}.` : 'Cover them with fresh cold water by about 2 inches.'}`, 'Bring it to a boil over high heat.', `Turn the heat down until it simmers gently, and cook ${w.time.toLowerCase()}. Stir now and then, and add a little hot water if it gets low.`, 'Taste one. Cook a little longer if it isn’t done.', 'Drain off any water that’s left, unless you’re making soup.'],
+  ipdry: w => ['Put the rinsed beans in the inner pot. Don’t soak them. For 1 pound, add about 6 cups of fresh water. It has to be at least 2 inches over the beans, and the pot must never be more than half full.', 'Add 1 tablespoon of oil to keep the foam down, and up to 1 tablespoon of salt if you like.', 'Close the lid and turn the valve to Sealing.', `Press Pressure Cook (Manual on older pots), set it to High, and set ${w.time}. The clock only starts once it’s up to pressure, which takes a while longer.`, 'When it beeps, let the pressure come down by itself for 20 minutes. Don’t touch the valve. Then turn the valve to Venting to let out what’s left.', 'Open it and taste. Still firm? Lock the lid again, cook 10 more minutes on High, then turn the valve to Venting right away.', 'Drain them.'],
+  ipsoak: w => ['Put the soaked, rinsed beans in the inner pot. For 1 pound, add 6 cups of fresh water, ½ teaspoon of salt if you like, and 1 tablespoon of oil to keep the foam down. Never fill it more than half full.', 'Close the lid and turn the valve to Sealing.', `Press Pressure Cook (Manual on older pots), set it to High, and set ${w.time}.`, 'When it beeps, let the pressure come down by itself until the pin drops.', 'Open it and taste. Still firm? Press Sauté and let them simmer with the lid off, tasting every 10 to 15 minutes.', 'Drain them.'],
+  iplentil: w => [`Put the rinsed ${/pea/.test(w.food) ? 'peas' : 'lentils'} and the water in the inner pot: ${low(w.at.replace(/^(high|low) pressure, /i, ''))}. Never fill it more than half full.`, 'Close the lid and turn the valve to Sealing.', `Press Pressure Cook (Manual on older pots), set it to ${/low/i.test(w.at) ? 'Low' : 'High'}, and set ${w.time}.`, 'When it beeps, let the pressure come down by itself until the pin drops.', 'Drain them if you want them dry, or keep the liquid for soup.'],
+  slow: w => ['Put the soaked, rinsed beans in the slow cooker. A 3½ quart cooker is right for 1 pound or less, a 5 quart for 2 pounds.', 'Pour in fresh water to cover them by 2 inches. Don’t fill it more than two-thirds full.', 'Add salt and seasonings if you like.', `Cover and cook ${w.time.replace(/, or /, ' on Low, or ')} on High.`, 'Taste a few. Still firm? Keep cooking and taste again.'],
+  slowkid: w => ['Soak them at least 5 hours, the overnight way or the salt soak.', 'Drain and rinse them, put them in a pot of fresh water, and boil them hard, at a full rolling boil, for 30 minutes.', 'Then put them in the slow cooker and cover them with fresh water by 2 inches. Don’t fill it more than two-thirds full.', `Cover and cook ${w.time.replace(/, or /, ' on Low, or ')} on High.`, 'Never put raw or only-soaked kidney beans in a slow cooker. It doesn’t get hot enough to destroy the toxin, and slow heating can make it worse.'],
+  oven: w => ['Salt-soak the beans 8 to 24 hours: 3 tablespoons of table salt in 4 quarts of cold water for 1 pound. Drain and rinse them.', 'Put an oven rack in the lower-middle and heat the oven to 275°F.', 'Put the beans in a Dutch oven, a heavy pot with a lid that can go in the oven, with 4 quarts of water and 1 teaspoon of salt.', 'Bring it to a boil on the stove over high heat.', `Put the lid on and move the pot to the oven. Bake ${w.time}, until they’re tender.`, 'Taste. Still firm? Give them more time and taste every 15 minutes.'],
+  stoveparb: w => [`Put the rice and water in a pot with a lid: ${low(w.at)}. Add a little butter if you like.`, 'Bring it to a boil over high heat.', 'Turn the heat down to medium-low, put the lid on, and simmer 20 minutes.', 'Take it off the heat and leave the lid on 5 minutes, until the water is soaked up.', 'Fluff it with a fork.'],
+  ovenrice: w => ['Heat the oven to 350°F.', `Bring the water to a boil: ${w.at.split(', ')[1].replace(/ boiling/, '')}.`, 'Put the rice in a baking dish. Pour the boiling water over it, add salt and a little butter if you like, and stir.', 'Cover it tight with a lid or foil.', `Bake ${w.time}.`, 'Fluff it with a fork.'],
+  micro: w => [`Put the rice and water in a 2½ to 3 quart microwave-safe dish: ${low(w.at.replace(/, covered$/, ''))}. It needs the room, because it boils up.`, 'Cover it tight.', 'Microwave on High 5 minutes, until it boils.', `Turn it to half power (power level 5, or 50%) and cook ${w.time.split('then ')[1].replace(/ at half power/, '')} more, until the water is soaked up.`, 'Let it stand, covered, 5 minutes. These times are for a 1200-watt microwave, so a weaker one takes longer.', 'Fluff it with a fork.'],
+  cooker: w => ['Measure the rice with the cup that came with the cooker. It holds 180 ml, which is ¾ of a US cup, so a regular measuring cup throws the water lines off.', `Put the rice in the cooker’s pot and add water to the line for that many cups of that kind of rice. ${/same water/i.test(w.at) || /stovetop/.test(w.tip) ? 'No lines? Use the same water as on the stovetop.' : ''}`.trim(), 'Wipe the outside of the pot dry and set it in the cooker.', `If it’s a plain on/off cooker, let the rice soak first: 15 to 30 minutes for white, 30 to 45 for brown. Cookers with a menu soak it for you.`, 'Pick the setting for that kind of rice and press Start.', 'When it switches to Warm, leave the lid closed 10 more minutes.', 'Fluff it with the plastic paddle. Metal scratches the pot.'],
+  iprice: w => ['Put the rice in the inner pot with the water: ' + low(w.at.replace(/, high$/i, '')) + '. Never fill it past the halfway mark.', 'Close the lid and turn the valve to Sealing.', `Press Pressure Cook (Manual on older pots), set it to High, and set ${w.time}. The Rice button is only for white or parboiled rice.`, 'Turn Keep Warm off if your pot lets you.', 'When it beeps, let the pressure come down by itself. Wait at least 10 minutes before you touch the valve, then turn it to Venting for what’s left.', 'When the pin drops, open it and fluff the rice.'],
+  pasta: w => ['Bring 12 cups of water to a boil in a big pot with a tight lid, for 1 cup of rice.', 'Add the rice, stir once, and boil it uncovered 30 minutes. Turn the heat down a little if it boils over, but keep it boiling.', 'Pour it into a strainer and let it drain about 10 seconds. Don’t rinse it.', 'Put it back in the empty pot, off the heat. Put the lid on and let it steam 10 minutes.', 'Fluff it with a fork and salt it.', 'Cooking rice in lots of water and draining it takes out 40 to 60% of its arsenic.'],
+  slowrice: w => [`Put the rice and the water or broth in the slow cooker: ${low(w.at.replace(/^high, /i, ''))}.`, `Cover and cook on High ${w.time}, stirring now and then.`, 'Check it near the end. Lundberg doesn’t recommend this, because the rice starts to burn as soon as the water is gone.'],
+};
+STEPS.stove = w => /bean|pea|lentil/.test(w.group) ? STEPS.bean(w) : [`Put the rice and water in a 2 to 3 quart pot with a tight lid: ${low(w.at.replace(/, a pinch of salt/, ''))}. Add ${/pinch of salt/.test(w.at) ? 'a pinch of salt' : 'salt and a little butter if you like'}.`, 'Bring it to a boil over high heat. Stir once or twice.', `Turn the heat to low, put the lid on tight, and simmer ${w.time.replace(/, then a few min covered/, '')}. Don’t lift the lid.`, 'Peek. If it’s still firm or there’s water left, put the lid back on and cook 2 to 4 minutes more.', 'Take it off the heat and leave the lid on 10 minutes to steam.', 'Fluff it with a fork.'];
+const low = t => t && t[0].toLowerCase() + t.slice(1), words = t => t.replace(/([\d½¼¾]) min\b/g, '$1 minutes').replace(/([\d½¼¾]+) hr\b/g, (m, n) => `${n} ${n === '1' ? 'hour' : 'hours'}`);
 export const WAYS = [], TOOLS = [], LOOK = [];
-for (const l of FOODTEXT.split('\n')) { if (!l.trim()) continue; if (l.startsWith('- ')) { const [way, at, time, tip = '', src = ''] = cells(l.slice(2)); WAYS[WAYS.length - 1].ways.push({ way, at, time, tip, src }); } else { const [name, also, safe, note = ''] = cells(l); WAYS.push({ id: name.toLowerCase(), name: cap(name), also: alt(also), safe, note, ways: [] }); } }
+let group = '';
+for (const l of FOODTEXT.split('\n')) {
+  if (!l.trim()) continue; const f = WAYS[WAYS.length - 1], w = f && f.ways[f.ways.length - 1];
+  if (l.startsWith('# ')) group = l.slice(2).trim();
+  else if (l.startsWith('> ')) w.steps.push(l.slice(2));
+  else if (l.startsWith('- ')) { const [way, at, time, tip = '', src = '', how = ''] = cells(l.slice(2)), x = { way, at, time, tip, src, steps: [] }; if (how) x.steps = STEPS[how]({ ...x, food: f.id, group: f.group.toLowerCase() }).map(words); f.ways.push(x); }
+  else { const [name, also, safe, note = '', prep = ''] = cells(l); WAYS.push({ id: name.toLowerCase(), name: cap(name), also: alt(also), safe, note, group, prep: prep ? PREP[prep] : null, ways: [] }); }
+}
+export const WAYGROUPS = [...new Set(WAYS.map(w => w.group))];
+export const sources = s => (s || '').split('+').filter(Boolean).map(k => SOURCES[k]);
 for (const l of TOOLTEXT.split('\n')) { if (!l.trim()) continue; if (l.startsWith('- ')) { const [use, good, how = '', src = ''] = cells(l.slice(2)); TOOLS[TOOLS.length - 1].opts.push({ use, good, how, src }); } else { const [name, also] = cells(l); TOOLS.push({ id: name.toLowerCase(), name: cap(name), also: alt(also), opts: [] }); } }
 for (const l of LOOKTEXT.split('\n')) { if (!l.trim()) continue; const c = LOOK[LOOK.length - 1]; if (l.startsWith('@ ')) { const [title, also, src = ''] = cells(l.slice(2)); LOOK.push({ id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title, also: alt(also), src, notes: [], after: [], head: null, rows: [] }); } else if (l.startsWith('! ')) (c.rows.length ? c.after : c.notes).push(l.slice(2)); else if (!c.head) c.head = cells(l); else c.rows.push(cells(l)); }
-export const SHELVES = [['Safe to eat', ['safe-cooking-temperatures', 'how-long-food-keeps', 'milk-cheese-and-other-fridge-foods', 'cans-and-dry-food', 'the-2-hour-rule-and-leftovers', 'thawing', 'what-the-dates-mean', 'when-the-power-goes-out', 'kitchen-fire-and-burns', 'other-names-on-labels']], ['When something goes wrong', ['fix-it-cooking', 'fix-it-baking', 'cleaning-up']], ['Times and temperatures', ['rice-and-grains', 'beans-peas-and-lentils', 'roasting-times', 'turkey', 'steak-doneness', 'baked-goods-when-they-re-done', 'oven-temperatures', 'stove-heat', 'candy-stages', 'frying-temperatures', 'oils-and-how-hot-they-can-get', 'high-altitude-baking', 'freezing-vegetables']], ['Measures and amounts', ['measures', 'half-and-double-a-measure', 'how-much-you-get-from-one', 'how-much-for-each-person', 'what-s-in-a-can', 'pan-sizes', 'egg-sizes', 'recipes-from-other-countries']], ['Good to know', ['basic-ratios-and-recipes', 'cooking-words', 'spices-that-go-together', 'marinades-and-brines', 'cuts-of-meat-and-how-to-cook-them', 'what-freezes-well-and-what-doesn-t', 'where-to-keep-fruit-and-vegetables']]];
+export const SHELVES = [['Safe to eat', ['safe-cooking-temperatures', 'how-long-food-keeps', 'milk-cheese-and-other-fridge-foods', 'cans-and-dry-food', 'the-2-hour-rule-and-leftovers', 'thawing', 'what-the-dates-mean', 'when-the-power-goes-out', 'kitchen-fire-and-burns', 'other-names-on-labels']], ['When something goes wrong', ['fix-it-cooking', 'fix-it-baking', 'cleaning-up']], ['Times and temperatures', ['rice-every-kind', 'rice-and-grains', 'beans-peas-and-lentils', 'soaking-beans', 'roasting-times', 'turkey', 'steak-doneness', 'baked-goods-when-they-re-done', 'oven-temperatures', 'stove-heat', 'candy-stages', 'frying-temperatures', 'oils-and-how-hot-they-can-get', 'high-altitude-baking', 'freezing-vegetables']], ['Measures and amounts', ['measures', 'half-and-double-a-measure', 'how-much-you-get-from-one', 'how-much-for-each-person', 'what-s-in-a-can', 'pan-sizes', 'egg-sizes', 'recipes-from-other-countries']], ['Good to know', ['basic-ratios-and-recipes', 'cooking-words', 'spices-that-go-together', 'marinades-and-brines', 'cuts-of-meat-and-how-to-cook-them', 'what-freezes-well-and-what-doesn-t', 'where-to-keep-fruit-and-vegetables']]];
