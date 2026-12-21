@@ -11,7 +11,7 @@ if (!app.requestSingleInstanceLock()) app.quit(); else boot();
 
 function boot() {
   app.setAppUserModelId('app.pantrycraft.kitchen');
-  const { isWin, readJson, writeJson, relaunch, shortcuts, guide } = require('./util'), { Store, okHash, sniff } = require('./store'), remote = require('./remote'), look = require('./lookup'), imp = require('./importers'), { Updates, PAGE } = require('./updates');
+  const { isWin, readJson, writeJson, relaunch, shortcuts, guide } = require('./util'), { Store, okHash, sniff } = require('./store'), remote = require('./remote'), look = require('./lookup'), ball = require('./ball'), imp = require('./importers'), { Updates, PAGE } = require('./updates');
   const data = app.getPath('userData'), cfgFile = path.join(data, 'settings.json'), icon = path.join(__dirname, '..', 'assets', isWin ? 'icon.ico' : 'icon.png');
   let w = null, store, sync = null, cfg, upd = null, awake = null, busy = null;
   const save = () => writeJson(cfgFile, cfg), emit = (ch, d) => { if (w && !w.isDestroyed()) w.webContents.send('pc', ch, d); };
@@ -40,6 +40,7 @@ function boot() {
     importOld: () => work('Bringing over your kitchen', go => imp.fromOld(store, null, go)),
     importFile: async () => { const f = await pick({ title: 'Choose a file to bring in', filters: [{ name: 'Recipes and backups', extensions: ['pantrycraft', 'json', 'paprikarecipes', 'paprikarecipe'] }], properties: ['openFile'] }); return f ? work('Reading the file', go => imp.any(store, f, go)) : null; },
     backup: async () => { const r = await dialog.showSaveDialog(w, { title: 'Save a backup', defaultPath: path.join(app.getPath('documents'), `PantryCraft ${new Date().toISOString().slice(0, 10)}.pantrycraft`), filters: [{ name: 'PantryCraft backup', extensions: ['pantrycraft'] }] }); return r.canceled ? null : work('Saving a backup', async go => { await imp.backup(store, r.filePath, go); return path.basename(r.filePath); }); },
+    canning: () => work('Bringing in the canning recipes', async go => { const { serves } = await import(require('url').pathToFileURL(path.join(__dirname, '..', 'ui', 'core', 'parse.js')).href); return ball.gather({ open: look.open, recipe: look.recipe, photo: b => store.photo(b), has: id => !!store.q.get.get(id), save: l => store.save(l, 'import'), serves, progress: go, ...(process.env.PC_TEST ? { pause: 0 } : {}) }); }),
     recipe: u => look.recipe(u), barcode: c => look.barcode(c),
     open: u => { if (/^https?:\/\//i.test(u)) return shell.openExternal(u); }, guide: () => { guide(app, shell); },
     awake: on => { if (on && awake === null) awake = powerSaveBlocker.start('prevent-display-sleep'); else if (!on && awake !== null) { powerSaveBlocker.stop(awake); awake = null; } },

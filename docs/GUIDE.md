@@ -27,6 +27,7 @@ The same guide is built into the app: open **Settings**, then **Open the guide**
 - [Home](#home)
 - [Pantry](#pantry)
 - [Recipes](#recipes)
+- [Canning](#canning)
 - [Meal plan](#meal-plan)
 - [Shopping](#shopping)
 - [Swaps and tools](#swaps-and-tools)
@@ -404,6 +405,16 @@ Write amounts the usual way, like `1 1/2 cups flour` or `2 (15 oz) cans black be
 
 This takes the food you used out of your pantry. Check the amounts, and change any that aren't right. If you have leftovers, say how many servings and where you put them. They show up in your pantry under **Cooked meals**.
 
+## Canning
+
+Ball's canning and preserving recipes, with their photos, ingredients, jars and steps.
+
+- The first time you open **Canning** on your PC, it reads the recipes from Ball's website. That takes a few minutes. After that they work without the internet, and your server passes them to your other devices.
+- Pick **Water bath**, **Pressure**, **Freezer**, **Fermented** or **No canner** at the top, or a kind such as jams or pickles on the right.
+- Click **Set yours** and type how many feet above sea level you live. Each recipe then says how many minutes to add, or how many pounds of pressure to use.
+- **Check Ball for new recipes** brings in anything new. It leaves your notes, stars and changes alone, and doesn't bring back recipes you deleted.
+- Canning recipes stay out of your everyday recipes and what you can make now, unless you search for one.
+
 ## Meal plan
 
 <p align="center"><img src="pictures/plan.webp" alt="The Meal plan page"></p>
@@ -578,9 +589,10 @@ If you use a server, bring in a backup file instead.
 
 There's no account and no cloud. Your kitchen is on your own devices, and moves only between them, on your home network.
 
-PantryCraft goes online for three things:
+PantryCraft goes online for four things:
 
 - **Recipes from web pages:** it opens the address you paste.
+- **Canning:** it reads the recipes and photos from Ball's website, plus one from Live Eat Learn.
 - **New barcodes:** it looks the number up at [Open Food Facts](https://world.openfoodfacts.org).
 - **Updates:** it asks GitHub whether there's a new version.
 

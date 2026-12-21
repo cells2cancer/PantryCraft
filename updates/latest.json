@@ -1,12 +1,12 @@
 {
-  "version": "1.4.3",
-  "file": "pantrycraft-1.4.3.asar",
-  "size": 3161412,
-  "sha256": "13564b87861517efeeea5b16ace57f1378a978619963ab976a1f3182c8c0beeb",
+  "version": "1.5.0",
+  "file": "pantrycraft-1.5.0.asar",
+  "size": 3186308,
+  "sha256": "b1408a731df1114f459b10cbeea9f509daf46015b0973f4765ad3900c672fc0e",
   "needs": "1.0.0",
   "notes": [
-    "Swaps & tools: step-by-step directions for 19 kinds of beans, peas and lentils and 13 kinds of rice, every way: soaking, stovetop, Instant Pot, slow cooker, oven, rice cooker, microwave",
-    "Look it up: new Soaking beans and Rice, every kind lists, and the bean list now has Instant Pot times"
+    "New Canning page: Ball's canning and preserving recipes with their photos, plus Live Eat Learn's quick pickled vegetables",
+    "Canning recipes tell you how much to add for how high you live"
   ],
   "android": {
     "version": "1.4.2",

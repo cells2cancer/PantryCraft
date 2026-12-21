@@ -42,4 +42,4 @@ async function barcode(code) {
   if (z) { const [a, b] = z[1].replace(',', '.').split(/\s+/), [n1, n2] = (b || '0/1').split('/'); o.size = +(+a + n1 / n2).toFixed(2); o.sizeUnit = /^fl/.test(u) ? 'floz' : /^o/.test(u) ? 'oz' : /^(lb|pound)/.test(u) ? 'lb' : u === 'kg' ? 'kg' : /^g/.test(u) ? 'g' : u === 'ml' ? 'ml' : /^l/.test(u) ? 'l' : 'ct'; }
   const im = p.image_front_url || p.image_url; if (im) try { const i = await open(im, 10e6, 'image/jpeg,image/png'); if (/^image\//.test(i.type)) o.photo = await photo(i.b); } catch {} return o;
 }
-module.exports = { init, recipe, barcode };
+module.exports = { init, recipe, barcode, open };

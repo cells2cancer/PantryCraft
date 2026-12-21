@@ -2,6 +2,7 @@ import { html, S, useS, useState, useMemo, useRef, useEffect, useLayoutEffect, s
 import { FOODS, label, amount, related } from './core/kitchen.js';
 import { words, scaled, serves, minutes, which } from './core/parse.js';
 import { rank } from './home.js';
+import { WAY, lift } from './core/canned.js';
 import { FoodPick, toShop } from './pantry.js';
 
 // Searches names first. Recipes that only have it as an ingredient come after, and are said to be that.
@@ -26,7 +27,7 @@ export const hasKinds = (r, tags) => byRow(tags).every(l => l.some(t => r.tags.i
 export const sayKinds = tags => byRow(tags).map(l => l.join(' or ')).join(', and ');
 export function Recipes() {
   const { K, page } = useS(), { q = '', show = 'all', tag = '', food = '', sort = 'best' } = page, tags = [].concat(tag || []), [open, setOpen] = useState(false), [pick, setPick] = useState([]);
-  const base = useMemo(() => K.of('recipe').filter(r => (show === 'hidden' ? r.hidden : !r.hidden)), [S.v, show]), counts = useMemo(() => { const c = new Map(); for (const r of base) for (const t of r.tags) c.set(t, (c.get(t) || 0) + 1); return c; }, [base]);
+  const base = useMemo(() => K.of('recipe').filter(r => (show === 'hidden' ? r.hidden : !r.hidden && (!r.can || !!q || show === 'fav'))), [S.v, show, !!q]), counts = useMemo(() => { const c = new Map(); for (const r of base) for (const t of r.tags) c.set(t, (c.get(t) || 0) + 1); return c; }, [base]);
   const narrow = tags => {
     let l = base; if (tags.length) l = l.filter(r => hasKinds(r, tags)); else if (!q && show !== 'hidden' && show !== 'fav') l = l.filter(r => !r.guide);
     if (food) l = l.filter(r => K.status(r).lines.some(x => x.p.opts && x.p.opts.some(o => o.id === food || related(o.id).get(food) === 2)));
@@ -80,17 +81,24 @@ export function Recipe() {
   const s = K.status(r, k), n = r.serves, sw = s.swapped, steps = stepsOf(r), shown = money(s.cost), made = (r.made || []).slice(-1)[0];
   return html`<div class="page recipe"><header class="top"><button type="button" class="btn quiet" onClick=${back}><${Icon} n="back" s=${16} />Back</button><span class="grow"></span><button type="button" class="btn quiet ${r.fav ? 'loved' : ''}" aria-pressed=${!!r.fav} onClick=${() => save({ ...r, fav: !r.fav })}><${Icon} n="heart" s=${16} fill=${!!r.fav} />${r.fav ? 'Favorite' : 'Add to favorites'}</button><${Btn} kind="quiet" icon="edit" onClick=${() => sheet({ name: 'editrecipe', id: r.id })}>Edit<//><${Btn} kind="quiet" icon="print" onClick=${() => api.print()}>Print<//><${Btn} kind="quiet" icon=${r.hidden ? 'plus' : 'box'} onClick=${() => { archive(r); if (!r.hidden) back(); }}>${r.hidden ? 'Bring back' : 'Archive'}<//></header>
     <div class="head"><${Photo} h=${r.photo} small=${false} cls="hero" /><div><h1>${r.name}</h1><${Stars} n=${r.stars} on=${n => save({ ...r, stars: n })} s=${21} />
-      <p class="facts">${r.mins ? html`<span><${Icon} n="clock" s=${15} />${time(r.mins)}</span>` : ''}${s.cost > 0 && html`<span title=${s.unknown ? `${plural(s.unknown, 'ingredient')} without a price` : ''}><${Icon} n="dollar" s=${15} />${s.per ? html`<b>${money(s.per)}</b> a serving, ${shown} in all` : html`<b>${shown}</b> in all`}${s.unknown ? ', at least' : ''}</span>`}${made && html`<span><${Icon} n="pot" s=${15} />Last made ${day(made)}</span>`}</p>
+      <p class="facts">${r.can && WAY[r.can] ? html`<span><${Icon} n="jar" s=${15} /><b>${WAY[r.can][0]}</b></span>${r.makes ? html`<span>Makes ${r.makes}</span>` : ''}` : ''}${r.mins ? html`<span><${Icon} n="clock" s=${15} />${time(r.mins)}</span>` : ''}${s.cost > 0 && html`<span title=${s.unknown ? `${plural(s.unknown, 'ingredient')} without a price` : ''}><${Icon} n="dollar" s=${15} />${s.per ? html`<b>${money(s.per)}</b> a ${r.can && r.can !== 'link' ? 'jar' : 'serving'}, ${shown} in all` : html`<b>${shown}</b> in all`}${s.unknown ? ', at least' : ''}</span>`}${made && html`<span><${Icon} n="pot" s=${15} />Last made ${day(made)}</span>`}</p>
+      ${r.can && html`<${Canned} r=${r} feet=${K.settings.feet} />`}
       <div class="state ${tone(s)}"><${Pips} s=${s} /><b>${s.need ? (s.miss || s.swaps ? `You have ${s.have} of ${s.need} ingredients` : `You have all ${s.need} ingredients`) : 'No ingredients listed'}</b>
         ${s.miss > 0 && html`<p>Missing: ${s.missing.map((m, i) => html`${i ? ', ' : ''}${m.id ? label(m.id, '').toLowerCase() : m.p.name}${m.state === 'short' ? ' (not enough)' : ''}`)}</p>`}${sw.length > 0 && html`<p>You could swap: ${sw.map((m, i) => html`${i ? ', ' : ''}${label(m.id, '').toLowerCase()}`)}</p>`}</div>
       <div class="acts"><${Btn} kind="main" icon="pot" onClick=${() => sheet({ name: 'cook', id: r.id, k })}>Start cooking<//><${Btn} icon="cal" onClick=${() => sheet({ name: 'planit', recipe: r.id, k })}>Plan it<//>${s.need > 0 && html`<${Btn} icon="cart" onClick=${() => sheet({ name: 'pickbuy', recipe: r.id, k })}>Add to shopping list<//>`}<${Btn} icon="check" onClick=${() => sheet({ name: 'made', id: r.id, k })}>I made this<//></div></div></div>
-    <div class="body"><section class="ings"><h2>Ingredients <span class="grow"></span>${n ? html`<${Step} n=${Math.round(n * k * 100) / 100} min=${1} label="servings" on=${v => setK(v / n)} /><small>${n * k === 1 ? 'serving' : 'servings'}</small>` : html`<${Step} n=${k} min=${0.5} by=${0.5} label="batches" on=${setK} /><small>${k === 1 ? 'batch' : 'batches'}</small>`}</h2>
+    <div class="body"><section class="ings"><h2>Ingredients <span class="grow"></span>${n ? html`<${Step} n=${Math.round(n * k * 100) / 100} min=${1} label=${r.can ? 'jars' : 'servings'} on=${v => setK(v / n)} /><small>${(r.can ? 'jar' : 'serving') + (n * k === 1 ? '' : 's')}</small>` : html`<${Step} n=${k} min=${0.5} by=${0.5} label="batches" on=${setK} /><small>${k === 1 ? 'batch' : 'batches'}</small>`}</h2>
       <ul>${s.lines.map(l => (l.state === 'heading' ? html`<li class="h">${l.p.heading}</li>` : html`<${Line} l=${l} k=${k} r=${r} />`))}</ul>
+      ${r.gear && html`<h3>Jars and tools</h3><ul class="gear">${r.gear.split('\n').map(x => html`<li>${x}</li>`)}</ul>`}
       ${s.cost > 0 && html`<p class="fine">Prices come from your pantry first. Where you haven’t priced a food, the amount is worked out from prices written in your saved recipes${s.unknown ? `. ${plural(s.unknown, 'ingredient')} ${s.unknown === 1 ? 'has' : 'have'} no price yet` : ''}.</p>`}</section>
       <section class="steps"><h2>Steps</h2>${steps.length ? html`<ol>${steps.map(x => (isHead(x) ? html`<li class="h">${x.replace(/:$/, '')}</li>` : html`<li>${unstep(x)}</li>`))}</ol>` : html`<p class="note">No steps written down.</p>`}
         ${r.notes && html`<div class="onlyprint"><h2>Notes</h2><p class="pre">${r.notes}</p></div>`}${r.about && html`<h2>About</h2><p class="pre">${r.about}</p>`}${r.nutr && html`<details><summary>Nutrition</summary><p class="pre">${r.nutr.replace(/([a-z])Content:/g, '$1:').replace(/([a-z])([A-Z])/g, '$1 $2')}</p></details>`}
-        <p class="fine">${r.makes ? `Makes ${r.makes}. ` : ''}${r.src ? `From ${r.src}. ` : ''}${r.url && /^https?:/.test(r.url) ? html`<button type="button" class="link" onClick=${() => api.open(r.url)}>Open the original page</button>` : ''}</p>
-        ${r.tags.length > 0 && html`<p class="tags">${r.tags.map(t => html`<button type="button" onClick=${() => go('recipes', { tag: t })}>${t}</button>`)}</p>`}</section></div><${Notes} key=${r.id} r=${r} /></div>`;
+        <p class="fine">${r.makes && !r.can ? `Makes ${r.makes}. ` : ''}${r.src ? `From ${r.src}. ` : ''}${r.credit ? `Photo: ${r.credit}. ` : ''}${r.url && /^https?:/.test(r.url) ? html`<button type="button" class="link" onClick=${() => api.open(r.url)}>Open the original page</button>` : ''}</p>
+        ${r.tags.length > 0 && html`<p class="tags">${r.tags.map(t => html`<button type="button" onClick=${() => (r.can ? go('canning', { kind: t === 'Canning' ? '' : t }) : go('recipes', { tag: t }))}>${t}</button>`)}</p>`}</section></div><${Notes} key=${r.id} r=${r} /></div>`;
+}
+// How long the jars go in the canner, and what your own height above the sea does to that.
+function Canned({ r, feet }) {
+  const w = WAY[r.can]; if (!w) return ''; const up = lift(r.can, feet), hot = r.can === 'water' || r.can === 'pressure';
+  return html`<div class="canned">${r.proc && html`<p><b>In the canner:</b> ${r.proc}</p>`}<p>${w[1]}</p>${hot && html`<p>${up ? html`<b>Where you live:</b> ${up} ` : 'Higher than 1,000 feet, jars need more. '}<button type="button" class="link" onClick=${() => sheet({ name: 'high' })}>${up ? 'Change' : 'Set how high you live'}</button></p>`}</div>`;
 }
 function Line({ l, k, r }) {
   const c = l.l && l.l[0], i = c && c.x.i, where = i ? [...new Set(i.lots.filter(y => y.n > 0).map(y => placeName(y.place)))].join(', ') : '', f = l.id && FOODS.get(l.id);

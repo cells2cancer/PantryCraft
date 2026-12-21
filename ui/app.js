@@ -4,17 +4,18 @@ import { Kitchen } from './core/kitchen.js';
 import { Home, Basics } from './home.js';
 import { Pantry, Food, Add, FoodMenu } from './pantry.js';
 import { Recipes, Recipe, Ing, NewRecipe, EditRecipe, Cook, Made, RecipeMenu } from './recipes.js';
+import { Canning, High } from './canning.js';
 import { Plan, Meal, PlanIt, UseMenu, SaveMenu, ClearPlan } from './plan.js';
 import { Shop, Buy, PickBuy, Receipt, PutAway } from './shop.js';
 import { Settings, Connect, Old, theme } from './settings.js';
 
 // Swaps & tools is a big library, so it's read in the first time it's opened.
 let more = null; const later = n => function Later(p) { const [, go1] = useState(0); useEffect(() => { if (!more) import('./help.js').then(m => { more = m; go1(1); }, () => toast('That page didn’t load. Try again.', 'bad')); }, []); const C = more && more[n]; return C ? html`<${C} ...${p} />` : ''; };
-const NAV = [['home', 'Home', 'home'], ['pantry', 'Pantry', 'shelf'], ['recipes', 'Recipes', 'book'], ['plan', 'Meal plan', 'cal'], ['shop', 'Shopping', 'cart'], ['help', 'Swaps & tools', 'swap']];
-const PAGES = { home: Home, pantry: Pantry, recipes: Recipes, recipe: Recipe, plan: Plan, shop: Shop, settings: Settings, help: later('Help') };
-const SHEETS = { food: Food, add: Add, ing: Ing, newrecipe: NewRecipe, editrecipe: EditRecipe, cook: Cook, made: Made, meal: Meal, planit: PlanIt, usemenu: UseMenu, savemenu: SaveMenu, buy: Buy, pickbuy: PickBuy, clearplan: ClearPlan, receipt: Receipt, putaway: PutAway, connect: Connect, old: Old, swap: later('Swap'), calc: later('Calc'), way: later('Way'), tool: later('Tool'), lookup: later('Lookup'), basics: p => html`<${Basics} Sheet=${Sheet} shut=${shut} ...${p} />` };
+const NAV = [['home', 'Home', 'home'], ['pantry', 'Pantry', 'shelf'], ['recipes', 'Recipes', 'book'], ['canning', 'Canning', 'jar'], ['plan', 'Meal plan', 'cal'], ['shop', 'Shopping', 'cart'], ['help', 'Swaps & tools', 'swap']];
+const PAGES = { home: Home, pantry: Pantry, recipes: Recipes, recipe: Recipe, canning: Canning, plan: Plan, shop: Shop, settings: Settings, help: later('Help') };
+const SHEETS = { food: Food, add: Add, ing: Ing, newrecipe: NewRecipe, editrecipe: EditRecipe, cook: Cook, made: Made, high: High, meal: Meal, planit: PlanIt, usemenu: UseMenu, savemenu: SaveMenu, buy: Buy, pickbuy: PickBuy, clearplan: ClearPlan, receipt: Receipt, putaway: PutAway, connect: Connect, old: Old, swap: later('Swap'), calc: later('Calc'), way: later('Way'), tool: later('Tool'), lookup: later('Lookup'), basics: p => html`<${Basics} Sheet=${Sheet} shut=${shut} ...${p} />` };
 function App() {
-  const s = useS(), { page, view, ready } = s, P = PAGES[page.name] || Home, Sh = s.sheet && SHEETS[s.sheet.name], shop = s.K.of('shop').filter(x => !x.done).length, up = view.update || { at: 'none' }, sv = view.server, at = page.name === 'recipe' ? 'recipes' : page.name;
+  const s = useS(), { page, view, ready } = s, P = PAGES[page.name] || Home, Sh = s.sheet && SHEETS[s.sheet.name], shop = s.K.of('shop').filter(x => !x.done).length, up = view.update || { at: 'none' }, sv = view.server, at = page.name === 'recipe' ? ((s.K.get(page.id) || {}).can ? 'canning' : 'recipes') : page.name;
   if (s.login) return html`<${Login} />`; if (!ready) return html`<div class="wait"><img src="logo.svg" alt="" width="56" height="56" /></div>`;
   const update = async () => { if (up.at === 'ready') api.updateApply(); else if (up.at === 'setup') api.updatePage(); else if (up.at === 'found') { if (await attempt(() => api.updateGet()) && !isPhone) toast('The update is ready. Press Restart when it suits you.'); } };
   return html`<div class="shell"><nav class="rail" aria-label="Pages"><div class="logo"><img src="logo.svg" alt="" width="28" height="28" /><b>PantryCraft</b></div>${NAV.map(([n, t, i]) => html`<button type="button" class=${at === n ? 'on' : ''} aria-current=${at === n ? 'page' : null} onClick=${() => go(n)}><${Icon} n=${i} s=${19} /><span>${n === 'help' ? html`Swaps<i class="wide"> & tools</i>` : t}</span>${n === 'shop' && shop > 0 && html`<em>${shop}</em>`}</button>`)}<span class="grow"></span>${sv && html`<button type="button" class="srv ${sv.on ? 'on' : ''}" title=${sv.on ? `Connected to ${sv.name}` : sv.error || ''} onClick=${() => go('settings')}><i></i><span>${sv.on ? sv.name : 'Server is off'}</span></button>`}<button type="button" class="set ${at === 'settings' ? 'on' : ''}" onClick=${() => go('settings')}><${Icon} n="gear" s=${19} /><span>Settings</span></button></nav>
