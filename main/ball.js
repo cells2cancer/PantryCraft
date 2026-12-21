@@ -61,7 +61,7 @@ function page(h, cats = []) {
 // open(address, most, accept) gives { b, type }, photo(bytes) keeps a picture, has(id) is true for one that's here or was thrown away.
 async function gather({ open, photo, has, save, serves, progress, recipe, pause = 200 }) {
   const read = async u => (await open(u, 12e6, 'text/html')).b.toString('utf8'), all = index(await read(listing('recipes'))); if (!all.list.length) throw new Error('Ball’s website didn’t give its list of recipes. Try again later.');
-  const cats = new Map(all.list.map(x => [x.cid, []])); for (const [f, name] of KINDS) { try { for (const x of index(await read(listing(f))).list) { if (!cats.has(x.cid)) { cats.set(x.cid, []); all.list.push(x); } cats.get(x.cid).push(name); } } catch {} }
+  const cats = new Map(all.list.map(x => [x.cid, []])); let seen = 1; progress(.01); for (const [f, name] of KINDS) { progress(++seen / 200); try { for (const x of index(await read(listing(f))).list) { if (!cats.has(x.cid)) { cats.set(x.cid, []); all.list.push(x); } cats.get(x.cid).push(name); } } catch {} }
   const id = c => 'recipe-ball-' + c.replace(/[^\w-]/g, '').slice(0, 120), todo = all.list.filter(x => !has(id(x.cid))), sum = { added: 0, lost: 0, bare: 0, dishes: 0, photos: 0 }, total = todo.length; let n = 0, row = 0;
   const get = async () => {
     for (let x; (x = todo.shift());) {
@@ -72,7 +72,7 @@ async function gather({ open, photo, has, save, serves, progress, recipe, pause 
           const { link, name, way, img, ...rest } = r; save([{ t: 'recipe', id: id(x.cid), can: link ? 'link' : way, guide: true, name: name && !link ? name : x.name || name, ing: '', steps: '', about: '', makes: '', prep: '', proc: '', gear: '', ...rest, serves: serves(rest.makes), mins: 0, src: 'Ball', url, tags: ['Canning', ...(kinds.length ? kinds : ['Everything else'])], photo: ph, notes: '', stars: 0, added: Date.now() }]); sum.added++;
         }
       } catch { sum.lost++; if (++row >= 6) { todo.length = 0; throw new Error(sum.added ? `Ball’s website stopped answering. ${sum.added} recipes are in. Try again later for the rest.` : 'Ball’s website didn’t answer. Check the internet and try again.'); } }
-      progress(++n / total); if (pause) await new Promise(r => setTimeout(r, pause));
+      progress(.06 + .94 * ++n / total); if (pause) await new Promise(r => setTimeout(r, pause));
     }
   };
   await Promise.all([get(), get(), get()]);

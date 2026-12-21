@@ -412,6 +412,7 @@ Ball's canning and preserving recipes, with their photos, ingredients, jars and 
 - The first time you open **Canning** on your PC, it reads the recipes from Ball's website. That takes a few minutes. After that they work without the internet, and your server passes them to your other devices.
 - Pick **Water bath**, **Pressure**, **Freezer**, **Fermented** or **No canner** at the top, or a kind such as jams or pickles on the right.
 - Click **Set yours** and type how many feet above sea level you live. Each recipe then says how many minutes to add, or how many pounds of pressure to use.
+- **Canning safety**, next to the list of kinds, says which canner to use, how to check a seal, when to throw a jar out and how to do it safely. It works without the internet.
 - **Check Ball for new recipes** brings in anything new. It leaves your notes, stars and changes alone, and doesn't bring back recipes you deleted.
 - Canning recipes stay out of your everyday recipes and what you can make now, unless you search for one.
 

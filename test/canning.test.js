@@ -24,4 +24,9 @@ if (require.main === module || process.env.NODE_TEST_CONTEXT) {
   });
   test('a list written on one line is taken apart', () => assert.deepEqual(apart(['16 ounces dried beans (about 1 pound) ½ pound bacon, cut into ½-inch pieces 2 large onions, sliced ⅔ cup honey 1 1/2 teaspoons salt']), ['16 ounces dried beans (about 1 pound)', '½ pound bacon, cut into ½-inch pieces', '2 large onions, sliced', '⅔ cup honey', '1 1/2 teaspoons salt']));
   test('height changes canning', async () => { const { lift } = await import('../ui/core/canned.js'); assert.match(lift('water', 2500), /add 5 minutes/); assert.match(lift('water', 700), /as it is/); assert.match(lift('pressure', 2500), /15 pounds.*12 on a dial/); assert.match(lift('pressure', 900), /10 pounds.*11 on a dial/); assert.equal(lift('freezer', 5000), ''); assert.equal(lift('water', undefined), ''); });
+  test('canning safety is whole', async () => {
+    const { SAFE, FROM, boil } = await import('../ui/core/canned.js'); assert.equal(boil(500), 10); assert.equal(boil(2500), 12); assert.equal(boil(undefined), 10);
+    for (const s of SAFE) { assert.ok(s.list.length && s.from.length, s.title); for (const f of s.from) assert.match(FROM[f][1], /^https:/); for (const l of s.list) assert.equal(l.split('**').length % 2, 1, l); }
+    const all = JSON.stringify(SAFE); for (const w of ['pressure canner', 'Never taste', '1 Tbsp bottled lemon juice', '2 Tbsp bottled lemon juice', '30 minutes']) assert.ok(all.includes(w), w);
+  });
 }

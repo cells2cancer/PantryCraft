@@ -1,12 +1,12 @@
 {
-  "version": "1.5.0",
-  "file": "pantrycraft-1.5.0.asar",
-  "size": 3186308,
-  "sha256": "b1408a731df1114f459b10cbeea9f509daf46015b0973f4765ad3900c672fc0e",
+  "version": "1.5.1",
+  "file": "pantrycraft-1.5.1.asar",
+  "size": 3195351,
+  "sha256": "87764dabd373a75f425f5ff956313a93ff6e737ee971264b8243c854214942af",
   "needs": "1.0.0",
   "notes": [
-    "New Canning page: Ball's canning and preserving recipes with their photos, plus Live Eat Learn's quick pickled vegetables",
-    "Canning recipes tell you how much to add for how high you live"
+    "Canning safety: which canner to use, checking seals, when to throw a jar out and how, all without the internet",
+    "The percentage moves while Ball's list of recipes is being read"
   ],
   "android": {
     "version": "1.4.2",
