@@ -159,7 +159,9 @@ Updates go through the same check, so choose to allow it indefinitely if it offe
 - **Press and hold** a food or recipe to see what you can do with it.
 - The app talks to the server while it's open. Leave it open for a few minutes the first time so the recipe photos can copy over.
 
-<p align="center"><img src="pictures/phone.webp" alt="PantryCraft on a phone: Home, Pantry and Shopping"></p>
+<p align="center"><img src="pictures/phone.webp" alt="PantryCraft on a phone: Home, Pantry and Recipes"></p>
+
+**Getting around on a phone:** Home, Pantry, Recipes and Shopping are at the bottom. The meal plan, canning, swaps and settings are under **More**. On a recipe, the three dots have Print, Archive and the rest.
 
 ## iPhone and iPad
 
@@ -451,7 +453,7 @@ If the receipt says something different from the total, type it under **Receipt 
 
 <p align="center"><img src="pictures/swaps.webp" alt="The Swaps and tools page"></p>
 
-A kitchen library for when you're out of something, or need to know how much, how hot or how long. All of it is inside the app, so it works with no internet. It stays on this page and never shows up in your recipes or your pantry. On a phone, the button at the bottom says **Swaps**.
+A kitchen library for when you're out of something, or need to know how much, how hot or how long. All of it is inside the app, so it works with no internet. It stays on this page and never shows up in your recipes or your pantry. On a phone, tap **More** at the bottom, then **Swaps & tools**.
 
 **Search everything at once.** Type a food, a tool or a problem, like `buttermilk`, `rolling pin` or `cookies too flat`. Or ask a question:
 

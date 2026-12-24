@@ -1,4 +1,4 @@
-import { html, S, useS, useState, useMemo, useRef, save, set, sheet, go, money, plural, qty, until, dateTone, Icon, Btn, Photo, Card, today, addDays, placeName, attempt, api, toast, isApp, isPhone, isPc } from './lib.js';
+import { html, S, useS, useSmall, useState, useMemo, useRef, save, set, sheet, go, money, plural, qty, until, dateTone, Icon, Btn, Photo, Card, today, addDays, placeName, attempt, api, toast, isApp, isPhone, isPc } from './lib.js';
 import { FOODS, label } from './core/kitchen.js';
 import { words, which } from './core/parse.js';
 import { Worth } from './worth.js';
@@ -8,12 +8,24 @@ const MEAL = ['Main dishes', 'Soups & stews', 'Breakfast', 'Pasta', 'Casseroles'
 export const rank = s => (s.miss * 3 + s.swaps) * 10 - (s.soon ? 6 : 0) - (s.r.fav ? 8 : 0) - (s.r.tags.some(t => t === 'Main dishes') ? 5 : s.r.tags.some(t => MEAL.includes(t)) ? 3 : 0) - Math.min(4, s.need / 2) + (s.r.photo ? 0 : 3);
 export const cookable = K => K.of('recipe').filter(r => !r.hidden && !r.guide && r.ing);
 export function Home() {
-  const { K } = useS(), now = today();
+  const { K } = useS(), now = today(), small = useSmall();
   const best = useMemo(() => cookable(K).map(r => K.status(r)).filter(s => s.need > 1 && s.miss <= 2).sort((a, b) => rank(a) - rank(b)), [S.v]);
   const ready = best.filter(s => !s.miss), near = best.filter(s => s.miss), soon = K.soon(30), fresh = soon.filter(x => x.days >= -60), old = soon.length - fresh.length;
   const month = now.slice(0, 7), meals = K.of('meal').filter(m => m.date.startsWith(month)), plan = useMemo(() => K.plan(K.of('meal').filter(m => m.date >= now && m.date.startsWith(month) && !m.made)), [S.v]), spent = K.of('spend').filter(s => s.date.startsWith(month)).reduce((a, s) => a + s.total, 0), todays = K.of('meal').filter(m => m.date === now && K.get(m.recipe));
   const shop = K.of('shop').filter(s => !s.done).length, basics = (K.settings.always || []).length < 8 && !K.settings.asked;
   if (!K.of('recipe').length && !K.of('item').length) return html`<${Welcome} />`;
+  // On a phone: four big buttons, tonight's dinner, what can be cooked, what needs using, then the chart.
+  if (small) {
+    const door = (icon, t, say, f) => html`<button type="button" onClick=${f}><${Icon} n=${icon} s=${26} /><b>${t}</b><small>${say}</small></button>`;
+    return html`<div class="page home"><header class="top"><h1>${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</h1></header>
+      <nav class="quick">${door('plus', 'Add food', 'Scan or type it', () => sheet({ name: 'add' }))}${door('pot', 'What can I make?', ready.length ? `${plural(ready.length, 'recipe')} ready` : `${plural(near.length, 'recipe')} nearly ready`, () => go('recipes', { show: ready.length ? 'ready' : 'near' }))}${door('cart', 'Shopping list', shop ? `${plural(shop, 'thing')} to buy` : 'Nothing on it', () => go('shop'))}${door('cal', 'Meal plan', todays.length ? `${plural(todays.length, 'meal')} today` : 'Nothing for today', () => go('plan'))}</nav>
+      ${basics && html`<section class="ask"><div><h2>What do you always have around?</h2><p>Tick basics like eggs and milk once, and recipes stop saying they’re missing.</p></div><${Btn} kind="main" onClick=${() => sheet({ name: 'basics' })}>Pick my basics<//><button type="button" class="link" onClick=${() => save({ ...K.settings, asked: true })}>Not now</button></section>`}
+      ${todays.length > 0 && html`<section><h2>Today</h2><div class="cards">${todays.map(m => html`<${Card} key=${m.id} r=${K.get(m.recipe)} extra=${m.slot} />`)}</div></section>`}
+      ${(ready.length > 0 || near.length > 0) && html`<section><h2>${ready.length ? 'You can make these now' : 'Only missing a thing or two'}<button type="button" class="link" onClick=${() => go('recipes', { show: ready.length ? 'ready' : 'near' })}>See all</button></h2><div class="cards">${(ready.length ? ready : near).slice(0, 3).map(s => html`<${Card} key=${s.r.id} r=${s.r} s=${s} />`)}</div></section>`}
+      ${soon.length > 0 && html`<section><h2>Use these soon<button type="button" class="link" onClick=${() => go('pantry', { view: 'soon' })}>See all</button></h2>${fresh.length ? html`<ul class="rows">${fresh.slice(0, 4).map(({ x, lot }) => html`<li class="row" key=${x.i.id} onClick=${() => sheet({ name: 'food', id: x.i.id })}><${Photo} h=${x.i.photo} icon="box" /><div class="what"><button type="button" class="name">${x.i.name}</button><small class=${dateTone(lot.exp)}>${until(lot.exp)}</small></div></li>`)}</ul>` : html`<p class="note">${plural(old, 'food')} well past the date.</p>`}</section>`}
+      <${Worth} onKind=${k => go('pantry', { kind: k })} onPlace=${id => go('pantry', { at: id })} onBare=${() => go('pantry', { view: 'bare' })} />
+      <section class="box"><h2>${new Date().toLocaleDateString('en-US', { month: 'long' })} groceries</h2><dl class="sums"><div><dt>Spent so far</dt><dd>${money(spent)}</dd></div><div><dt>Still to buy for planned meals</dt><dd>${plan.total ? 'about ' : ''}${money(plan.total)}</dd></div><div class="all"><dt>Likely total</dt><dd>${money(spent + plan.total)}</dd></div></dl></section></div>`;
+  }
   return html`<div class="page home"><header class="top"><h1>${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</h1><${Btn} icon="plus" onClick=${() => sheet({ name: 'add' })}>Add food<//></header>
     ${basics && html`<section class="ask"><div><h2>What do you always have around?</h2><p>Eggs, milk and spices keep showing up as missing because they aren’t in your pantry list. Tick the basics once and recipes will stop asking for them.</p></div><${Btn} kind="main" onClick=${() => sheet({ name: 'basics' })}>Pick my basics<//><button type="button" class="link" onClick=${() => save({ ...K.settings, asked: true })}>Not now</button></section>`}
     <${Worth} onKind=${k => go('pantry', { kind: k })} onPlace=${id => go('pantry', { at: id })} onBare=${() => go('pantry', { view: 'bare' })} />

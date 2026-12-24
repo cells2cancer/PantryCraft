@@ -1,4 +1,4 @@
-import { html, S, useS, useHold, Menu, When, useState, useRef, useEffect, save, remove, set, sheet, shut, go, keep, uid, toast, attempt, api, isApp, isPhone, isPc, money, plural, qty, until, dateTone, sizeOf, SU, day, today, daysTo, Icon, Btn, Photo, Step, Field, Pick, Empty, Search, Sheet, places, placeName, PhotoPick, KIND } from './lib.js';
+import { html, S, useS, useSmall, useHold, Menu, When, useState, useRef, useEffect, save, remove, set, sheet, shut, go, keep, uid, toast, attempt, api, isApp, isPhone, isPc, money, plural, qty, until, dateTone, sizeOf, SU, day, today, daysTo, Icon, Btn, Photo, Step, Field, Pick, Empty, Search, Sheet, places, placeName, PhotoPick, KIND } from './lib.js';
 import { FOODS, AISLES, label } from './core/kitchen.js';
 import { Worth } from './worth.js';
 import { Tracker, Trend, moved } from './prices.js';
@@ -28,8 +28,9 @@ export function change(i, by, place, say) {
 }
 const GROUP = ['Use these first', 'Cooked meals', AISLES.M, AISLES.F, AISLES.D, AISLES.P, AISLES.C, AISLES.G, AISLES.B, AISLES.H, AISLES.S, AISLES.W, AISLES.K, AISLES.J, 'Dried & freeze-dried', AISLES.O];
 
+const VIEWS = [['have', 'All of it'], ['soon', 'Use soon'], ['out', 'Low or out'], ['moved', 'Price changes'], ['bare', 'No price']];
 export function Pantry() {
-  const { K, page } = useS(), at = page.at ?? 'all', view = page.view || 'have', q = page.q || '', kind = page.kind || '', [sel, setSel] = useState(null), [drag, setDrag] = useState(null), [over, setOver] = useState(null), P = K.places();
+  const { K, page } = useS(), at = page.at ?? 'all', view = page.view || 'have', q = page.q || '', kind = page.kind || '', [sel, setSel] = useState(null), [drag, setDrag] = useState(null), [over, setOver] = useState(null), P = K.places(), small = useSmall();
   const all = K.items(), inPlace = x => (at === 'all' ? x.i.lots : x.i.lots.filter(l => (at === 'none' ? !S.K.get(l.place) : l.place === at)));
   const n = p => all.filter(x => x.n > 0 && x.i.lots.some(l => (p === 'none' ? !K.get(l.place) : l.place === p))).length, none = n('none');
   const w = words(q); let list = all.map(x => ({ ...x, here: inPlace(x) })).map(x => ({ ...x, qn: x.here.reduce((s, l) => s + l.n, 0), first: soonest(x.here.filter(l => l.exp || K.frozen(l)))[0] })).map(x => ({ ...x, cold: !!x.first && K.frozen(x.first) }));
@@ -48,8 +49,8 @@ export function Pantry() {
   return html`<div class="page pantry ${drag ? 'dragging' : ''}">
     <header class="top"><h1>Pantry</h1><${Search} value=${q} on=${v => keep({ q: v })} hint="Find food" /><${Btn} kind="main" icon="plus" onClick=${() => sheet({ name: 'add', place: here ? at : '' })}>Add food<//></header>
     <nav class="places" aria-label="Places">${tab('all', 'Everything', 'shelf', all.filter(x => x.n > 0).length)}${P.map(p => tab(p.id, p.name, KIND[p.kind] || 'shelf', n(p.id)))}${(none > 0 || drag) && tab('none', 'No place yet', 'dots', none)}</nav>
-    ${!w.length && !sel && ['have', 'bare'].includes(view) && html`<${Worth} at=${at} picked=${kind} onKind=${k => keep({ kind: k, view: 'have' })} onPlace=${id => keep({ at: id, kind: '' })} onBare=${() => keep({ view: 'bare', kind: '' })} />`}
-    <div class="bar"><span class="seg" role="group" aria-label="Show">${[['have', 'All of it'], ['soon', 'Use soon'], ['out', 'Low or out'], ['moved', 'Price changes'], ['bare', 'No price']].map(([v, t]) => html`<button type="button" aria-pressed=${view === v} class=${view === v ? 'on' : ''} onClick=${() => keep({ view: v })}>${t}</button>`)}</span>
+    ${!small && !w.length && !sel && ['have', 'bare'].includes(view) && html`<${Worth} at=${at} picked=${kind} onKind=${k => keep({ kind: k, view: 'have' })} onPlace=${id => keep({ at: id, kind: '' })} onBare=${() => keep({ view: 'bare', kind: '' })} />`}
+    <div class="bar">${small && html`<${Pick} value=${view} aria-label="Show" options=${VIEWS} on=${v => keep({ view: v })} />`}${!small && html`<span class="seg" role="group" aria-label="Show">${VIEWS.map(([v, t]) => html`<button type="button" aria-pressed=${view === v} class=${view === v ? 'on' : ''} onClick=${() => keep({ view: v })}>${t}</button>`)}</span>`}
       ${kind && html`<span class="crumbs"><button type="button" onClick=${() => keep({ kind: '' })}>${kind}<${Icon} n="x" s=${12} /></button></span>`}<span class="sum">${plural(list.length, 'food')}${worth > 0 ? `, worth about ${money(worth)}` : ''}</span><button type="button" class="link" onClick=${() => setSel(sel ? null : new Set())}>${sel ? 'Stop choosing' : 'Choose several'}</button></div>
     ${here && here.skip && html`<p class="note">Food in ${here.name} isn’t counted when PantryCraft works out what you can cook. <button type="button" class="link" onClick=${() => save({ ...here, skip: false }, `${here.name} now counts for recipes`)}>Count it</button></p>`}
     ${groups.map(([g, l]) => html`<section class="group" key=${g}><h2>${g} <small>${l.length}</small><span class="gv">${view === 'moved' ? '' : (v => (v ? money(v) : ''))(l.reduce((s, x) => s + x.qn * (x.i.price || 0), 0))}</span></h2><ul class="rows">${l.map(x => html`<${Row} key=${x.i.id} x=${x} bare=${view === 'bare'} view=${view} at=${at} lift=${lift} land=${() => { setDrag(null); setOver(null); }} sel=${sel} pick=${id => { const s = new Set(sel); s.has(id) ? s.delete(id) : s.add(id); setSel(s); }} />`)}</ul></section>`)}
@@ -58,11 +59,12 @@ export function Pantry() {
   </div>`;
 }
 function Row({ x, at, sel, pick, bare, view, lift, land }) {
+  const small = useSmall();
   const hold = useHold({ kind: 'food', id: x.i.id, at }, () => (sel ? pick(x.i.id) : sheet({ name: 'food', id: x.i.id })));
   const { i, qn, first, here } = x, dates = new Set(here.map(l => l.exp || '')).size, where = [...new Set(i.lots.map(l => placeName(l.place)))];
   return html`<li class="row ${qn <= 0 ? 'gone' : ''}" ...${hold} draggable=${here.length > 0} onDragStart=${e => lift(x, e)} onDragEnd=${land}>
     ${sel && html`<input type="checkbox" checked=${sel.has(i.id)} aria-label=${'Choose ' + i.name} onClick=${e => e.stopPropagation()} onChange=${() => pick(i.id)} />`}<${Photo} h=${i.photo} icon="box" />
-    <div class="what"><button type="button" class="name" >${i.name}</button><small>${[i.brand, sizeOf(i), at === 'all' && where.length ? where.join(', ') : ''].filter(Boolean).join('  ·  ')}</small>${first && html`<small class="mdate"><${When} lot=${first} /></small>`}</div>
+    <div class="what"><button type="button" class="name" >${i.name}</button><small>${[!small && i.brand, sizeOf(i), at === 'all' && where.length ? where.join(', ') : ''].filter(Boolean).join('  ·  ')}</small>${first && html`<small class="mdate"><${When} lot=${first} /></small>`}</div>
     <span class="date"><${When} lot=${first} more=${dates > 1 ? `${dates} dates` : ''} /></span>${bare ? html`<label class="cash pin" onClick=${e => e.stopPropagation()}><input type="number" step="0.01" min="0" inputmode="decimal" placeholder="each" aria-label=${'Price for one ' + i.name} onKeyDown=${e => { if (e.key === 'Enter') { const a = [...document.querySelectorAll('.pin input')], n = a[a.indexOf(e.target) + 1]; e.target.blur(); if (n) requestAnimationFrame(() => n.focus()); } }} onChange=${e => +e.target.value > 0 && save({ ...i, price: +e.target.value }, `${i.name}: ${money(+e.target.value)} each`)} /></label>` : view === 'moved' ? html`<span class="price moved"><b>${money(i.price)}</b><${Trend} from=${moved(i).prev.p} to=${i.price} /><small>was ${money(moved(i).prev.p)}</small></span>` : html`<span class="price">${i.price ? html`<b>${money(i.price * (qn || 1))}</b>${qn > 0 && qn !== 1 ? html`<small>${money(i.price)} each</small>` : ''}` : ''}</span>`}
     <span class="stepper" onClick=${e => e.stopPropagation()} onPointerDown=${e => e.stopPropagation()}><${Step} n=${qn} label=${i.name} on=${v => change(i, +(v - qn).toFixed(2), at === 'all' ? undefined : at === 'none' ? i.lots.find(l => !S.K.get(l.place))?.place : at)} /></span></li>`;
 }

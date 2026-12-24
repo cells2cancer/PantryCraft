@@ -1,16 +1,17 @@
 {
-  "version": "1.5.2",
-  "file": "pantrycraft-1.5.2.asar",
-  "size": 3202363,
-  "sha256": "49d1ae9bde8a060f79597365f230c65a8f3df6a1be5fd780d14f973cb5462eab",
+  "version": "1.6.0",
+  "file": "pantrycraft-1.6.0.asar",
+  "size": 3264077,
+  "sha256": "b91431a80440d6d1243dbfb1331f075892a97b81401ed0c0c1bc8cddd610c0d6",
   "needs": "1.0.0",
   "notes": [
-    "Get recipe now reads pages where the recipe is just typed out, like most home cooks' blogs"
+    "A new look on phones: five big buttons at the bottom, bigger type and a simpler Home",
+    "Adding a recipe from a web page works on many more sites"
   ],
   "android": {
-    "version": "1.4.2",
+    "version": "1.6.0",
     "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
-    "size": 436902,
-    "sha256": "ba1be9e4f0d12fc87a144dcd5ba0dd0d415da4cfbeeebf6f6e896b3c109ddbb4"
+    "size": 461614,
+    "sha256": "476f637c670d203d590f5d5c30acd0020bb69b55d7bb4aa2a5d8ccbc132187e9"
   }
 }
