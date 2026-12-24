@@ -426,7 +426,8 @@ Ball's canning and preserving recipes, with their photos, ingredients, jars and 
 A menu keeps recipes together under one name, like Thanksgiving, Christmas morning or a birthday.
 
 1. Open **Menus** (on a phone, it's under **More**) and click **New menu**.
-2. Give it a name, then tick the recipes you want and click **Add**.
+2. Give it a name and say how long it is. **Just one day** is for something like Thanksgiving. **More than one day** asks how many, and which weekday it starts on.
+3. Tick the recipes you want and click **Add**. For several days, each day has its own **Add**.
 
 - **Add recipes** adds more any time. Or open a recipe and choose **Add to a menu**. On a phone, that's behind the three dots.
 - **Servings** can be changed for each recipe, and the menu remembers it.
@@ -435,7 +436,8 @@ A menu keeps recipes together under one name, like Thanksgiving, Christmas morni
 - **More than one recipe needs these** warns you when recipes share the oven, the food processor or a pan, with each oven temperature, so you can decide what goes first. It goes by what the steps say.
 - **Ingredients** lists every ingredient for the whole menu, added up, with how much each recipe takes and whether you have it. **To buy** shows only what's missing. **Print** puts it on paper.
 - **Put it on the meal plan** puts everything on the day you pick.
-- **Rename** also has a place for notes.
+- **Day and meal** can be changed next to each recipe.
+- **Edit** changes the name, how many days it is, and your notes.
 
 Weeks you've saved off the meal plan show up here too.
 
