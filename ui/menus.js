@@ -1,0 +1,56 @@
+import { html, S, useS, useSmall, useState, useMemo, save, remove, sheet, shut, go, back, set, uid, toast, money, plural, Icon, Btn, Photo, Step, Field, Empty, Search, Sheet, verdict, tone } from './lib.js';
+import { words } from './core/parse.js';
+import { find } from './recipes.js';
+import { rank, cookable } from './home.js';
+
+// A menu is a named set of recipes: Thanksgiving dinner, a birthday, or a week saved off the meal plan.
+// { id, t: 'menu', name, note, meals: [{ day, slot, recipe, k }] }. "set" marks one that is all for the same day.
+export const nameOf = m => m.name.replace(/^Whole Foods Kitchen:\s*/, '');
+const live = m => m.meals.filter(x => S.K.get(x.recipe)), SLOTS = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+export const asMeals = m => live(m).map(x => ({ id: x.recipe, date: String(x.day || 1).padStart(3, '0'), slot: x.slot, recipe: x.recipe, k: x.k || 1 }));
+const addTo = (m, ids) => { const has = new Set(m.meals.map(x => x.recipe)), more = ids.filter(id => !has.has(id)); save({ ...m, meals: [...m.meals, ...more.map(recipe => ({ day: 1, slot: 'Dinner', recipe, k: 1 }))] }, more.length === 1 ? `${S.K.get(more[0]).name} is on ${nameOf(m)}` : `${plural(more.length, 'recipe')} added to ${nameOf(m)}`); };
+const make = (name, ids = []) => { const m = { id: uid('menu'), t: 'menu', name: name.trim(), note: '', set: true, meals: ids.map(recipe => ({ day: 1, slot: 'Dinner', recipe, k: 1 })) }; save(m, ids.length ? `${S.K.get(ids[0]).name} is on the new menu ${m.name}` : null); return m; };
+// The order a table is set in. A week keeps its days instead.
+const COURSE = [['Main dishes', ['Main dishes', 'Casseroles', 'Pasta', 'Pizza & quesadillas', 'Sandwiches & wraps', 'Breakfast']], ['Starters and soups', ['Snacks & starters', 'Soups & stews']], ['Sides and salads', ['Sides', 'Salads']], ['Bread', ['Breads']], ['Desserts', ['Cakes & pies', 'Puddings & sweets', 'Cookies', 'Frostings']], ['Sauces and extras', ['Sauces', 'Seasoning mixes', 'Basics', 'Substitutions']], ['Drinks', ['Drinks']]];
+// The earlier kinds say most about a dish: a pie that's also a "main" is still dessert.
+const course = r => { for (const c of ['Desserts', 'Drinks', 'Sides and salads', 'Starters and soups', 'Main dishes', 'Bread', 'Sauces and extras']) if (COURSE.find(x => x[0] === c)[1].some(t => r.tags.includes(t))) return c; return 'Everything else'; };
+
+export function Menus() {
+  const { K } = useS(), l = K.of('menu').sort((a, b) => !!b.set - !!a.set || nameOf(a).localeCompare(nameOf(b), 'en', { numeric: true })), add = () => sheet({ name: 'newmenu' });
+  const card = m => { const r = live(m).map(x => K.get(x.recipe)), ph = [...new Set(r.map(x => x.photo).filter(Boolean))].slice(0, 4); return html`<button type="button" key=${m.id} class="menucard" onClick=${() => go('menu', { id: m.id })}><span class="mosaic n${ph.length}">${ph.length ? ph.map(h => html`<${Photo} key=${h} h=${h} />`) : html`<${Icon} n="menu" s=${30} />`}</span><b>${nameOf(m)}</b><small>${m.set ? plural(r.length, 'recipe') : `${plural(r.length, 'meal')} over ${plural(Math.max(1, ...m.meals.map(x => x.day || 1)), 'day')}`}</small></button>`; };
+  return html`<div class="page menus"><header class="top"><h1>Menus</h1><${Btn} kind="main" icon="plus" onClick=${add}>New menu<//></header>
+    ${l.length ? html`<div class="menucards">${l.map(card)}</div>` : html`<${Empty} icon="menu" title="No menus yet"><p>Make one for Thanksgiving, a birthday or any meal, and keep all its recipes together.</p><${Btn} kind="main" icon="plus" onClick=${add}>New menu<//><//>`}</div>`;
+}
+export function NewMenu({ recipe }) {
+  const [name, setName] = useState(''), done = e => { if (e) e.preventDefault(); if (!name.trim()) return toast('Give the menu a name first.', 'bad'); const m = make(name, recipe ? [recipe] : []); if (recipe) shut(); else { go('menu', { id: m.id }); sheet({ name: 'menupick', id: m.id }); } };
+  return html`<${Sheet} title="New menu" foot=${html`<span class="grow"></span><${Btn} kind="main" onClick=${done}>${recipe ? 'Make the menu' : 'Next: pick recipes'}<//>`}><form onSubmit=${done}><${Field} label="What’s it for?"><input data-first placeholder="Thanksgiving" value=${name} onInput=${e => setName(e.target.value)} /><//></form><//>`;
+}
+export function OneMenu() {
+  const { K, page } = useS(), small = useSmall(), m = K.get(page.id), plan = useMemo(() => (m ? K.plan(asMeals(m)) : null), [S.v, page.id]); if (!m) return html`<${Empty} title="That menu isn’t here any more"><${Btn} onClick=${() => go('menus')}>All menus<//><//>`;
+  const l = live(m), pick = () => sheet({ name: 'menupick', id: m.id }), up = (x, p) => save({ ...m, meals: m.meals.map(y => (y === x ? { ...y, ...p } : y)) }), drop = x => save({ ...m, meals: m.meals.filter(y => y !== x) }, `${K.get(x.recipe).name} is off ${nameOf(m)}`);
+  const by = new Map(); for (const x of l) { const g = m.set ? course(K.get(x.recipe)) : `Day ${x.day || 1}`; (by.get(g) || by.set(g, []).get(g)).push(x); }
+  const names = [...COURSE.map(c => c[0]), 'Everything else'], groups = [...by].sort((a, b) => (m.set ? names.indexOf(a[0]) - names.indexOf(b[0]) : +a[0].slice(4) - +b[0].slice(4)));
+  const row = x => { const r = K.get(x.recipe), s = K.status(r, x.k || 1), n = r.serves || 1; return html`<li class="row" key=${x.recipe + x.day + x.slot} onClick=${() => go('recipe', { id: r.id, k: x.k || 1 })}><${Photo} h=${r.photo} /><div class="what"><button type="button" class="name">${r.name}</button><small>${!m.set && html`${x.slot}. `}<span class=${tone(s)}>${verdict(s)}</span></small></div><span class="serves" onClick=${e => e.stopPropagation()}><${Step} n=${Math.round(n * (x.k || 1) * 100) / 100} min=${1} label="servings" on=${v => up(x, { k: v / n })} /><small>${r.serves ? 'servings' : 'batches'}</small></span><button type="button" class="iconbtn" aria-label=${`Take ${r.name} off this menu`} onClick=${e => { e.stopPropagation(); drop(x); }}><${Icon} n="x" s=${15} /></button></li>`; };
+  return html`<div class="page onemenu"><header class="top"><button type="button" class="btn quiet" onClick=${back}><${Icon} n="back" s=${16} />Back</button><span class="grow"></span><${Btn} kind="quiet" icon="edit" onClick=${() => sheet({ name: 'editmenu', id: m.id })}>Rename<//><${Btn} kind="quiet" icon="trash" onClick=${() => { back(); remove(m.id, `Deleted ${nameOf(m)}`); }}>Delete<//></header>
+    <h1>${nameOf(m)}</h1>${l.length > 0 && html`<p class="sum">${plural(l.length, m.set ? 'recipe' : 'meal')}${plan.value > 0 ? `, about ${money(plan.value)} to make` : ''}. ${plan.buy.length ? `${plural(plan.buy.length, 'thing')} still to buy${plan.total > 0 ? `, ${plan.unknown ? 'at least' : 'about'} ${money(plan.total)}` : ''}.` : 'You have everything.'}</p>`}
+    <div class="acts"><${Btn} kind="main" icon="plus" onClick=${pick}>Add recipes<//>${l.length > 0 && html`${plan.buy.length > 0 && html`<${Btn} icon="cart" onClick=${() => sheet({ name: 'pickbuy', menu: m.id })}>${small ? 'Shop for it' : 'Shop for this menu'}<//>`}<${Btn} icon="cal" onClick=${() => sheet({ name: 'usemenu', id: m.id })}>${small ? 'Plan it' : 'Put it on the meal plan'}<//>`}</div>
+    ${groups.map(([g, l]) => html`<section class="group" key=${g}><h2>${g}</h2><ul class="rows">${l.sort((a, b) => (m.set ? K.get(a.recipe).name.localeCompare(K.get(b.recipe).name) : SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot))).map(row)}</ul></section>`)}
+    ${!l.length && html`<${Empty} icon="menu" title="Nothing on this menu yet"><p>Add as many recipes as you like: the turkey, the sides, the pies.</p><//>`}${m.note && html`<details><summary>Notes</summary><p class="pre">${m.note}</p></details>`}</div>`;
+}
+export function EditMenu({ id }) {
+  const m = useS().K.get(id), [name, setName] = useState(m ? nameOf(m) : ''), [note, setNote] = useState(m ? m.note || '' : ''); if (!m) return null; const done = e => { if (e) e.preventDefault(); if (!name.trim()) return toast('Give the menu a name first.', 'bad'); save({ ...m, name: name.trim(), note: note.trim() }); shut(); };
+  return html`<${Sheet} title="Rename menu" foot=${html`<span class="grow"></span><${Btn} kind="main" onClick=${done}>Save<//>`}><form onSubmit=${done}><${Field} label="Name"><input data-first value=${name} onInput=${e => setName(e.target.value)} /><//><${Field} label="Notes"><textarea rows="5" placeholder="Who’s coming, what to start first…" value=${note} onInput=${e => setNote(e.target.value)}></textarea><//></form><//>`;
+}
+// Tick as many recipes as you want. Ones that go with the menu's name come first.
+export function MenuPick({ id }) {
+  const { K } = useS(), m = K.get(id), [q, setQ] = useState(''), [on, setOn] = useState([]), all = useMemo(() => cookable(K), []), has = new Set(m ? m.meals.map(x => x.recipe) : []);
+  const list = useMemo(() => { if (!m) return []; if (q.trim()) return find(all, q).flat(); const hint = words(m.name).filter(w => w.length > 3 && !['dinner', 'menu', 'lunch', 'breakfast', 'meal', 'plan', 'week'].includes(w)), top = new Set(hint.flatMap(w => { const f = find(all, w); return f[0]; })); return [...top, ...all.filter(r => !top.has(r)).sort((a, b) => rank(K.status(a)) - rank(K.status(b)))]; }, [q, id]);
+  if (!m) return null; const flip = r => setOn(on.includes(r) ? on.filter(x => x !== r) : [...on, r]);
+  return html`<${Sheet} title=${`Add to ${nameOf(m)}`} wide=${true} foot=${html`<span class="sum">${on.length ? html`<b>${plural(on.length, 'recipe')}</b> picked` : 'Tick the recipes you want'}</span><span class="grow"></span><${Btn} kind="main" icon="plus" disabled=${!on.length} onClick=${() => { addTo(m, on); shut(); }}>Add ${on.length ? plural(on.length, 'recipe') : 'recipes'}<//>`}><${Search} value=${q} on=${setQ} hint="Search, like turkey or pumpkin" auto=${true} />
+    <ul class="rows">${list.slice(0, 60).map(r => { const s = K.status(r), in1 = has.has(r.id); return html`<li class="row" key=${r.id}><label class="tick"><input type="checkbox" disabled=${in1} checked=${in1 || on.includes(r.id)} onChange=${() => flip(r.id)} /><${Photo} h=${r.photo} /><span class="what"><span class="name">${r.name}</span><small>${in1 ? 'Already on this menu' : html`<span class=${tone(s)}>${verdict(s)}</span>`}</small></span></label></li>`; })}</ul>${list.length > 60 && html`<p class="note">Showing 60 of ${list.length}. Search to find the rest.</p>`}${!list.length && html`<p class="note">No recipes match “${q}”.</p>`}<//>`;
+}
+// From a recipe: put it on a menu, or start a new one with it.
+export function ToMenu({ recipe }) {
+  const { K } = useS(), r = K.get(recipe), l = K.of('menu').sort((a, b) => !!b.set - !!a.set || nameOf(a).localeCompare(nameOf(b))); if (!r) return null;
+  return html`<${Sheet} title="Add to a menu"><p>${r.name}</p><${Btn} icon="plus" onClick=${() => sheet({ name: 'newmenu', recipe })}>New menu<//>${l.length > 0 && html`<ul class="rows">${l.map(m => { const on = m.meals.some(x => x.recipe === recipe); return html`<li class="row" key=${m.id}><label class="tick"><input type="checkbox" checked=${on} onChange=${() => (on ? save({ ...m, meals: m.meals.filter(x => x.recipe !== recipe) }, `Taken off ${nameOf(m)}`) : addTo(m, [recipe]))} /><span class="what"><span class="name">${nameOf(m)}</span><small>${plural(live(m).length, 'recipe')}</small></span></label></li>`; })}</ul>`}<//>`;
+}

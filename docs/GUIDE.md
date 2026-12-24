@@ -28,6 +28,7 @@ The same guide is built into the app: open **Settings**, then **Open the guide**
 - [Pantry](#pantry)
 - [Recipes](#recipes)
 - [Canning](#canning)
+- [Menus](#menus)
 - [Meal plan](#meal-plan)
 - [Shopping](#shopping)
 - [Swaps and tools](#swaps-and-tools)
@@ -420,6 +421,21 @@ Ball's canning and preserving recipes, with their photos, ingredients, jars and 
 - **Check Ball for new recipes** brings in anything new. It leaves your notes, stars and changes alone, and doesn't bring back recipes you deleted.
 - Canning recipes stay out of your everyday recipes and what you can make now, unless you search for one.
 
+## Menus
+
+A menu keeps recipes together under one name, like Thanksgiving, Christmas morning or a birthday.
+
+1. Open **Menus** (on a phone, it's under **More**) and click **New menu**.
+2. Give it a name, then tick the recipes you want and click **Add**.
+
+- **Add recipes** adds more any time. Or open a recipe and choose **Add to a menu**. On a phone, that's behind the three dots.
+- **Servings** can be changed for each recipe, and the menu remembers it.
+- **Shop for this menu** lists what's missing for all of it together, after what's in your pantry.
+- **Put it on the meal plan** puts everything on the day you pick.
+- **Rename** also has a place for notes.
+
+Weeks you've saved off the meal plan show up here too.
+
 ## Meal plan
 
 <p align="center"><img src="pictures/plan.webp" alt="The Meal plan page"></p>
@@ -432,6 +448,7 @@ Ball's canning and preserving recipes, with their photos, ingredients, jars and 
 - **What the month costs** shows the meals, what your pantry already covers, and what's left to buy.
 - **Shop for …** shows everything that's missing. Tick what you want on the list.
 - **Clear meals** empties a week, the month, everything from today on, or the whole calendar. Your recipes stay.
+- **Menus** has its own page, for Thanksgiving, a birthday or any meal. See [Menus](#menus).
 - **Saved menus** keep a week to use again. **Save a week as a menu** makes one, and **Use** puts it back on the calendar for as many weeks as you like.
 
 ## Shopping
