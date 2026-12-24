@@ -1,18 +1,18 @@
 {
-  "version": "1.6.1",
-  "file": "pantrycraft-1.6.1.asar",
-  "size": 3261994,
-  "sha256": "0ca924e84ec6c305011a08c9f7f3b36754d91e09109b141887d451167fb03037",
+  "version": "1.7.0",
+  "file": "pantrycraft-1.7.0.asar",
+  "size": 3274519,
+  "sha256": "deef569ab32896c3b529e9cbe4647b3a0c86d3b989969dc1c3480185d4b67630",
   "needs": "1.0.0",
   "notes": [
-    "Phones: Home, Recipes, Pantry and More at the bottom, with Shopping under More",
-    "A new look on phones, with bigger type and a simpler Home",
+    "Android: point the camera at a barcode to add food, with photo, quantity, cost, expiry and place on one screen",
+    "Phones: Home, Recipes, Pantry and More at the bottom, bigger type and a simpler Home",
     "Adding a recipe from a web page works on many more sites"
   ],
   "android": {
-    "version": "1.6.1",
+    "version": "1.7.0",
     "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
-    "size": 461614,
-    "sha256": "7deae3c1337375927d0535e21b002692fcfaac0202ef10552b36aecaa1ee27b7"
+    "size": 465773,
+    "sha256": "62aa5d5e1fdccc5e66d100276ddc846ea7240263f231442aa741871c40907378"
   }
 }

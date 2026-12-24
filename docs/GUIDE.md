@@ -330,10 +330,12 @@ Every recipe has a row of squares, one for each ingredient.
 1. Click **Add food**.
 2. Type a name. If you've had it before, pick it from the list and say how many.
 3. Or use the barcode:
-   - **Phone:** tap **Take a photo of the barcode**. Hold it close, with the lines sharp.
+   - **Android phone:** tap **Scan food** on Home, or **Scan** on the Pantry page. The first time, let PantryCraft use the camera. Point it at the barcode and it reads it by itself. Tap **Light** in a dark closet.
+   - **iPhone:** tap **Take a photo of the barcode**. Hold it close, with the lines sharp.
    - **Computer:** use a USB barcode scanner, or type the numbers under the lines.
 4. Fill in how many, where it goes, the date, the price and the size of one package. Only the name is needed, but the **size** lets recipes know whether there's enough, and the **price** gives you costs.
-5. **Save**, or **Save and add another** to keep going.
+5. On a phone, tap the picture to add a photo of the food, and tap **1 month**, **1 year** and so on to fill in the date.
+6. **Save**, or **Save and add another** to keep going. When you're scanning, it's **Save and scan next**, and the camera comes right back.
 
 A barcode you've had before works without the internet. A new one is looked up online. If nobody has listed it, type the name once and PantryCraft remembers it.
 

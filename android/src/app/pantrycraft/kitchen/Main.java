@@ -1,16 +1,19 @@
 package app.pantrycraft.kitchen;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.provider.MediaStore;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -27,10 +30,12 @@ import java.util.Map;
 /** One window that shows the same screens as the PC app. Everything they need from the phone goes through Bridge. */
 public class Main extends Activity {
   static final String HOME = "https://kitchen.pantrycraft.invalid/";
-  private static final int PICK = 7;
+  private static final int PICK = 7, SCAN = 8, SNAP = 9;
   WebView web;
   Bridge bridge;
   private ValueCallback<Uri[]> waiting;
+  private PermissionRequest scan;
+  private boolean justPick;
   private boolean asked;
 
   @Override protected void onCreate(Bundle b) {
@@ -42,7 +47,7 @@ public class Main extends Activity {
     setContentView(web);
     if (Bridge.VERSION == null) Bridge.VERSION = version();
     WebSettings s = web.getSettings();
-    s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(true); s.setTextZoom(Math.min(130, Math.max(85, Math.round(100 * getResources().getConfiguration().fontScale)))); s.setSupportZoom(false); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+    s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(true); s.setTextZoom(Math.min(130, Math.max(85, Math.round(100 * getResources().getConfiguration().fontScale)))); s.setSupportZoom(false); s.setMediaPlaybackRequiresUserGesture(false); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
     bridge = new Bridge(this);
     web.addJavascriptInterface(bridge, "Native");
     web.setWebViewClient(new WebViewClient() {
@@ -51,6 +56,14 @@ public class Main extends Activity {
     });
     web.setWebChromeClient(new WebChromeClient() {
       @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> done, FileChooserParams p) { choose(done, p); return true; }
+      // The barcode scanner on our own screens may use the camera, once the phone's owner says so. Nothing else may, and never the microphone.
+      @Override public void onPermissionRequest(PermissionRequest r) {
+        boolean video = false; for (String x : r.getResources()) if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(x)) video = true;
+        if (!video || !HOME.startsWith(r.getOrigin().toString())) { r.deny(); return; }
+        if (camera()) { r.grant(new String[] { PermissionRequest.RESOURCE_VIDEO_CAPTURE }); return; }
+        if (scan != null) scan.deny(); scan = r; requestPermissions(new String[] { Manifest.permission.CAMERA }, SCAN);
+      }
+      @Override public void onPermissionRequestCanceled(PermissionRequest r) { if (scan == r) scan = null; }
     });
     web.loadUrl(HOME + "index.html");
   }
@@ -80,14 +93,23 @@ public class Main extends Activity {
   }
 
   // ---- choosing or taking a photo ----
+  private boolean camera() { return checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED; }
+  @Override public void onRequestPermissionsResult(int code, String[] what, int[] how) {
+    super.onRequestPermissionsResult(code, what, how);
+    if (code == SCAN && scan != null) { PermissionRequest r = scan; scan = null; if (camera()) r.grant(new String[] { PermissionRequest.RESOURCE_VIDEO_CAPTURE }); else r.deny(); }
+    if (code == SNAP && waiting != null) launch(justPick);
+  }
   private void choose(ValueCallback<Uri[]> done, WebChromeClient.FileChooserParams p) {
-    if (waiting != null) waiting.onReceiveValue(null); waiting = done;
+    if (waiting != null) waiting.onReceiveValue(null); waiting = done; justPick = !p.isCaptureEnabled();
+    if (camera()) launch(justPick); else requestPermissions(new String[] { Manifest.permission.CAMERA }, SNAP);   // an app that asks for the camera at all has to have it before it may open the camera app
+  }
+  private void launch(boolean pickToo) {
     File f = Files.of(getCacheDir(), "camera.jpg"); f.delete();
     Uri at = Uri.parse(Files.AT + "camera.jpg");
     Intent cam = new Intent(MediaStore.ACTION_IMAGE_CAPTURE); cam.putExtra(MediaStore.EXTRA_OUTPUT, at); cam.setClipData(ClipData.newRawUri("", at)); cam.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
     Intent pick = new Intent(Intent.ACTION_GET_CONTENT); pick.addCategory(Intent.CATEGORY_OPENABLE); pick.setType("image/*");
-    Intent go = cam;
-    if (!p.isCaptureEnabled()) { go = Intent.createChooser(pick, "Add a photo"); go.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Parcelable[] { cam }); }
+    Intent go = camera() ? cam : pick;
+    if (pickToo && camera()) { go = Intent.createChooser(pick, "Add a photo"); go.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Parcelable[] { cam }); }
     try { startActivityForResult(go, PICK); }
     catch (ActivityNotFoundException e) { try { startActivityForResult(pick, PICK); } catch (ActivityNotFoundException x) { waiting.onReceiveValue(null); waiting = null; } }
   }
