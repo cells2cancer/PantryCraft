@@ -13,15 +13,21 @@ function boot() {
   const data = app.getPath('userData'), cfgFile = path.join(data, 'server.json'), icon = path.join(__dirname, '..', 'assets', isWin ? 'server.ico' : 'server.png');
   let w = null, tray = null, store, srv, cfg, upd = null, quitting = false, problem = null, busy = null; const save = () => writeJson(cfgFile, cfg);
   const emit = (ch, d) => { if (w && !w.isDestroyed()) w.webContents.send('pc', ch, d); };
-  const view = () => ({ name: cfg.name, code: cfg.code, problem, busy, addresses: srv && srv.port ? lan.addresses().map(ip => `http://${ip}:${srv.port}`) : [], host: os.hostname(), recipes: store.count('recipe'), food: store.count('item'), devices: cfg.devices.map(({ id, name, web, phone, at, seen }) => ({ id, name, web, phone, at, seen })), auto: cfg.auto, linux: isLinux, version: app.getVersion(), update: upd ? upd.view() : null });
+  const view = () => ({ name: cfg.name, code: cfg.code, problem, busy, addresses: srv && srv.port ? lan.addresses().map(ip => `http://${ip}:${srv.port}`) : [], host: os.hostname(), recipes: store.count('recipe'), food: store.count('item'), devices: cfg.devices.map(({ id, name, web, phone, at, seen }) => ({ id, name, web, phone, at, seen })), auto: cfg.auto, self: !!cfg.self, linux: isLinux, version: app.getVersion(), update: upd ? upd.view() : null });
   let t; const push = () => { if (!t) t = setTimeout(() => { t = null; if (store) emit('view', view()); }, 200); };
   const show = () => { if (!w) return; if (w.isMinimized()) w.restore(); w.show(); w.focus(); }, quit = () => { quitting = true; if (srv) srv.stop(); app.quit(); };
   const admin = c => new Promise((ok, no) => { const { execFile } = require('child_process'), sys = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32'), q = s => "'" + s.replace(/'/g, "''") + "'"; execFile(path.join(sys, 'WindowsPowerShell', 'v1.0', 'powershell.exe'), ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(`$p = Start-Process -FilePath ${q(path.join(sys, 'cmd.exe'))} -ArgumentList ${q(c)} -Verb RunAs -WindowStyle Hidden -Wait -PassThru; exit $p.ExitCode`, 'utf16le').toString('base64')], { windowsHide: true }, e => (e ? no(new Error('Windows asked for permission and it was not given.')) : ok())); });
+  // Updating by itself: fetch what's new and start again, back by the clock if that's where it was. Anything that goes wrong waits for the next look.
+  let going = false; const alone = async () => {
+    if (!cfg.self || going || busy || !upd) return; going = true;
+    try { if (upd.view().at === 'found') await upd.fetch(); if (upd.view().at === 'ready' && !busy) { relaunch(app, w && !w.isVisible() ? ['--hidden'] : []); quit(); } } catch {} finally { going = false; }
+  };
   const api = {
     start: async () => view(), rename: n => { n = String(n).trim().slice(0, 40); if (n) { cfg.name = n; save(); push(); } }, newCode: () => { cfg.code = makeCode(); save(); push(); }, remove: id => { cfg.devices = cfg.devices.filter(d => d.id !== id); save(); push(); },
     auto: on => { cfg.auto = !!on; save(); autostart(app, cfg.auto); push(); }, copy: s => clipboard.writeText(String(s)), openWeb: () => shell.openExternal(`http://${lan.addresses()[0] || '127.0.0.1'}:${srv.port}/`),
     firewall: async () => { if (!isWin) throw new Error('Only needed on Windows.'); const n = 'PantryCraft Server'; await admin(`/d /s /c "netsh advfirewall firewall delete rule name="${n}" & netsh advfirewall firewall add rule name="${n}" dir=in action=allow program="${process.execPath}" enable=yes profile=any remoteip=localsubnet"`); },
     backup: async () => { const r = await dialog.showSaveDialog(w, { title: 'Save a backup', defaultPath: path.join(app.getPath('documents'), `PantryCraft ${new Date().toISOString().slice(0, 10)}.pantrycraft`), filters: [{ name: 'PantryCraft backup', extensions: ['pantrycraft'] }] }); if (r.canceled) return null; busy = 'Saving a backup'; push(); try { await imp.backup(store, r.filePath, () => {}); return path.basename(r.filePath); } finally { busy = null; push(); } },
+    self: on => { cfg.self = !!on; save(); push(); if (cfg.self) alone(); },
     guide: () => { guide(app, shell); },
     updateCheck: () => upd.check(), updateGet: () => upd.fetch(), updatePage: () => shell.openExternal(PAGE), updateApply: () => { relaunch(app); quit(); }, exit: quit,
   };
@@ -40,7 +46,7 @@ function boot() {
     if (first || (isLinux && cfg.auto)) autostart(app, true); shortcuts(app, 'PantryCraft Server'); makeWindow();
     try { tray = new Tray(isWin ? icon : nativeImage.createFromPath(icon).resize({ width: 16 })); tray.setToolTip('PantryCraft Server'); tray.on('click', show); tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Open', click: show }, { label: 'Check for updates', click: () => { show(); upd.check().catch(() => {}); } }, { type: 'separator' }, { label: 'Stop the server', click: quit }])); } catch {}
     upd = new Updates({ data, version: app.getVersion(), base: (global.__pantry || {}).base || app.getVersion(), get: (u, o) => net.fetch(u, { cache: 'no-store', ...o }), home: app.isPackaged ? null : process.env.PC_UPDATES, onChange: push });
-    const see = () => upd.check().catch(() => setTimeout(see, 10 * 60e3)); setTimeout(see, process.env.PC_UPDATES ? 500 : 9000); setInterval(() => upd.check().catch(() => {}), 3600e3); setTimeout(() => store.daily().catch(() => {}), 20000); setInterval(() => store.daily().catch(() => {}), 6 * 3600e3); setInterval(push, 60000);
+    const see = () => upd.check().then(alone).catch(() => setTimeout(see, 10 * 60e3)); setTimeout(see, process.env.PC_UPDATES ? 500 : 9000); setInterval(() => upd.check().then(alone).catch(() => {}), 3600e3); setTimeout(() => store.daily().catch(() => {}), 20000); setInterval(() => store.daily().catch(() => {}), 6 * 3600e3); setInterval(push, 60000);
     if (process.env.PC_TEST) global.__pc = { store, srv, cfg, api };
   });
 }

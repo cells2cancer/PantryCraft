@@ -46,6 +46,7 @@ class Updates {
   }
   async fetch() {
     if (this.state.at !== 'found') return this.state;
+    await this.check().catch(() => {}); if (this.state.at !== 'found') return this.state;   // a newer one may have come out since the last look
     const j = this.info, was = this.state, f = path.join(this.root, j.version + '.asar'), t = f + '.part';
     this.put({ ...was, at: 'loading', p: 0 });
     try {

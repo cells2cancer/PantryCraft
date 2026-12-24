@@ -432,7 +432,8 @@ A menu keeps recipes together under one name, like Thanksgiving, Christmas morni
 - **Servings** can be changed for each recipe, and the menu remembers it.
 - **Shop for this menu** lists what's missing for all of it together, after what's in your pantry.
 - **Pots, pans & tools** is a list of what to have out: the food chopper, the small pan, the metal strainer. Type anything, or several with commas between them. It also suggests what your recipes' steps mention. Tick things off as you get them out, and **Untick all** for next time.
-- **Food to buy** shows every ingredient you're missing for the whole menu.
+- **More than one recipe needs these** warns you when recipes share the oven, the food processor or a pan, with each oven temperature, so you can decide what goes first. It goes by what the steps say.
+- **Ingredients** lists every ingredient for the whole menu, added up, with how much each recipe takes and whether you have it. **To buy** shows only what's missing. **Print** puts it on paper.
 - **Put it on the meal plan** puts everything on the day you pick.
 - **Rename** also has a place for notes.
 
@@ -565,6 +566,8 @@ PantryCraft looks for a new version when it opens, and every few hours after tha
 2. When it's done, click **Restart to update**.
 
 **The server** has its own **Update** button, at the top of its window and under Updates. Click it, then **Restart to update**. Update the server and the apps separately, in any order. If it doesn't seem to have updated, click **Stop the server** and open it again, because closing the window isn't enough.
+
+If the server is somewhere hard to get to, tick **Update this server by itself** under Updates. It looks every hour, installs what's new and starts again in a few seconds.
 
 **Android**
 

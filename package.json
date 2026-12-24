@@ -1,13 +1,13 @@
 {
   "name": "pantry-craft",
   "productName": "PantryCraft",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "What's in the kitchen, what you can make with it, and what it costs",
   "author": "PantryCraft",
   "main": "main/boot.js",
   "scripts": {
     "start": "electron .",
-    "test": "node --test --test-force-exit test/engine.test.mjs test/help.test.mjs test/sync.test.js test/canning.test.js test/lookup.test.js test/gear.test.mjs",
+    "test": "node --test --test-force-exit test/engine.test.mjs test/help.test.mjs test/sync.test.js test/canning.test.js test/lookup.test.js test/gear.test.mjs test/updates.test.js",
     "dist": "electron-builder --win && electron-builder --win --config server-build.json",
     "dist:linux": "electron-builder --linux && electron-builder --linux --config server-build.json"
   },

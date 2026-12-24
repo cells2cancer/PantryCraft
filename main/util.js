@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const isWin = process.platform === 'win32', isLinux = process.platform === 'linux';
 // On Linux the one-file kind (AppImage) runs from a temporary place, so the file itself is what has to be started again.
-const relaunch = app => app.relaunch(process.env.APPIMAGE ? { execPath: process.env.APPIMAGE, args: process.argv.slice(1) } : undefined);
+const relaunch = (app, more = []) => { const args = [...process.argv.slice(1).filter(a => !more.includes(a)), ...more]; app.relaunch(process.env.APPIMAGE ? { execPath: process.env.APPIMAGE, args } : { args }); };
 function autostart(app, on) {
   if (!app.isPackaged) return; if (isWin) return app.setLoginItemSettings({ openAtLogin: on, args: ['--hidden'] }); if (!isLinux) return;
   const f = path.join(app.getPath('appData'), 'autostart', 'pantrycraft-server.desktop'), at = (process.env.APPIMAGE || process.execPath).replace(/(["`$\\])/g, '\\\\$1').replace(/%/g, '%%');

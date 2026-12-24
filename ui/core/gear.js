@@ -19,3 +19,10 @@ export function gearIn(text) {
   const big = out.map(x => x.toLowerCase()); for (const [n, re] of PLAIN) if (re.test(t) && !(SAME[n] && big.some(x => SAME[n].test(x)))) add(n);
   return out;
 }
+// Things most kitchens have one of, so two recipes can't use them at once.
+export const single = n => /processor|chopper|blender|mixer|cooker|instant pot|air fryer|dutch oven|stockpot|skillet|griddle|wok|boiler|steamer|waffle|ricer|masher|pan$|dish$|tin$/i.test(n) && !/pastry/i.test(n);
+// The oven temperature a recipe gives, or null.
+export function ovenAt(text) {
+  for (const s of String(text || '').split(/(?<=[.!?])\s+|\n/)) { if (!/\b(?:oven|bak(?:e|ing)|pre-?heat|roast)\b/i.test(s) || /\b(?:air fryer|grill|griddle|slow cooker|internal|thermometer)\b/i.test(s)) continue; const m = /\b([2-5]\d[05])\s*(?:°|º|degrees?\b|deg\b|F\b)(?!\s*C\b)/i.exec(s) || /\boven\s+(?:to|at)\s+([2-5]\d[05])\b(?!\s*[°º]?\s*C\b)/i.exec(s); if (m) return +m[1]; }
+  return null;
+}

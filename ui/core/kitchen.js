@@ -128,13 +128,26 @@ export class Kitchen {
         for (const y of each) {
           if (y.state === 'always') continue; const id = y.id, g = y.g, ok = y.state === 'have' || y.state === 'short' ? y.l : [];
           if (!ok.length) lack = g || 0; else if (!g || ok.some(c => !c.x.g)) lack = null; else { let want = g; for (const c of ok) { const h = left.get(c.x.i.id) || 0, t = Math.min(h, want); left.set(c.x.i.id, h - t); want -= t; if (want <= g * 0.07) break; } lack = want > g * 0.07 ? want : null; }
-          if (lack == null) continue; miss++; const f = FOODS.get(id), root = f && f.link === '~' ? f.parent : id, key = root || y.key || x.key, b = buy.get(key) || { key, id: id || null, form: (y.o && y.o.form) || '', name: id ? label(id, y.o && y.o.form) : x.p.name, g: 0, from: new Set(), text: x.p.text };
+          if (lack == null) continue; miss++; const f = FOODS.get(id), root = f && f.link === '~' ? f.parent : id, key = root || id || y.key || x.key, b = buy.get(key) || { key, id: id || null, form: (y.o && y.o.form) || '', name: id ? label(id, y.o && y.o.form) : x.p.name, g: 0, from: new Set(), text: x.p.text };
           b.g += lack; b.from.add(r.id); buy.set(key, b); lack = null;
         }
       }
       out.push({ m, r, s, miss, cost: s.cost });
     }
     const list = [...buy.values()].map(b => ({ ...b, from: [...b.from], ...this.shop(b.id, b.form, b.g, b) })); return { meals: out, buy: list, total: list.reduce((s, b) => s + (b.price || 0), 0), unknown: list.filter(b => !b.price).length, value: out.reduce((s, x) => s + (x.cost || 0), 0) };
+  }
+  // Every ingredient in a set of meals, added up across recipes: what it totals, which recipe needs how much, and whether you have it.
+  needs(meals) {
+    const P = this.plan(meals), lack = new Map(P.buy.map(b => [b.key, b])), all = new Map();
+    for (const { m, r, s } of P.meals) for (const x of (s ? s.lines : [])) {
+      if (x.state === 'heading') continue;
+      for (const y of (x.p.all ? x.p.opts.map(o => ({ o, ...this.one(x.p, o, m.k || 1) })) : [x])) {
+        const id = y.id, f = id && FOODS.get(id); if (id === 'water' || id === 'ice') continue; const key = (f && f.link === '~' ? f.parent : id) || x.key, form = (y.o && y.o.form) || '';
+        const a = all.get(key) || { key, id: id || null, name: id ? label(id, form) : x.p.name[0].toUpperCase() + x.p.name.slice(1), g: 0, optional: true, always: true, aisle: form === 'frozen' ? AISLES.F : f ? AISLES[f.aisle] : AISLES.O, parts: new Map() };
+        a.g += y.g || 0; if (!x.optional) a.optional = false; if (y.state !== 'always') a.always = false; const p = a.parts.get(r.id) || { r, g: 0, text: '' }; p.g += y.g || 0; if (!y.g && !p.text) p.text = x.p.text; a.parts.set(r.id, p); all.set(key, a);
+      }
+    }
+    return [...all.values()].map(a => { const f = a.id && FOODS.get(a.id), b = lack.get(a.key); return { ...a, qty: measure(a.g, f), parts: [...a.parts.values()].map(p => ({ name: p.r.name, qty: measure(p.g, f), text: p.text })), buy: b ? { qty: measure(b.g, f), price: b.price } : null }; });
   }
   // What buying it looks like: how much is needed, and about what the package costs.
   shop(id, form, g) {
@@ -151,6 +164,8 @@ export function track(old, r, d, store) {
   const a = +((old && old.price) || 0), b = +(r.price || 0); if (!old || r.t !== 'item' || a === b || !b || r.was !== old.was) return r;
   return { ...r, was: [...(old.was || (a ? [{ d: today(new Date(old.added || Date.now())), p: a }] : [])), { d, p: b, at: Date.now(), ...(store ? { s: store } : {}) }].slice(-200) };
 }
+// An amount the way a cook measures it: flour and sugar in cups, not ounces.
+function measure(g, f) { if (!(g > 0)) return ''; if (f && f.cup && ['B', 'K'].includes(f.aisle) && g >= f.cup / 48 * 0.2) return amount(g, { ...f, aisle: 'H', each: 0 }); return amount(g, f); }
 const PL = { tomato: 'Tomatoes', potato: 'Potatoes', leaf: 'Leaves', loaf: 'Loaves' };
 export function label(id, form) {              // "black bean" the way you'd write it on a list
   const f = FOODS.get(id); if (!f) return id; let n = f.id;
