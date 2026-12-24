@@ -159,9 +159,9 @@ Updates go through the same check, so choose to allow it indefinitely if it offe
 - **Press and hold** a food or recipe to see what you can do with it.
 - The app talks to the server while it's open. Leave it open for a few minutes the first time so the recipe photos can copy over.
 
-<p align="center"><img src="pictures/phone.webp" alt="PantryCraft on a phone: Home, Pantry and Recipes"></p>
+<p align="center"><img src="pictures/phone.webp" alt="PantryCraft on a phone: Home, Recipes and Pantry"></p>
 
-**Getting around on a phone:** Home, Pantry, Recipes and Shopping are at the bottom. The meal plan, canning, swaps and settings are under **More**. On a recipe, the three dots have Print, Archive and the rest.
+**Getting around on a phone:** Home, Recipes and Pantry are at the bottom. Shopping, the meal plan, canning, swaps and settings are under **More**. On a recipe, the three dots have Print, Archive and the rest.
 
 ## iPhone and iPad
 

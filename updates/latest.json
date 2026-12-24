@@ -1,17 +1,18 @@
 {
-  "version": "1.6.0",
-  "file": "pantrycraft-1.6.0.asar",
-  "size": 3264077,
-  "sha256": "b91431a80440d6d1243dbfb1331f075892a97b81401ed0c0c1bc8cddd610c0d6",
+  "version": "1.6.1",
+  "file": "pantrycraft-1.6.1.asar",
+  "size": 3261994,
+  "sha256": "0ca924e84ec6c305011a08c9f7f3b36754d91e09109b141887d451167fb03037",
   "needs": "1.0.0",
   "notes": [
-    "A new look on phones: five big buttons at the bottom, bigger type and a simpler Home",
+    "Phones: Home, Recipes, Pantry and More at the bottom, with Shopping under More",
+    "A new look on phones, with bigger type and a simpler Home",
     "Adding a recipe from a web page works on many more sites"
   ],
   "android": {
-    "version": "1.6.0",
+    "version": "1.6.1",
     "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
     "size": 461614,
-    "sha256": "476f637c670d203d590f5d5c30acd0020bb69b55d7bb4aa2a5d8ccbc132187e9"
+    "sha256": "7deae3c1337375927d0535e21b002692fcfaac0202ef10552b36aecaa1ee27b7"
   }
 }
