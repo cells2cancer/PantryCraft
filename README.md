@@ -38,6 +38,8 @@ More help: [Windows](docs/GUIDE.md#windows), [Linux](docs/GUIDE.md#linux), [Andr
 
 <p align="center"><img src="docs/pictures/recipes.webp" alt="The Recipes page"></p>
 
+**Menus.** Keep everything for Thanksgiving or a birthday together: the recipes, the pots, pans and tools to get out, and the food still to buy.
+
 **Meal plan.** Plan the month and see what the groceries will cost, after what you already have.
 
 <p align="center"><img src="docs/pictures/plan.webp" alt="The Meal plan page"></p>

@@ -431,6 +431,8 @@ A menu keeps recipes together under one name, like Thanksgiving, Christmas morni
 - **Add recipes** adds more any time. Or open a recipe and choose **Add to a menu**. On a phone, that's behind the three dots.
 - **Servings** can be changed for each recipe, and the menu remembers it.
 - **Shop for this menu** lists what's missing for all of it together, after what's in your pantry.
+- **Pots, pans & tools** is a list of what to have out: the food chopper, the small pan, the metal strainer. Type anything, or several with commas between them. It also suggests what your recipes' steps mention. Tick things off as you get them out, and **Untick all** for next time.
+- **Food to buy** shows every ingredient you're missing for the whole menu.
 - **Put it on the meal plan** puts everything on the day you pick.
 - **Rename** also has a place for notes.
 

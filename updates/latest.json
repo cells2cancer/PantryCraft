@@ -1,18 +1,18 @@
 {
-  "version": "1.8.0",
-  "file": "pantrycraft-1.8.0.asar",
-  "size": 3289739,
-  "sha256": "ccd5a7c273b4af0fe34d24e534495c36882a7eb8f1d21739fa947bf32b5220f2",
+  "version": "1.9.0",
+  "file": "pantrycraft-1.9.0.asar",
+  "size": 3300236,
+  "sha256": "7b2a27589e96dad632aab94ddb6d0bce90a67e65b3ef100c00beac288638e0c8",
   "needs": "1.0.0",
   "notes": [
-    "Menus: keep all the recipes for Thanksgiving, a birthday or any meal together, and shop for them at once",
-    "Android: point the camera at a barcode to add food",
-    "Adding a recipe from a web page works on many more sites"
+    "Menus: a list of the pots, pans and tools you need, with suggestions from your recipes, and everything still to buy",
+    "Menus: keep all the recipes for Thanksgiving or any meal together",
+    "Android: point the camera at a barcode to add food"
   ],
   "android": {
-    "version": "1.8.0",
+    "version": "1.9.0",
     "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
-    "size": 469933,
-    "sha256": "0c31e4940060aedd59d62f892920af8ad42523476ba9ac7edad84baa95540017"
+    "size": 474097,
+    "sha256": "72f29a87ea75998a198b9c118ef10541c3149fa732b30d4f5e2ac8e8ef76701a"
   }
 }
