@@ -1,0 +1,17 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict'), look = require('../main/lookup.js');
+const page = (b, h = '') => `<html><head><title>Easy Plum Pie Recipe - Best Pie &ndash; A Farm</title><meta property="og:site_name" content="A Farm"><meta property="og:image" content="http://x.test/a.jpg">${h}</head><body><nav><a href="/">Home</a><a>Ingredients</a></nav><main><h1>\n Easy Plum Pie Recipe - Best Pie </h1>${b}</main><footer><h2>Newsletter</h2><p>2 cups of news a week</p></footer></body></html>`;
+test('reads a recipe that is only words with line breaks', () => {
+  const r = look.worded(page(`<p>We love it, and you will too!</p><p><strong>Plum Pie</strong></p><p><span><strong>Ingredients:</strong><br>3 Tbs melted butter<br>2 eggs<br>15 oz can plums<br>3⁄4 c sugar<br>2 tsp spice (nutmeg, ginger)</span></p><p><strong>Instructions:</strong><br>Heat oven to 350. Mix &amp; pour into a 9” pan. Bake 50-55 minutes.</p><p><a href="#"><strong>Click here for the Printable Recipe!</strong></a></p><p>Used in this recipe:</p><p><a>Pie Plate</a></p>`));
+  assert.equal(r.name, 'Plum Pie'); assert.deepEqual(r.recipeIngredient, ['3 Tbs melted butter', '2 eggs', '15 oz can plums', '3⁄4 c sugar', '2 tsp spice (nutmeg, ginger)']); assert.equal(r.recipeInstructions, 'Heat oven to 350. Mix & pour into a 9” pan. Bake 50-55 minutes.'); assert.equal(r.image, 'http://x.test/a.jpg');
+});
+test('reads headings, lists, parts and notes', () => {
+  const r = look.worded(page(`<h2>Ingredients</h2><p>I like ripe plums best.</p><h2>Why it works</h2><p>Long story.</p><p>Serves: 8</p><h2>Ingredients</h2><h3>For the filling</h3><ul><li>▢ 2 cups plums</li><li>1 cup sugar</li><li>salt to taste</li></ul><h3>For the top</h3><ul><li>½ cup oats</li><li>1/4 cup butter</li></ul><h2>Directions</h2><ol><li><p>Mix it.</p></li><li>Bake it.</li></ol><h3>Notes</h3><p>Keeps 3 days.</p><h2>You may also like</h2><p>Other pie</p>`));
+  assert.deepEqual(r.recipeIngredient, ['For the filling:', '2 cups plums', '1 cup sugar', 'salt to taste', 'For the top:', '½ cup oats', '1/4 cup butter']); assert.equal(r.recipeInstructions, 'Mix it.\nBake it.'); assert.equal(r.notes, 'Keeps 3 days.'); assert.equal(r.recipeYield, '8');
+});
+test('reads one with no headings at all', () => { const r = look.worded(page('<p>2 cups flour<br>1 cup milk<br>1 egg</p><p>Mix everything together in a big bowl until smooth, then bake.</p>')); assert.equal(r.recipeIngredient.length, 3); assert.match(r.recipeInstructions, /^Mix everything/); });
+test('doesn’t make a recipe out of a page without one', () => { assert.equal(look.worded(page('<h2>Ingredients</h2><p>We buy local.</p><h2>Method</h2><p>We bake daily.</p><p>3 comments</p><p>5 likes</p><p>10 shares</p><p>Some more words about our little farm.</p>')), null); });
+test('uses the words when the page’s own data has no recipe', async () => {
+  const html = page('<p>Ingredients:<br>2 eggs<br>1 cup milk</p><p>Instructions:<br>Whisk.<br>Cook 10 minutes.</p>', '<script type="application/ld+json">{"@type":"Article","headline":"Pie"}</script>').replace(/<meta property="og:image"[^>]*>/, ''); process.env.PC_TEST = '1';
+  look.init(async () => new Response(html, { headers: { 'content-type': 'text/html' } }), async () => 'x'); const r = await look.recipe('http://x.test/pie'); assert.equal(r.ing, '2 eggs\n1 cup milk'); assert.equal(r.steps, 'Whisk.\nCook 10 minutes.'); assert.equal(r.src, 'A Farm');
+});

@@ -1,12 +1,11 @@
 {
-  "version": "1.5.1",
-  "file": "pantrycraft-1.5.1.asar",
-  "size": 3195351,
-  "sha256": "87764dabd373a75f425f5ff956313a93ff6e737ee971264b8243c854214942af",
+  "version": "1.5.2",
+  "file": "pantrycraft-1.5.2.asar",
+  "size": 3202363,
+  "sha256": "49d1ae9bde8a060f79597365f230c65a8f3df6a1be5fd780d14f973cb5462eab",
   "needs": "1.0.0",
   "notes": [
-    "Canning safety: which canner to use, checking seals, when to throw a jar out and how, all without the internet",
-    "The percentage moves while Ball's list of recipes is being read"
+    "Get recipe now reads pages where the recipe is just typed out, like most home cooks' blogs"
   ],
   "android": {
     "version": "1.4.2",
