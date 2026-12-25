@@ -1,10 +1,11 @@
 import { stepLines, whole } from './core/steps.js';
-import { html, S, useS, useSmall, useState, useMemo, useRef, useEffect, useLayoutEffect, save, remove, set, sheet, shut, go, back, keep, uid, toast, attempt, api, money, plural, qty, until, time, today, addDays, day, Icon, Btn, Photo, Step, Field, Pick, Empty, Search, Sheet, places, placeName, PhotoPick, Pips, verdict, tone, Card, More, Menu, Stars } from './lib.js';
+import { html, S, useS, useSmall, useState, useMemo, useRef, useEffect, useLayoutEffect, save, remove, set, sheet, shut, go, back, keep, uid, toast, attempt, api, money, plural, qty, until, time, today, addDays, day, Icon, Btn, Photo, Step, Field, Pick, Empty, Search, Sheet, places, placeName, PhotoPick, Pips, verdict, tone, Card, More, Menu, Stars, SU } from './lib.js';
+import { grams } from './core/units.js';
 import { FOODS, label, amount, related } from './core/kitchen.js';
 import { words, scaled, serves, minutes, which } from './core/parse.js';
 import { rank } from './home.js';
 import { WAY, lift } from './core/canned.js';
-import { FoodPick, toShop } from './pantry.js';
+import { FoodPick, toShop, placeFor } from './pantry.js';
 
 // Searches names first. Recipes that only have it as an ingredient come after, and are said to be that.
 const bag = new Map();
@@ -111,14 +112,41 @@ function Line({ l, k, r }) {
 const rule = key => S.K.get('rule-' + key) || { id: 'rule-' + key, t: 'rule', key, items: [], not: [] };
 const useIt = (l, i) => { const r = rule(l.key); save({ ...r, items: [...new Set([...(r.items || []), i.id])], not: (r.not || []).filter(x => x !== i.id) }, `${i.name} now counts as ${l.id ? label(l.id, '').toLowerCase() : l.p.name}`); };
 // Everything you can fix about one ingredient, in one place.
+// The size a package of a food usually has: [12, 'ct'] for eggs, [2, 'floz'] for vanilla, [12, 'oz'] for most cans.
+function usual(f) { if (!f) return ['', 'oz']; if (f.each >= 25) return [f.aisle === 'P' ? 1 : Math.max(1, Math.round((f.pack || f.each) / f.each)), 'ct']; const wet = f.cup && (['S', 'J'].includes(f.aisle) || /extract|milk|cream$|broth|stock|juice|syrup|vinegar|oil$/.test(f.id)); return wet && f.id !== 'evaporated milk' ? [Math.max(1, Math.round((f.pack || 454) / f.cup * 8)), 'floz'] : [Math.max(1, Math.round((f.pack || 454) / 28.35)), 'oz']; }
+const BOX = ['can', 'jar', 'box', 'bag', 'bottle', 'packet', 'tub', 'carton'];
+// "You don't have this." But you do: say how many, and it's in the pantry.
+function HaveIt({ l, f, name }) {
+  const { K } = useS(), form = (l.o && l.o.form) || '', known = (l.all || []).find(c => c.level === 2 && c.same && !c.x.i.skip), it = known && known.x.i, z = l.p.size && SU[l.p.size.u] ? [l.p.size.q, l.p.size.u] : usual(f), unit = it ? it.unit : BOX.includes(l.p.unit) ? l.p.unit : form === 'canned' ? 'can' : '';
+  const [n, setN] = useState(1), [place, setPlace] = useState(it && it.lots[0] ? it.lots[0].place : placeFor(name, form, l.id)), [size, setSize] = useState(String(z[0])), [su, setSu] = useState(z[1]), title = name[0].toUpperCase() + name.slice(1);
+  const add = more => {
+    const lot = { id: uid('lot'), n, place, exp: '' }, id = it ? it.id : uid('item'), say = `Added ${qty(n)} ${it ? it.name : title} to ${placeName(place)}`; let i;
+    if (it) { const same = it.lots.find(y => y.place === place && !y.exp); i = { ...it, lots: same ? it.lots.map(y => (y === same ? { ...y, n: +(y.n + n).toFixed(2) } : y)) : [...it.lots, lot] }; }
+    else i = { id, t: 'item', name: title, brand: '', size: +size || 0, sizeUnit: su, unit, price: 0, photo: '', upc: '', form, ...(l.id ? { food: l.id } : {}), facts: null, note: '', added: Date.now(), lots: [lot] };
+    save(i, say); if (more) sheet({ name: 'food', id });
+  };
+  return html`<section class="haveit"><h3>${l.state === 'short' ? 'I have more' : 'I do have this'}</h3>${it && html`<p class="note">This adds to ${it.name}${it.brand ? `, ${it.brand}` : ''}.</p>`}<div class="two"><${Field} label=${`How many${unit ? ` ${unit === 'box' ? 'boxe' : unit}s` : ''}`}><${Step} n=${n} min=${1} label=${name} on=${setN} /><//><${Field} label="Where is it?"><${Pick} value=${place} options=${places(true)} on=${setPlace} /><//></div>
+    ${!it && html`<${Field} label=${`Size of one${unit ? ` ${unit}` : ''}`}><span class="duo"><input type="number" step="any" min="0" inputmode="decimal" value=${size} onInput=${e => setSize(e.target.value)} /><${Pick} value=${su} options=${Object.entries(SU)} on=${setSu} aria-label="Measure" /></span><//>`}
+    <p class="btns"><${Btn} kind="main" icon="plus" onClick=${() => add(false)}>Add to my pantry<//><button type="button" class="link" onClick=${() => add(true)}>Add it, then fill in price, date and photo</button></p></section>`;
+}
+// What a food costs in this recipe, and a place to type what you paid and the size on the package. The app does the arithmetic.
+function Cost({ f, l, u, name }) {
+  const { K } = useS(), own = K.get('price-' + f.id), z = usual(f);
+  const [p, setP] = useState(own && own.price ? String(own.price) : ''), [size, setSize] = useState(String((own && own.size) || z[0])), [unit, setUnit] = useState((own && own.unit) || z[1]);
+  const g = grams(+size, unit, f), said = `${size} ${SU[unit]}`, now = u && g ? u.v * g : 0;
+  const done = e => { e.preventDefault(); if (!(+p > 0)) return toast('Type what you paid first.', 'bad'); if (!(+size > 0)) return toast('Type the size on the package.', 'bad'); if (!g) return toast(`PantryCraft can’t measure ${name} that way. Try oz or lb.`, 'bad'); save({ id: 'price-' + f.id, t: 'price', food: f.id, perG: +p / g, price: +p, size: +size, unit }, `Saved: ${name} is ${money(+p)} for ${said}`); };
+  return html`<h3>What it costs</h3><p>${l.cost && l.cost.v > 0 ? html`About <b>${money(l.cost.v)}</b> in this recipe. ` : u ? '' : 'There’s no price for this yet. '}${u ? (own ? (own.price ? `You pay ${money(own.price)} for ${own.size} ${SU[own.unit]}.` : 'That’s a price you saved.') : u.src === 'yours' && u.x ? `That’s from ${u.x.i.name} in your pantry, at ${money(u.x.i.price)}.` : 'That’s a guess, from prices written in recipes you’ve saved.') : l.cost && l.cost.v > 0 ? 'That price is written in this recipe.' : ''}${now > 0 && !own ? ` It works out to ${money(now)} for ${said}.` : ''}</p>
+    <form class="paid" onSubmit=${done}><${Field} label="What did you pay?"><span class="cash"><input type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" value=${p} onInput=${e => setP(e.target.value)} /></span><//><${Field} label="Size on the package"><span class="duo"><input type="number" step="any" min="0" inputmode="decimal" value=${size} onInput=${e => setSize(e.target.value)} /><${Pick} value=${unit} options=${Object.entries(SU)} on=${setUnit} aria-label="Measure" /></span><//><${Btn} type="submit" kind="main">Save price<//></form>${own && html`<button type="button" class="link" onClick=${() => remove(own.id, `Removed your price for ${name}`)}>Remove my price</button>`}`;
+}
 export function Ing({ raw, k, recipe }) {
-  const { K } = useS(), r = K.get(recipe), l = K.status(r, k).lines.find(x => x.p.raw === raw), [q, setQ] = useState(''), [per, setPer] = useState(''); if (!l) return null; const f = l.id && FOODS.get(l.id), all = l.id ? K.candidates(l.id, (l.o && l.o.form) || '', l.key) : l.all || [], w = words(q), ru = rule(l.key), name = l.id ? label(l.id, '').toLowerCase() : l.p.name;
+  const { K } = useS(), r = K.get(recipe), l = K.status(r, k).lines.find(x => x.p.raw === raw), [q, setQ] = useState(''); if (!l) return null; const f = l.id && FOODS.get(l.id), all = l.id ? K.candidates(l.id, (l.o && l.o.form) || '', l.key) : l.all || [], w = words(q), ru = rule(l.key), name = l.id ? label(l.id, '').toLowerCase() : l.p.name;
   const list = w.length ? K.items().filter(x => w.every(y => words(x.i.name + ' ' + (x.i.brand || '')).some(z => z.startsWith(y)))).slice(0, 8).map(x => ({ x })) : all.filter(c => c.x.n > 0).slice(0, 8), used = new Set((l.l || []).filter(() => l.state !== 'swap').map(c => c.x.i.id)), u = l.id && K.unit(l.id, (l.o && l.o.form) || ''), always = K.settings.always || [], mine = a => a[0] === '~' && (z => z.length && z.every(t => words(l.p.text).includes(t)))(words(a.slice(1))), on = always.some(a => a === l.id || mine(a));
   const no = i => save({ ...ru, items: (ru.items || []).filter(x => x !== i.id), not: [...new Set([...(ru.not || []), i.id])] }, `${i.name} no longer counts as ${name}`);
   return html`<${Sheet} title=${l.p.text}><p>${{ have: 'You have this.', always: 'You always have this.', swap: 'You don’t have this, but you have something close.', short: `You have some, but not enough. You have about ${amount(l.have, f)} and need ${amount(l.g, f)}.`, none: 'You don’t have this.' }[l.state]}</p>
+    ${['none', 'short', 'swap'].includes(l.state) && html`<${HaveIt} key=${l.state} l=${l} f=${f} name=${name} />`}
     <h3>${w.length ? 'From your pantry' : 'In your pantry'}</h3><${Search} value=${q} on=${setQ} hint="Find something else in your pantry" />${list.length > 0 && html`<ul class="rows">${list.map(({ x }) => html`<li class="row"><${Photo} h=${x.i.photo} icon="box" /><div class="what"><button type="button" class="name" onClick=${() => sheet({ name: 'food', id: x.i.id })}>${x.i.name}</button><small>${[`${qty(x.n)} in ${[...new Set(x.i.lots.map(y => placeName(y.place)))].join(', ')}`, x.n > 0 && !x.usable ? 'not counted for recipes' : ''].filter(Boolean).join(', ')}</small></div>${used.has(x.i.id) ? html`<button type="button" class="link" onClick=${() => no(x.i)}>Don’t use</button>` : html`<button type="button" class="btn" onClick=${() => { useIt(l, x.i); setQ(''); }}>Use this</button>`}</li>`)}</ul>`}${!list.length && html`<p class="note">${w.length ? 'Nothing like that in your pantry.' : `Nothing in your pantry counts as ${name}.`}</p>`}
     ${!(f && f.aisle === 'Z') && name && html`<label class="check"><input type="checkbox" checked=${on} onChange=${() => save({ ...K.settings, always: on ? always.filter(a => a !== l.id && !mine(a)) : [...always, l.id || '~' + name[0].toUpperCase() + name.slice(1)] })} /> I always have ${name}</label>`}
-    ${f && f.aisle !== 'Z' && html`<h3>What it costs</h3><p>${l.cost && l.cost.v > 0 ? html`About <b>${money(l.cost.v)}</b> in this recipe. ${l.cost.src === 'yours' ? (u && u.x ? `That’s from ${u.x.i.name} at ${money(u.x.i.price)}.` : 'That’s your own price.') : 'That’s worked out from prices in your saved recipes.'}` : 'There’s no price for this yet.'}</p><form class="inline" onSubmit=${e => { e.preventDefault(); const g = f.each >= 25 && f.aisle === 'P' ? f.each : f.pack || 454; if (+per > 0) { save({ id: 'price-' + f.id, t: 'price', food: f.id, perG: +per / g }, `Saved a price for ${name}`); setPer(''); } }}><${Field} label=${`What you pay for ${f.each >= 25 && f.aisle === 'P' ? 'one' : ['S', 'J'].includes(f.aisle) && f.cup ? `about ${Math.round((f.pack || 454) / f.cup * 8)} fl oz` : 'about ' + amount(f.pack || 454, { ...f, cup: 0, each: 0, aisle: '' })}`}><span class="cash"><input type="number" step="0.01" min="0" inputmode="decimal" value=${per} onInput=${e => setPer(e.target.value)} /></span><//><${Btn} type="submit">Save price<//></form>`}
+    ${f && f.aisle !== 'Z' && html`<${Cost} key=${f.id} f=${f} l=${l} u=${u} name=${name} />`}
     <h3>Not ${name}?</h3><p class="note">If PantryCraft read this line wrong, fix the wording in the recipe.</p><${Btn} icon="edit" onClick=${() => sheet({ name: 'editrecipe', id: recipe })}>Edit recipe<//><//>`;
 }
 

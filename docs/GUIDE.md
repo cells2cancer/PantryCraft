@@ -410,6 +410,8 @@ Write amounts the usual way, like `1 1/2 cups flour` or `2 (15 oz) cans black be
 
 This takes the food you used out of your pantry. Check the amounts, and change any that aren't right. If you have leftovers, say how many servings and where you put them. They show up in your pantry under **Cooked meals**.
 
+**It says you don't have something, but you do?** Click that ingredient. Under **I do have this**, say how many and where it is, then click **Add to my pantry**.
+
 ## Canning
 
 Ball's canning and preserving recipes, with their photos, ingredients, jars and steps.
@@ -752,7 +754,7 @@ Click the ingredient and choose **Don't use** next to the food. If a food is tak
 
 <details><summary>A price looks wrong</summary>
 
-Click the ingredient to see where the price came from. If it's from a food, open that food and check both the price and the **size of one package**, because a wrong size gives a wrong price. If it's worked out from your recipes, type what you pay and click **Save price**.
+Click the ingredient to see where the price came from. If it's from a food, open that food and check both the price and the **size of one package**, because a wrong size gives a wrong price. If it's worked out from your recipes, type what you paid and the size on the package, then click **Save price**. PantryCraft does the math.
 
 </details>
 

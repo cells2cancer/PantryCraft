@@ -1,17 +1,17 @@
 {
-  "version": "1.12.1",
-  "file": "pantrycraft-1.12.1.asar",
-  "size": 3320804,
-  "sha256": "c66a749f0a4dd24f06fff2ba5052ca8fe1ab462de58386bb5948a07250e1ab9a",
+  "version": "1.13.0",
+  "file": "pantrycraft-1.13.0.asar",
+  "size": 3325997,
+  "sha256": "0ad79f393a98845da2b21b568daef2f21a2ddd2e9c93001697a51a4cbd4d70d0",
   "needs": "1.0.0",
   "notes": [
-    "Directions that come in as one big block are now separate numbered steps, on recipes you already saved too",
-    "The About text no longer stops in the middle of a sentence"
+    "Recipe says you don't have something, but you do? Tap it, say how many, and it's in your pantry",
+    "Prices: just type what you paid and the size on the package"
   ],
   "android": {
-    "version": "1.12.1",
+    "version": "1.13.0",
     "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
-    "size": 478262,
-    "sha256": "9fa1c5d1e9f9cbbe266d0fa1d74b06a2e112f83154d67d43243fabf0d60be96e"
+    "size": 482358,
+    "sha256": "510fae68106d2d0b7526f72f624c6145ce8a7470a2611ae12c0783d1a4882478"
   }
 }

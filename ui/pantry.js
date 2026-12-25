@@ -102,13 +102,15 @@ export function toShop(list, quiet) {
 }
 
 // ---- adding food: one box, then four questions ----
+// Where a food most likely goes: next to the same food, or in the freezer, the fridge or on a shelf.
+export function placeFor(name, form, food) { const K = S.K, id = food || which(name), f = id && FOODS.get(id), like = id && K.items().find(x => x.food === id && x.i.lots.length); if (like) return like.i.lots[0].place; const P = K.places(), z = P.find(p => p.kind === 'freezer'), fr = P.find(p => p.kind === 'fridge'), sh = P.find(p => p.kind === 'shelf'); return (form === 'frozen' || (f && (f.aisle === 'F' || f.aisle === 'M')) ? z : f && f.aisle === 'D' ? fr : sh)?.id || P[0]?.id || ''; }
 // Dates most packages fall on, one tap each.
 const AHEAD = [['1 week', 7], ['1 month', 30], ['6 months', 182], ['1 year', 365], ['2 years', 730]];
 export function Add({ start = '', place = '', scan = false }) {
   const { K } = useS(), small = useSmall(), [eye, setEye] = useState(scan && !isPc && canScan()), by = useRef(eye), seen = useRef(''), [extra, setExtra] = useState(false), last = useRef(place), [q, setQ] = useState(start), [d, setD] = useState(null), [busy, setBusy] = useState(false), [n, setN] = useState(0), cam = useRef();
   const w = words(q), code = /^\d[\d\s-]{6,}$/.test(q.trim()) ? q.replace(/\D/g, '') : '';
   const hits = w.length && !code ? K.items().filter(x => { const t = words(`${x.i.name} ${x.i.brand || ''}`); return w.every((y, i) => t.some(z => (i === w.length - 1 ? z.startsWith(y) : z === y))); }).slice(0, 6) : [];
-  const guess = (name, form) => { if (last.current) return last.current; const id = which(name), f = id && FOODS.get(id), like = id && K.items().find(x => x.food === id && x.i.lots.length); if (like) return like.i.lots[0].place; const P = K.places(), z = P.find(p => p.kind === 'freezer'), fr = P.find(p => p.kind === 'fridge'), sh = P.find(p => p.kind === 'shelf'); return (form === 'frozen' || (f && (f.aisle === 'F' || f.aisle === 'M')) ? z : f && f.aisle === 'D' ? fr : sh)?.id || P[0]?.id || ''; };
+  const guess = (name, form) => last.current || placeFor(name, form);
   const fresh = (name, o = {}) => { setD({ name, brand: '', size: '', sizeUnit: 'oz', unit: '', price: '', photo: '', upc: '', n: 1, exp: '', keep: '', note: '', place: guess(name, o.form), ...o }); };
   const more = i => setD({ item: i, name: i.name, n: 1, exp: '', place: place || i.lots[0]?.place || i.home || guess(i.name, ''), price: i.price || '', photo: i.photo || '' });
   const lookup = async c => { const have = K.of('item').find(i => i.upc && i.upc.replace(/^0+/, '') === c.replace(/^0+/, '')); if (have) return more(have); setBusy(true); const r = await attempt(() => api.barcode(c)); setBusy(false); if (r === undefined) fresh('', { upc: c }); else if (r) fresh(r.name, { ...r, unit: r.can ? 'can' : '', form: r.frozen ? 'frozen' : '' }); else if (r === null) { toast('That barcode isn’t in the product list. Type the name once and it’s remembered.', 'bad'); fresh('', { upc: c }); } };
