@@ -6,7 +6,7 @@ import { Pantry, Food, Add, FoodMenu } from './pantry.js';
 import { Recipes, Recipe, Ing, NewRecipe, EditRecipe, Cook, Made, RecipeMenu } from './recipes.js';
 import { Canning, High } from './canning.js';
 import { Plan, Meal, PlanIt, UseMenu, SaveMenu, ClearPlan } from './plan.js';
-import { Menus, OneMenu, NewMenu, EditMenu, MenuPick, ToMenu } from './menus.js';
+import { Menus, OneMenu, NewMenu, EditMenu, MenuPick, MenuSecs, ToMenu } from './menus.js';
 import { Shop, Buy, PickBuy, Receipt, PutAway } from './shop.js';
 import { Settings, Connect, Old, theme } from './settings.js';
 
@@ -20,7 +20,7 @@ function Rest() {
   return html`<div class="page rest"><header class="top"><h1>More</h1></header><nav class="big">${REST.map(([n, t, i, say]) => html`<button type="button" key=${n} onClick=${() => go(n)}><${Icon} n=${i} s=${26} /><span><b>${t}</b><small>${n === 'shop' && buy ? `${plural(buy, 'thing')} to buy` : say}</small></span><${Icon} n="next" s=${18} /></button>`)}</nav>${sv && html`<p class="note">${sv.on ? `Connected to ${sv.name}.` : 'The server isn’t in reach. Your changes are kept and sent later.'}</p>`}</div>`;
 }
 const PAGES = { more: Rest, home: Home, pantry: Pantry, recipes: Recipes, recipe: Recipe, canning: Canning, menus: Menus, menu: OneMenu, plan: Plan, shop: Shop, settings: Settings, help: later('Help') };
-const SHEETS = { food: Food, add: Add, ing: Ing, newrecipe: NewRecipe, editrecipe: EditRecipe, cook: Cook, made: Made, high: High, meal: Meal, newmenu: NewMenu, editmenu: EditMenu, menupick: MenuPick, tomenu: ToMenu, planit: PlanIt, usemenu: UseMenu, savemenu: SaveMenu, buy: Buy, pickbuy: PickBuy, clearplan: ClearPlan, receipt: Receipt, putaway: PutAway, connect: Connect, old: Old, swap: later('Swap'), calc: later('Calc'), way: later('Way'), tool: later('Tool'), lookup: later('Lookup'), basics: p => html`<${Basics} Sheet=${Sheet} shut=${shut} ...${p} />` };
+const SHEETS = { food: Food, add: Add, ing: Ing, newrecipe: NewRecipe, editrecipe: EditRecipe, cook: Cook, made: Made, high: High, meal: Meal, newmenu: NewMenu, editmenu: EditMenu, menupick: MenuPick, menusecs: MenuSecs, tomenu: ToMenu, planit: PlanIt, usemenu: UseMenu, savemenu: SaveMenu, buy: Buy, pickbuy: PickBuy, clearplan: ClearPlan, receipt: Receipt, putaway: PutAway, connect: Connect, old: Old, swap: later('Swap'), calc: later('Calc'), way: later('Way'), tool: later('Tool'), lookup: later('Lookup'), basics: p => html`<${Basics} Sheet=${Sheet} shut=${shut} ...${p} />` };
 function App() {
   const s = useS(), { page, view, ready } = s, P = PAGES[page.name] || Home, Sh = s.sheet && SHEETS[s.sheet.name], shop = s.K.of('shop').filter(x => !x.done).length, up = view.update || { at: 'none' }, sv = view.server, at = page.name === 'recipe' ? ((s.K.get(page.id) || {}).can ? 'canning' : 'recipes') : page.name === 'menu' ? 'menus' : page.name, small = useSmall(), nav = small ? [NAV[0], NAV[2], NAV[1], ['more', 'More', 'more']] : NAV, lit = small && REST.some(x => x[0] === at) ? 'more' : at;
   if (s.login) return html`<${Login} />`; if (!ready) return html`<div class="wait"><img src="logo.svg" alt="" width="56" height="56" /></div>`;

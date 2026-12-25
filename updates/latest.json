@@ -1,18 +1,18 @@
 {
-  "version": "1.11.0",
-  "file": "pantrycraft-1.11.0.asar",
-  "size": 3311766,
-  "sha256": "62b8aacfcbbf16b0f0514d217f759c033f70b70c351854d379c92d574053e3d4",
+  "version": "1.12.0",
+  "file": "pantrycraft-1.12.0.asar",
+  "size": 3318513,
+  "sha256": "a938c0a53abc5dd08a6ddd7ec7722237e9b32967ba59d78457ca25f8fbad4785",
   "needs": "1.0.0",
   "notes": [
-    "Menus: say if it's just one day or several, and put each recipe on its own day and meal",
-    "Menus: one ingredient list for everything, or for one day",
-    "The server can update itself: tick it under Updates"
+    "Menus: you decide the sections. Rename them, add your own, remove any, or use one plain list",
+    "Menus: drag recipes or use the arrows to put them in any order",
+    "Menus: nothing gets sorted for you any more"
   ],
   "android": {
-    "version": "1.11.0",
+    "version": "1.12.0",
     "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
     "size": 478193,
-    "sha256": "bc61850e5d23a2a35acd3d421d3a3466f99d00c1e1e8ea5078e0ce349f34e8fe"
+    "sha256": "c52655d1a80ff3519357b5e1bc3a38e60746ab24211c97b5e80d195121421de3"
   }
 }

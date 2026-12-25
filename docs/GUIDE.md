@@ -436,7 +436,8 @@ A menu keeps recipes together under one name, like Thanksgiving, Christmas morni
 - **More than one recipe needs these** warns you when recipes share the oven, the food processor or a pan, with each oven temperature, so you can decide what goes first. It goes by what the steps say.
 - **Ingredients** lists every ingredient for the whole menu, added up, with how much each recipe takes and whether you have it. **To buy** shows only what's missing. **Print** puts it on paper.
 - **Put it on the meal plan** puts everything on the day you pick.
-- **Day and meal** can be changed next to each recipe.
+- **Change sections** is where you decide how the menu looks. Rename Breakfast, Lunch, Dinner and Snack, add your own like Appetizers or Pies, remove any, and put them in order. Or choose one plain list.
+- **Move a recipe** by picking a section next to it, dragging it, or using the arrows. It stays where you put it.
 - **Edit** changes the name, how many days it is, and your notes.
 
 Weeks you've saved off the meal plan show up here too.
