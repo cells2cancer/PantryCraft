@@ -40,3 +40,9 @@ test('keeps every price a food has had', () => {
   assert.deepEqual(i.was.map(h => [h.d, h.p, h.s || '']), [['2026-01-02', 5, ''], ['2026-02-01', 6, 'Walmart'], ['2026-04-01', 5.5, '']]);
   assert.equal(track({ ...i, price: 0, was: undefined }, { ...i, price: 3, was: undefined }, '2026-06-01').was.length, 1);
 });
+test('free food costs nothing, and isn’t missing a price', () => {
+  const it = o => ({ id: 'f', t: 'item', name: 'Sugar', size: 4, sizeUnit: 'lb', unit: '', lots: [{ id: 'l', n: 1, place: '', exp: '' }], ...o }), R = { id: 'r', t: 'recipe', name: 'r', ing: '1 cup sugar', steps: 'x', serves: 1, tags: [] };
+  let K = new Kitchen([it({ price: 0, free: true }), R]), s = K.status(K.get('r')); assert.equal(s.unknown, 0); assert.equal(s.cost, 0); assert.ok(s.lines[0].cost.free);
+  K = new Kitchen([it({ price: 0 }), R]); assert.equal(K.status(K.get('r')).unknown, 1);
+  K = new Kitchen([R, { id: 'price-sugar', t: 'price', food: 'sugar', perG: 0, price: 0, free: true }]); assert.equal(K.status(K.get('r')).unknown, 0); assert.equal(K.shop('sugar', '', 200).price, 0);
+});

@@ -6,7 +6,7 @@ export function kinds(K, at = 'all', by = 'kind') {
   const all = new Map(), here = new Map(), put = (m, k, v, n, x) => { const o = m.get(k) || { name: k, value: 0, n: 0, foods: new Set() }; o.value += v; o.n += n; o.foods.add(x.i.id); m.set(k, o); }; let bare = 0, value = 0, n = 0; const foods = new Set();
   for (const x of K.items()) for (const l of x.i.lots) {
     if (l.n <= 0) continue; const p = K.get(l.place), k = by === 'place' ? (p ? p.name : 'No place yet') : K.aisle(x), v = l.n * (x.i.price || 0); put(all, k, v, l.n, x);
-    if (at !== 'all' && (at === 'none' ? !!p : l.place !== at)) continue; put(here, k, v, l.n, x); value += v; n += l.n; if (!foods.has(x.i.id)) { foods.add(x.i.id); if (!x.i.price) bare++; }
+    if (at !== 'all' && (at === 'none' ? !!p : l.place !== at)) continue; put(here, k, v, l.n, x); value += v; n += l.n; if (!foods.has(x.i.id)) { foods.add(x.i.id); if (!x.i.price && !x.i.free) bare++; }
   }
   const order = [...all.values()].sort((a, b) => b.value - a.value || b.n - a.n).map(x => x.name); return { list: [...here.values()].map(x => ({ ...x, slot: order.indexOf(x.name) < SLOTS ? order.indexOf(x.name) + 1 : 0, id: by === 'place' ? (K.places().find(p => p.name === x.name) || { id: 'none' }).id : x.name })), value, n, foods: foods.size, bare };
 }

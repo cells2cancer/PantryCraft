@@ -1,17 +1,16 @@
 {
-  "version": "1.13.0",
-  "file": "pantrycraft-1.13.0.asar",
-  "size": 3325997,
-  "sha256": "0ad79f393a98845da2b21b568daef2f21a2ddd2e9c93001697a51a4cbd4d70d0",
+  "version": "1.13.1",
+  "file": "pantrycraft-1.13.1.asar",
+  "size": 3327804,
+  "sha256": "4d996e419b19c9ae37c93a682ccf4446e75b2b7cea19f1fb44401cd4dede6a5a",
   "needs": "1.0.0",
   "notes": [
-    "Recipe says you don't have something, but you do? Tap it, say how many, and it's in your pantry",
-    "Prices: just type what you paid and the size on the package"
+    "Got it for free? Type 0 for the price. It counts as $0, not as missing a price"
   ],
   "android": {
-    "version": "1.13.0",
+    "version": "1.13.1",
     "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
     "size": 482358,
-    "sha256": "510fae68106d2d0b7526f72f624c6145ce8a7470a2611ae12c0783d1a4882478"
+    "sha256": "6f5f991f88701f4e96bec7cc1060ed912b8b747ce111366fdef35b83b874ecad"
   }
 }

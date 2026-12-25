@@ -17,8 +17,13 @@ export const keep = p => set(s => ({ page: { ...s.page, ...p } }));       // rem
 // ---- changing things ----
 export const uid = t => `${t}-${crypto.getRandomValues(new Uint32Array(3)).reduce((s, n) => s + n.toString(36), '')}`;
 // Saves records, shows them straight away, and gives back a way to undo it.
+// What was typed in a price box: nothing at all, a price, or 0 for something free.
+export const paid = v => { const s = String(v ?? '').trim(); return s === '' || !(+s >= 0) ? null : +s > 0 ? { price: +s, free: false } : { price: 0, free: true }; };
+export const priceBox = i => (i.free ? '0' : i.price || '');
+// Getting more of something for free doesn't change what it usually costs.
+export const paidMore = (i, v) => { const q = paid(v); return !q || (q.free && i.price > 0 && i.lots.some(l => l.n > 0)) ? {} : q; };
 export function save(list, say, o = {}) {
-  list = [].concat(list).filter(Boolean); if (!list.length) return () => {}; const was = list.map(r => S.K.get(r.id) || { id: r.id, d: true }); if (!o.asIs) list = list.map((r, i) => (was[i].t === 'item' && !r.d ? track(was[i], r, today(), o.store) : r));
+  list = [].concat(list).filter(Boolean); if (!list.length) return () => {}; const was = list.map(r => S.K.get(r.id) || { id: r.id, d: true }); if (!o.asIs) list = list.map((r, i) => (was[i].t === 'item' && !r.d ? track(was[i], r.free && r.price > 0 ? { ...r, free: false } : r, today(), o.store) : r));
   S.K.apply(list); set({ v: S.v + 1 }); api.save(list).catch(e => toast(e.message, 'bad')); const undo = () => save(was, null, { asIs: true }); if (say) toast(say, 'ok', undo); return undo;
 }
 export const remove = (ids, say) => save([].concat(ids).map(id => ({ id, d: true })), say);

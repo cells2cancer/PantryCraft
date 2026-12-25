@@ -559,6 +559,8 @@ This page isn't for canning. For that, follow a tested recipe from the USDA or y
 2. **Prices written in your saved recipes** come next. Some recipe sites list one next to each ingredient, and PantryCraft learns from those.
 3. With neither, the ingredient has no price, and the recipe's cost says **at least**.
 
+**Got it for free?** Type **0**. It says **Free** and counts as $0, not as missing a price. If you already have some you paid for, adding more for $0 leaves the usual price alone.
+
 These are estimates. PantryCraft doesn't read store websites. They get better each time you put groceries away with real prices. What's left to buy counts whole packages, so it can be more than the meals use.
 
 ## Updates
