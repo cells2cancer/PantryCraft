@@ -1,3 +1,4 @@
+import { stepLines, whole } from './core/steps.js';
 import { html, S, useS, useSmall, useState, useMemo, useRef, useEffect, useLayoutEffect, save, remove, set, sheet, shut, go, back, keep, uid, toast, attempt, api, money, plural, qty, until, time, today, addDays, day, Icon, Btn, Photo, Step, Field, Pick, Empty, Search, Sheet, places, placeName, PhotoPick, Pips, verdict, tone, Card, More, Menu, Stars } from './lib.js';
 import { FOODS, label, amount, related } from './core/kitchen.js';
 import { words, scaled, serves, minutes, which } from './core/parse.js';
@@ -63,7 +64,7 @@ export function RecipeMenu({ id, x, y, inside }) {
 // ---- one recipe ----
 // "For the sauce" or "Chicken And Gravy" between steps is a title, not something to do.
 // "1. Mix" loses its number, but "1.25 cup water" is an amount. Stars around words are only there to make them bold.
-export const stepsOf = r => r.steps.split(/\n+/).map(x => x.replace(/\*\*|__/g, '').trim()).filter(Boolean);
+export const stepsOf = r => stepLines(r.steps);
 const unstep = x => x.replace(/^(?:step\s*)?\d+(?:[):]|\.(?!\d))\s*/i, '') || x;
 const isHead = x => (/:$/.test(x) && x.length < 80) || (x.length < 46 && !/[.!?,;]$/.test(x) && !/^\d/.test(x) && x.split(/\s+/).length < 8 && x.split(/\s+/).every(w => /^[A-Z(&]/.test(w) || /^(and|the|for|of|a|with|to|in|or)$/.test(w)));
 // The box at the bottom of a recipe. Leaving the page without pressing Save keeps what you typed too.
@@ -92,7 +93,7 @@ export function Recipe() {
       ${r.gear && html`<h3>Jars and tools</h3><ul class="gear">${r.gear.split('\n').map(x => html`<li>${x}</li>`)}</ul>`}
       ${s.cost > 0 && html`<p class="fine">Prices come from your pantry first. Where you haven’t priced a food, the amount is worked out from prices written in your saved recipes${s.unknown ? `. ${plural(s.unknown, 'ingredient')} ${s.unknown === 1 ? 'has' : 'have'} no price yet` : ''}.</p>`}</section>
       <section class="steps"><h2>Steps</h2>${steps.length ? html`<ol>${steps.map(x => (isHead(x) ? html`<li class="h">${x.replace(/:$/, '')}</li>` : html`<li>${unstep(x)}</li>`))}</ol>` : html`<p class="note">No steps written down.</p>`}
-        ${r.notes && html`<div class="onlyprint"><h2>Notes</h2><p class="pre">${r.notes}</p></div>`}${r.about && html`<h2>About</h2><p class="pre">${r.about}</p>`}${r.nutr && html`<details><summary>Nutrition</summary><p class="pre">${r.nutr.replace(/([a-z])Content:/g, '$1:').replace(/([a-z])([A-Z])/g, '$1 $2')}</p></details>`}
+        ${r.notes && html`<div class="onlyprint"><h2>Notes</h2><p class="pre">${r.notes}</p></div>`}${r.about && html`<h2>About</h2><p class="pre">${whole(r.about)}</p>`}${r.nutr && html`<details><summary>Nutrition</summary><p class="pre">${r.nutr.replace(/([a-z])Content:/g, '$1:').replace(/([a-z])([A-Z])/g, '$1 $2')}</p></details>`}
         <p class="fine">${r.makes && !r.can ? `Makes ${r.makes}. ` : ''}${r.src ? `From ${r.src}. ` : ''}${r.credit ? `Photo: ${r.credit}. ` : ''}${r.url && /^https?:/.test(r.url) ? html`<button type="button" class="link" onClick=${() => api.open(r.url)}>Open the original page</button>` : ''}</p>
         ${r.tags.length > 0 && html`<p class="tags">${r.tags.map(t => html`<button type="button" onClick=${() => (r.can ? go('canning', { kind: t === 'Canning' ? '' : t }) : go('recipes', { tag: t }))}>${t}</button>`)}</p>`}</section></div><${Notes} key=${r.id} r=${r} /></div>`;
 }
@@ -143,7 +144,7 @@ function Kinds({ value, known, on }) {
     ${open && html`<ul tabindex="-1">${t && !known.some(k => k.toLowerCase() === t.toLowerCase()) && html`<li><button type="button" onClick=${() => add(t)}><${Icon} n="plus" s=${14} /> Make a new kind, “${t}”</button></li>`}${list.map(k => html`<li key=${k}><button type="button" onClick=${() => add(k)}>${k}</button></li>`)}</ul>`}</div>`;
 }
 export function EditRecipe({ id, draft }) {
-  const { K } = useS(), was = id ? K.get(id) : null, [d, setD] = useState(() => ({ name: '', ing: '', steps: '', notes: '', makes: '', prep: '', cook: '', total: '', src: '', url: '', tags: [], photo: '', about: '', nutr: '', ...(was || draft || {}) })), f = p => setD({ ...d, ...p });
+  const { K } = useS(), was = id ? K.get(id) : null, [d, setD] = useState(() => ({ name: '', ing: '', steps: '', notes: '', makes: '', prep: '', cook: '', total: '', src: '', url: '', tags: [], photo: '', about: '', nutr: '', ...(was || draft || {}), steps: stepLines((was || draft || {}).steps).join('\n') })), f = p => setD({ ...d, ...p });
   const known = useMemo(() => [...new Set(K.of('recipe').flatMap(r => r.tags))].sort(), []);
   const done = () => { if (!d.name.trim()) return toast('Give the recipe a name first.', 'bad'); const { words: _w, ...x } = d, r = { ...x, id: was ? was.id : uid('recipe'), t: 'recipe', name: d.name.trim(), serves: serves(d.makes), mins: minutes(d.total) || minutes(d.prep) + minutes(d.cook), added: was ? was.added : Date.now() }; save(r, was ? 'Saved' : `Added ${r.name}`); if (was) shut(); else go('recipe', { id: r.id }); };
   return html`<${Sheet} title=${was ? 'Edit recipe' : 'New recipe'} wide=${true} foot=${html`${was && html`<${Btn} kind="quiet" icon="trash" onClick=${() => { remove([was.id, ...K.of('meal').filter(m => m.recipe === was.id).map(m => m.id)], `Deleted ${was.name}`); go('recipes'); }}>Delete<//>`}<span class="grow"></span><${Btn} onClick=${shut}>Cancel<//><${Btn} kind="main" onClick=${done}>Save recipe<//>`}>

@@ -1,18 +1,17 @@
 {
-  "version": "1.12.0",
-  "file": "pantrycraft-1.12.0.asar",
-  "size": 3318513,
-  "sha256": "a938c0a53abc5dd08a6ddd7ec7722237e9b32967ba59d78457ca25f8fbad4785",
+  "version": "1.12.1",
+  "file": "pantrycraft-1.12.1.asar",
+  "size": 3320804,
+  "sha256": "c66a749f0a4dd24f06fff2ba5052ca8fe1ab462de58386bb5948a07250e1ab9a",
   "needs": "1.0.0",
   "notes": [
-    "Menus: you decide the sections. Rename them, add your own, remove any, or use one plain list",
-    "Menus: drag recipes or use the arrows to put them in any order",
-    "Menus: nothing gets sorted for you any more"
+    "Directions that come in as one big block are now separate numbered steps, on recipes you already saved too",
+    "The About text no longer stops in the middle of a sentence"
   ],
   "android": {
-    "version": "1.12.0",
+    "version": "1.12.1",
     "url": "https://raw.githubusercontent.com/cells2cancer/PantryCraft/main/downloads/PantryCraft.apk",
-    "size": 478193,
-    "sha256": "c52655d1a80ff3519357b5e1bc3a38e60746ab24211c97b5e80d195121421de3"
+    "size": 478262,
+    "sha256": "9fa1c5d1e9f9cbbe266d0fa1d74b06a2e112f83154d67d43243fabf0d60be96e"
   }
 }
